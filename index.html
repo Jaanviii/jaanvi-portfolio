@@ -12,7 +12,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@600;700&amp;family=Sacramento&amp;family=Inter+Tight:wght@600;700&amp;family=Pixelify+Sans:wght@600&amp;family=Anton&amp;family=Homemade+Apple&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:wght@600;700&amp;family=Sacramento&amp;family=Inter+Tight:wght@600;700&amp;family=Pixelify+Sans:wght@600&amp;family=Anton&amp;family=Homemade+Apple&amp;family=Gochi+Hand&amp;display=swap">
 <style>
 :root{--cream:#FBF7EF;--page:#FAF5EA;--ink:#2B2520;--ink-soft:#6B625A;--tomato:#E24A2B;--butter:#F2DE86;--cloth:#2F4A36;--cloth-dark:#223829;--foil:#E9D49B}
 body{margin:0;background:#1C2416}
@@ -1913,6 +1913,98 @@ html.night-theme body .jn{color:#FFFBF2 !important}
   .book .plate img,.book .plate video{border-radius:2px !important;transform:none !important}
   .book .plate:hover{transform:translateY(-2px) !important}
 }
+/* PROJECT CARDS, desktop only: each stop is a page from a paper diary. Grid paper, the video pasted in
+   with a paper clip and a strip of tape, and the words written by hand. Phones are left exactly as they were. */
+@media (min-width: 641px){
+  .book .leaf.pj{--paper:#F6F1E5;--grid:rgba(96,118,128,.16);--hand:"Gochi Hand","Comic Sans MS",cursive;--inkh:#2E2A26}
+  /* grid paper instead of dots */
+  .book .leaf.pj::before{opacity:1;background:
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/18px 18px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/18px 18px}
+  .book .leaf.pj .runhead{color:#7E7466}
+
+  /* the video, pasted in: white photo paper, a little crooked */
+  .book .leaf.l.pj .plate{rotate:-1.6deg;padding:10px 10px 12px !important;background:#FFFEFA !important;
+    box-shadow:0 1px 1px rgba(60,40,10,.12),0 3px 6px rgba(60,40,10,.10),0 16px 26px rgba(60,40,10,.16) !important}
+  /* a silver paper clip holding it to the page */
+  .book .leaf.l.pj .plate::before{content:"";position:absolute;z-index:4;left:4px;top:-28px;width:24px;height:66px;pointer-events:none;rotate:-24deg;
+    filter:drop-shadow(1px 2px 1.5px rgba(40,30,15,.35));
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 74'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23767C84'/%3E%3Cstop offset='.45' stop-color='%23E9EDF1'/%3E%3Cstop offset='1' stop-color='%238A9098'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8.5 20 V54 a4.5 4.5 0 0 0 9 0 V13 a7.5 7.5 0 0 0 -15 0 V58 a10.5 10.5 0 0 0 21 0 V22' fill='none' stroke='url(%23g)' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  /* and a strip of yellow tape on the corner */
+  .book .leaf.l.pj .plate::after{content:"";position:absolute;z-index:4;right:-30px;bottom:-4px;width:92px;height:24px;pointer-events:none;rotate:-36deg;
+    background:linear-gradient(90deg,rgba(255,255,255,.18),transparent 30%,transparent 70%,rgba(255,255,255,.18)),rgba(242,214,92,.72);
+    clip-path:polygon(0 8%,4% 0,9% 10%,14% 2%,100% 0,97% 30%,100% 55%,96% 80%,100% 100%,6% 100%,0 88%,3% 60%,0 34%);
+    box-shadow:0 1px 2px rgba(60,40,10,.12);mix-blend-mode:multiply}
+  .book .leaf.l.pj .plate .zoomhint{right:20px;bottom:20px}
+
+  /* the line under the picture, written by hand */
+  .book .leaf.l.pj .swap > p.serif{font:400 18px/1.28 var(--hand) !important;font-style:normal !important;color:var(--inkh) !important;margin-top:14px !important;padding-left:6px;rotate:-.6deg}
+
+  /* the right page: title, note and facts in handwriting */
+  .book .leaf.r.pj .swap > h2{font:400 36px/1.04 var(--hand) !important;letter-spacing:0 !important;color:var(--inkh)}
+  .book .leaf.r.pj .swap > p.serif{font:400 19px/1.3 var(--hand) !important;font-style:normal !important;color:#4A433D !important;margin-top:6px !important;
+    text-decoration:underline;text-decoration-color:rgba(244,212,84,.6);text-decoration-thickness:.5em;text-underline-offset:-.28em;text-decoration-skip-ink:none}
+  /* the summary sits on ruled lines, like a diary entry */
+  .book .leaf.r.pj .swap > p:not(.serif){font:400 15.5px/1.6 "Newsreader",Georgia,serif !important;color:#3A332D !important;margin-top:12px !important}
+  /* facts like a filled-in form: a typed label, a handwritten answer */
+  .book .leaf.r.pj .facts{margin-top:10px}
+  .book .leaf.r.pj .facts li{margin:2px 0;align-items:baseline;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#7E7466}
+  .book .leaf.r.pj .facts li i{border-bottom:1.5px dashed rgba(96,118,128,.4)}
+  .book .leaf.r.pj .facts li b{font:400 17px/1.2 var(--hand);letter-spacing:0;text-transform:none;color:var(--inkh)}
+  .book .leaf.r.pj .pnav{font:400 16px var(--hand);font-style:normal}
+  .book .leaf.pj .folio{font:400 15px var(--hand);font-style:normal}
+}
+/* PERSONAL PROJECTS, desktop only: a coloured file folder with index tabs, a photo pasted on,
+   and a stack of index cards clipped in front. The old kraft stack is still what phones use. */
+.kfiles{display:none}
+@media (min-width: 641px){
+  .off .fstack{display:none !important}
+  .kfiles{display:block;position:relative;width:100%;max-width:640px;--hand:"Gochi Hand","Comic Sans MS",cursive;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  .kf-tabs{display:flex;justify-content:flex-end;align-items:flex-end;gap:6px;height:40px;padding-right:30px}
+  .kf-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 18px 4px;border:0;border-radius:10px 10px 0 0;
+    background:var(--fc);filter:saturate(.7) brightness(1.18);color:rgba(255,243,232,.9);font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    cursor:pointer;transform:translateY(6px);transition:transform 260ms cubic-bezier(.2,.8,.3,1.3),filter 200ms}
+  .kf-tab:hover,.kf-tab:focus-visible{transform:translateY(0);filter:saturate(.85) brightness(1.1)}
+  .kf-tab .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,243,232,.85)}
+  .kf-tab.open{z-index:3;height:40px;filter:none;transform:none;cursor:default}
+  .kfile{display:none;position:relative;z-index:2}
+  .kfile.open{display:block;animation:kfIn 520ms cubic-bezier(.2,.8,.3,1) both}
+  @keyframes kfIn{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+  /* the folder itself */
+  .kf-back{position:absolute;left:0;right:0;top:0;height:340px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.14)),var(--fc);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 4px rgba(50,20,15,.18),0 24px 44px rgba(50,20,15,.22);overflow:hidden}
+  .kf-back::after{content:"";position:absolute;inset:0;background:url(./assets/8f257142f3025c918627c151d2ff2694.svg);mix-blend-mode:overlay;opacity:.5;pointer-events:none}
+  .kf-head{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;padding:24px 30px 0;font:500 11px/1.55 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,241,228,.9)}
+  .kf-head b,.kf-head i{display:block;font-weight:500;font-style:normal}
+  .kf-head i{opacity:.7}
+  .kf-head .r{text-align:right;flex:none}
+  /* the photo, pasted on */
+  .kf-photo{position:relative;z-index:3;width:300px;margin:0 auto;top:88px;padding:9px;background:#FFFEFA;rotate:-2deg;
+    box-shadow:0 1px 2px rgba(40,20,10,.18),0 14px 26px rgba(40,20,10,.26)}
+  .kf-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 0;background:#EEEAE3}
+  .kf-photo::after{content:"";position:absolute;left:50%;top:-12px;width:86px;height:22px;translate:-50% 0;rotate:3deg;pointer-events:none;
+    background:linear-gradient(90deg,rgba(255,255,255,.2),transparent 30%,transparent 70%,rgba(255,255,255,.2)),rgba(242,214,92,.7);
+    clip-path:polygon(0 8%,4% 0,9% 10%,14% 2%,100% 0,97% 30%,100% 55%,96% 80%,100% 100%,6% 100%,0 88%,3% 60%,0 34%);mix-blend-mode:multiply}
+  /* index cards clipped in front */
+  .kf-sheets{position:relative;z-index:2;margin:0 26px;padding-top:0}
+  .kf-under{position:absolute;inset:0;background:#F4F1EA;box-shadow:0 1px 3px rgba(40,20,10,.14);rotate:-1.2deg;translate:-4px 6px}
+  .kf-under.two{background:#F8F6F0;rotate:.9deg;translate:5px 3px}
+  .kf-sheet{position:relative;z-index:1;margin-top:-6px;padding:136px 44px 34px 48px;background:#FCFBF7;box-shadow:0 1px 2px rgba(40,20,10,.12),0 10px 24px rgba(40,20,10,.14)}
+  .kf-clip{position:absolute;z-index:3;left:-12px;top:150px;width:24px;height:66px;rotate:-96deg;pointer-events:none;filter:drop-shadow(1px 2px 1.5px rgba(40,30,15,.3));
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 74'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23767C84'/%3E%3Cstop offset='.45' stop-color='%23E9EDF1'/%3E%3Cstop offset='1' stop-color='%238A9098'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M8.5 20 V54 a4.5 4.5 0 0 0 9 0 V13 a7.5 7.5 0 0 0 -15 0 V58 a10.5 10.5 0 0 0 21 0 V22' fill='none' stroke='url(%23g)' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .kf-k{margin:0;font:500 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tomato,#E24A2B)}
+  .kf-sheet h3{margin:0;font:400 34px/1.08 var(--hand);color:#2E2A26}
+  .kf-hl{margin:10px 0 0;font:italic 400 17px/1.45 "Newsreader",Georgia,serif;color:#4A433D}
+  .kf-sum{margin:14px 0 0;font:400 16.5px/1.62 "Newsreader",Georgia,serif;color:#3A332D}
+  .kf-foot{display:flex;align-items:center;gap:12px;margin-top:22px;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#8A7E6E}
+  .kf-stamp{display:inline-block;padding:5px 12px;border:2px solid #B23A20;border-radius:6px;rotate:-3deg;color:#B23A20;font:700 11px var(--mono);letter-spacing:.14em}
+  .kf-link{color:var(--tomato,#E24A2B);font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+  .kf-link:hover{color:#B23A20}
+}
+@media (min-width: 641px) and (prefers-reduced-motion: reduce){.kfile.open{animation:none}.kf-tab{transition:none}}
+/* the playlist folder: just Spotify's own player for the song */
+.sp-frame{margin:16px 0 0}
+.sp-frame iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#1E1E1C}
 </style>
 </helmet>
 
@@ -2194,6 +2286,30 @@ html.night-theme body .jn{color:#FFFBF2 !important}
         </sc-for>
         <div class="flabel" style="top: {{ flTop }}px"><span class="ff-no">{{ openF.fno }}</span><p class="fl-k">{{ openF.label }} · what I did</p><p class="fl-s">{{ openF.summary }}</p><sc-if value="{{ openF.soon }}" hint-placeholder-val="{{ false }}"><span class="ff-stamp">Coming soon</span></sc-if><sc-if value="{{ openF.noSoon }}" hint-placeholder-val="{{ true }}"><a href="{{ openF.href }}" target="{{ openF.target }}" rel="noopener">{{ openF.cta }} →</a></sc-if></div>
       </div>
+      <!-- DESKTOP: the same personal projects as coloured file folders. Click a tab to open that file. -->
+      <div class="kfiles">
+        <div class="kf-tabs" role="group" aria-label="Personal projects">
+          <sc-for list="{{ folders }}" as="f" hint-placeholder-count="2">
+            <button class="kf-tab {{ f.cls }}" type="button" style="--fc: {{ f.fc }}" aria-pressed="{{ f.expanded }}" onClick="{{ f.click }}"><span class="dot"></span>{{ f.label }}</button>
+          </sc-for>
+        </div>
+        <sc-for list="{{ folders }}" as="f" hint-placeholder-count="2">
+          <article class="kfile {{ f.cls }}" style="--fc: {{ f.fc }}">
+            <div class="kf-back"><div class="kf-head"><span><b>{{ f.label }}</b><i>{{ f.kicker }}</i></span><span class="r"><b>File no.</b><i>{{ f.num }}</i></span></div></div>
+            <div class="kf-photo"><img src="{{ f.cover }}" alt=""></div>
+            <div class="kf-sheets">
+              <span class="kf-under" aria-hidden="true"></span><span class="kf-under two" aria-hidden="true"></span>
+              <div class="kf-sheet">
+                <span class="kf-clip" aria-hidden="true"></span>
+                <h3>{{ f.title }}</h3>
+                <sc-if value="{{ f.headline }}" hint-placeholder-val="{{ false }}"><p class="kf-hl">{{ f.headline }}</p></sc-if>
+                <p class="kf-sum">{{ f.summary }}</p>
+                <div class="kf-foot"><sc-if value="{{ f.soon }}" hint-placeholder-val="{{ false }}"><span>Status</span><span class="kf-stamp">Coming soon</span></sc-if><sc-if value="{{ f.noSoon }}" hint-placeholder-val="{{ true }}"><a class="kf-link" href="{{ f.href }}" target="{{ f.target }}" rel="noopener">{{ f.cta }} →</a></sc-if></div>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
     </div>
   </section>
 
@@ -2225,7 +2341,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
           <sc-if value="{{ mfIsMusic }}" hint-placeholder-val="{{ false }}">
             <p class="mf-k">On repeat</p><p class="mf-big">Sweet Disposition, by The Temper Trap</p>
             <p class="mf-p">A favourite, in its acoustic version. Everything else lives in a playlist called “I cannot deny life is overwhelming”: over 1,200 songs and counting.</p>
-            <div class="sp-card" ref="{{ spCardRef }}"><button class="sp-play" type="button" onClick="{{ spPlay }}" aria-label="Play or pause the song"><svg class="i-play" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"></path></svg><svg class="i-pause" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" fill="currentColor"></path></svg></button><div class="sp-meta"><p class="sp-kick">on repeat</p><p class="sp-title">Sweet Disposition (acoustic)</p><p class="sp-artist">The Temper Trap</p></div><a class="sp-go" href="https://open.spotify.com/track/6qmVnchBe8sUqCrxSjlgD6" target="_blank" rel="noopener" aria-label="Open the song on Spotify"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></a></div><div class="sp-embed" ref="{{ spEmbedRef }}"></div><p class="sp-btns"><a class="sp-btn alt" href="https://open.spotify.com/playlist/6Vx3GR84ppEk9ryF5GnS1o" target="_blank" rel="noopener"><svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"></circle><path d="M6.2 9.3c3.9-1.2 8.3-.8 11.7 1.2M6.8 12.6c3.2-.9 6.9-.6 9.7 1M7.4 15.7c2.6-.7 5.4-.5 7.6.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>Open the playlist</a></p>
+            <div class="sp-frame"><iframe title="Sweet Disposition (acoustic) by The Temper Trap on Spotify" src="https://open.spotify.com/embed/track/6qmVnchBe8sUqCrxSjlgD6?utm_source=generator" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><p class="sp-btns"><a class="sp-btn alt" href="https://open.spotify.com/playlist/6Vx3GR84ppEk9ryF5GnS1o" target="_blank" rel="noopener"><svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"></circle><path d="M6.2 9.3c3.9-1.2 8.3-.8 11.7 1.2M6.8 12.6c3.2-.9 6.9-.6 9.7 1M7.4 15.7c2.6-.7 5.4-.5 7.6.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>Open the playlist</a></p>
           </sc-if>
           <sc-if value="{{ mfIsSketch }}" hint-placeholder-val="{{ false }}">
             <p class="mf-k">I draw, and always have</p><p class="mf-big">Making things since I was a kid</p>
@@ -3121,7 +3237,7 @@ class Component extends DCLogic {
     if (this.stitchers || typeof document === 'undefined') return;
     this.stitchers = [];
     let sx = 0, sy = 0, sq = false;
-    const stitchHit = () => { sq = false; const e = { clientX: sx, clientY: sy }; if (!this.stitchers) return; for (const st of this.stitchers) { if (st.live && !st.live()) continue; const p = st.local(e.clientX, e.clientY); if (p && p[0] >= 0 && p[1] >= 0 && p[0] <= st.host.clientWidth && p[1] <= st.host.clientHeight) { const over = document.elementFromPoint(e.clientX, e.clientY); if (over && over.closest && over.closest('.book, .folder, .fstack, .mw-card, .story, .tcard, .mfpanel, .mcard, .gcheck, .cn-machine, .topbar')) return; this.dustAt(e.clientX, e.clientY); return; } } };
+    const stitchHit = () => { sq = false; const e = { clientX: sx, clientY: sy }; if (!this.stitchers) return; for (const st of this.stitchers) { if (st.live && !st.live()) continue; const p = st.local(e.clientX, e.clientY); if (p && p[0] >= 0 && p[1] >= 0 && p[0] <= st.host.clientWidth && p[1] <= st.host.clientHeight) { const over = document.elementFromPoint(e.clientX, e.clientY); if (over && over.closest && over.closest('.book, .folder, .fstack, .kfiles, .mw-card, .story, .tcard, .mfpanel, .mcard, .gcheck, .cn-machine, .topbar')) return; this.dustAt(e.clientX, e.clientY); return; } } };
     this.onStitchMove = (e) => { sx = e.clientX; sy = e.clientY; if (!sq) { sq = true; requestAnimationFrame(stitchHit); } };   // a fast mouse fires far more often than the screen draws
     window.addEventListener('pointermove', this.onStitchMove, { passive: true });
   }
@@ -3912,7 +4028,7 @@ class Component extends DCLogic {
           window.addEventListener('resize', this.onResize);
           this.onWake = () => this.wake();
           window.addEventListener('pointerdown', this.onWake, true);
-          const CHIME = '.flag, .toc-list button, .tab.toc, .chapter, .folder, .obj, .torch';   // project names, stops, folders, the things in the bag
+          const CHIME = '.flag, .toc-list button, .tab.toc, .chapter, .folder, .kf-tab, .obj, .torch';   // project names, stops, folders, the things in the bag
           this.onChimeOver = (e) => { const el = e.target && e.target.closest && e.target.closest(CHIME); if (el && el !== this.chimeEl) this.chime(0.8); this.chimeEl = el || null; };
           window.addEventListener('pointerover', this.onChimeOver, { passive: true });
           this.onCritMove = (e) => { this.critXY = [e.clientX, e.clientY]; if (this.critQ) return; this.critQ = true; requestAnimationFrame(() => { this.critQ = false; const [x, y] = this.critXY; for (const f of [this.critHero, this.critTrail]) if (f) { const r = f.el.getBoundingClientRect(); f.mx = x - r.left; f.my = y - r.top; } }); };
@@ -4022,12 +4138,21 @@ class Component extends DCLogic {
         // real playback through Spotify's own player (shown small under the card); the record spins while it plays
         const url = 'https://open.spotify.com/track/6qmVnchBe8sUqCrxSjlgD6', card = this.spCard, box = this.spEmbed;
         const spin = (on) => { if (card) card.classList.toggle('sp-on', on); };
-        if (this.spCtl) { this.spCtl.togglePlay(); return; }
+        // a 15-second intro: Spotify plays the start of the song, then it stops by itself and its bar tucks away
+        const INTRO = 15000;
+        const hide = () => { clearTimeout(this.spHide); this.spHide = setTimeout(() => { if (box && !this.spPlaying) box.classList.remove('on'); }, 1200); };
+        if (this.spCtl) { const ctl = this.spCtl; if (this.spPlaying) { try { ctl.pause(); } catch (err) {} return; }
+          if (box) box.classList.add('on'); clearTimeout(this.spHide);
+          if (this.spDone) { this.spDone = false; try { ctl.seek(0); } catch (err) {} }
+          try { ctl.resume(); } catch (err) { ctl.togglePlay(); } return; }
         if (!box) { window.open(url, '_blank', 'noopener'); return; }
         let gave = false; const fail = () => { if (gave || this.spCtl) return; gave = true; window.open(url, '_blank', 'noopener'); };
         const make = (API) => { const host = document.createElement('div'); box.innerHTML = ''; box.appendChild(host); box.classList.add('on');
           API.createController(host, { uri: 'spotify:track:6qmVnchBe8sUqCrxSjlgD6', width: '100%', height: 80 }, (ctl) => { this.spCtl = ctl;
-            ctl.addListener('playback_update', (e) => spin(!(e.data && e.data.isPaused)));
+            ctl.addListener('playback_update', (e) => { const d = e.data || {}; this.spPlaying = !d.isPaused; spin(!d.isPaused);
+              if (!d.isPaused) this.spStarted = true;
+              if (!d.isPaused && d.position >= INTRO) { this.spDone = true; this.spPlaying = false; spin(false); try { ctl.pause(); } catch (err) {} hide(); return; }
+              if (d.isPaused && this.spStarted) hide(); });
             ctl.addListener('ready', () => { try { ctl.play(); } catch (err) {} }); }); };
         if (window.__spAPI) { make(window.__spAPI); return; }
         window.onSpotifyIframeApiReady = (API) => { window.__spAPI = API; make(API); };
@@ -4279,7 +4404,7 @@ class Component extends DCLogic {
       keyA: 'a' + s.active, keyB: 'b' + s.active, keyC: 'c' + s.active + (s.toc || s.autoToc ? 't' : ''),
       openF: ((k) => ({ ...(this.personal()[k] || this.personal()[0]), fno: 'File no. 0' + ((this.personal()[k] ? k : 0) + 1) }))(s.open == null ? 0 : s.open),
       flTop: (this.personal().length - 1) * 74 + 78 + 34,
-      folders: this.personal().map((f, i) => ({ ...f, fno: 'File no. 0' + (i + 1), k1: ['#E8CF9A','#E1C38A','#E6CB93','#DDBD80'][i % 4], k2: ['#DEC186','#D6B677','#DDBE80','#D3B271'][i % 4], k3: ['#D4B376','#CCA968','#D3B173','#C9A664'][i % 4], top: i * 74, z: i + 1, tx: this.narrow ? 10 + i * 116 : 24 + i * 170, cls: s.open === i ? 'open' : '', expanded: s.open === i ? 'true' : 'false', hint: s.open === i ? '' : 'pull out', click: () => { if (s.open === i) return; this.stitchSound(0.7); this.setState({ open: i }); } })),
+      folders: this.personal().map((f, i) => ({ ...f, fno: 'File no. 0' + (i + 1), num: '0' + (i + 1), fc: ['#7A1F2B','#2F3E5C','#3F5A45','#7A4A1C'][i % 4], k1: ['#E8CF9A','#E1C38A','#E6CB93','#DDBD80'][i % 4], k2: ['#DEC186','#D6B677','#DDBE80','#D3B271'][i % 4], k3: ['#D4B376','#CCA968','#D3B173','#C9A664'][i % 4], top: i * 74, z: i + 1, tx: this.narrow ? 10 + i * 116 : 24 + i * 170, cls: s.open === i ? 'open' : '', expanded: s.open === i ? 'true' : 'false', hint: s.open === i ? '' : 'pull out', click: () => { if (s.open === i) return; this.stitchSound(0.7); this.setState({ open: i }); } })),
       stackH: (this.personal().length - 1) * 74 + 350,
       showToc: s.toc || s.autoToc, showStop: !(s.toc || s.autoToc),
       tocTabCls: s.toc || s.autoToc ? 'on' : '',
