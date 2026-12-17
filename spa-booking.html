@@ -409,6 +409,14 @@ html.night-theme body{background:#08112A}
 .woven{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;transform:none !important;font:600 30px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;color:#1E1E1C;text-decoration:none}
 .woven::before,.woven::after{display:none !important}
 .pf.night .woven{color:#FFFBF2}
+/* the three plain phone screens: one phone size for all; a longer screen scrolls inside its phone, nothing is cut */
+.screen .real.phone.raw{box-sizing:content-box;width:226px !important;height:526px;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;position:relative}
+.screen .real.phone.raw::-webkit-scrollbar{display:none}
+.screen .real.phone.raw img{width:100%;height:auto !important;border-radius:0}
+.scrollcue{position:sticky;bottom:10px;display:block;width:max-content;margin:-34px auto 10px;padding:4px 10px;border-radius:999px;background:rgba(30,30,32,.72);color:#fff;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.04em;pointer-events:none}
+@media (max-width: 760px){ .screen .real.phone.raw{width:192px !important;height:446px} }
+.scrollcue{transition:opacity .25s}
+.real.phone.raw.end .scrollcue{opacity:0}
 </style>
 </helmet>
 
@@ -519,8 +527,8 @@ html.night-theme body{background:#08112A}
         <p class="eyebrow">02 · Who it's for</p>
         <h2>Two people, one need: know what's next without asking.</h2>
         <div class="people two">
-          <div class="person" style="--c: #E24A2B"><div class="avatar ill"><svg aria-hidden="true" viewBox="0 0 120 120"><defs><clipPath id="ct"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#ct)"><rect width="120" height="120" fill="#F7DCD2"/><path d="M92 60c6-8 16-9 20-6-4 5-11 9-20 6z" fill="#8FB08A"/><path d="M90 74c7-6 17-5 20-1-5 4-12 6-20 1z" fill="#6F9A72"/><path d="M89 86c2-14 6-26 14-36" stroke="#6F9A72" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="52" y="62" width="16" height="20" rx="6" fill="#A86A4C"/><path d="M14 124c2-28 20-42 46-42s44 14 46 42z" fill="#E24A2B"/><path d="M48 81c4 6 20 6 24 0l3 4c-6 8-24 8-30 0z" fill="#C23C20"/><path d="M60 89v30" stroke="#C23C20" stroke-width="1.4"/><circle cx="60" cy="96" r="1.6" fill="#FBE3D6"/><circle cx="60" cy="105" r="1.6" fill="#FBE3D6"/><ellipse cx="60" cy="50" rx="17" ry="20" fill="#B97A5A"/><ellipse cx="43" cy="52" rx="3" ry="4" fill="#A86A4C"/><ellipse cx="77" cy="52" rx="3" ry="4" fill="#A86A4C"/><circle cx="60" cy="24" r="9.5" fill="#2B2520"/><path d="M42 52c-3-18 6-25 18-25s21 7 18 25c-2-9-8-14-18-14s-16 5-18 14z" fill="#2B2520"/><path d="M50 30c4-2 10-2 15 0" stroke="#E24A2B" stroke-width="2" stroke-linecap="round" fill="none"/></g></svg></div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
-          <div class="person" style="--c: #2E7D86"><div class="avatar ill"><svg aria-hidden="true" viewBox="0 0 120 120"><defs><clipPath id="cc"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#cc)"><rect width="120" height="120" fill="#D5ECEA"/><rect x="52" y="62" width="16" height="20" rx="6" fill="#C98B66"/><path d="M14 124c2-28 20-42 46-42s44 14 46 42z" fill="#2E7D86"/><path d="M50 82l10 10 10-10" fill="#F7F1E4"/><path d="M43 96h34v28H43z" fill="#F7F1E4"/><path d="M43 96l-5-12M77 96l5-12" stroke="#F7F1E4" stroke-width="3" stroke-linecap="round"/><rect x="52" y="104" width="16" height="8" rx="2" fill="none" stroke="#C9BFAE" stroke-width="1.2"/><ellipse cx="60" cy="50" rx="17" ry="20" fill="#D9A27E"/><ellipse cx="43" cy="53" rx="3" ry="4" fill="#C98B66"/><ellipse cx="77" cy="53" rx="3" ry="4" fill="#C98B66"/><path d="M41.5 50c-2-19 7-25 18.5-25s20.5 6 18.5 25c-3-8-9-12-18.5-12s-15.5 4-18.5 12z" fill="#245F66"/><path d="M42 44c-6-1-10 2-10 6 4 0 8-1 10-3zM41 46c-5 3-6 8-4 11 3-2 5-5 5-8z" fill="#245F66"/><circle cx="66" cy="32" r="1.5" fill="#F3D98B"/><circle cx="54" cy="31" r="1.5" fill="#F3D98B"/><g transform="translate(82 76)"><path d="M3 10h12l2 30H1z" fill="#F3D98B"/><rect x="5" y="4" width="8" height="7" rx="1" fill="#E5C66E"/><path d="M5 4h10l6 3-1 3-6-2H5z" fill="#2B2520"/><path d="M8 11v-1" stroke="#2B2520"/><path d="M5 22h10" stroke="#E5C66E" stroke-width="2"/></g></g></svg></div><div class="name">Cleaning staff</div><div class="role">Resets rooms between every session</div><p class="q">"I just want to know exactly when and where to go, instead of standing around waiting."</p><div class="need"><i>Needs</i>To know what to do next, and when, at a glance</div></div>
+          <div class="person" style="--c: #E24A2B"><div class="ill" style="--bg: #F7DCD2"><img class="pix" src="./assets/538115ed466ffbc212fe1795d0cfd40e.png" alt="Pixel portrait of a spa therapist with her hair in a bun and a terracotta tunic"></div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
+          <div class="person" style="--c: #2E7D86"><div class="ill" style="--bg: #D5ECEA"><img class="pix" src="./assets/4dca36f4218db7e27ef16323b9b8bc1c.png" alt="Pixel portrait of a cleaning staff member in a teal bandana and a cream apron"></div><div class="name">Cleaning staff</div><div class="role">Resets rooms between every session</div><p class="q">"I just want to know exactly when and where to go, instead of standing around waiting."</p><div class="need"><i>Needs</i>To know what to do next, and when, at a glance</div></div>
         </div>
         <span class="tagline">Quotes from my interviews with spa staff</span>
         <details class="more"><summary>What they all wanted</summary><div class="in">
@@ -624,7 +632,7 @@ html.night-theme body{background:#08112A}
         </div>
 
         <div class="screen">
-          <figure class="real phone raw"><img src="./assets/9d2de75de3078b81528e0c31d725728d.jpg" alt="Therapist task view: deep tissue massage, a breakdown of the treatments, and guest details with preferences like no strong pressure on shoulders and prefers silence"></figure>
+          <figure class="real phone raw tall"><img src="./assets/9d2de75de3078b81528e0c31d725728d.jpg" alt="Therapist task view: deep tissue massage, a breakdown of the treatments, and guest details with preferences like no strong pressure on shoulders and prefers silence"><span class="scrollcue" aria-hidden="true">scroll ↓</span></figure>
           <div>
             <h3 class="h3">"Who is this guest, and what will they love?"</h3>
             <p class="cap">The task view, for therapists.</p>
@@ -637,7 +645,7 @@ html.night-theme body{background:#08112A}
         </div>
 
         <div class="screen">
-          <figure class="real phone raw"><img src="./assets/bdea1f9fb561514eee921f46e3bd4e93.jpg" alt="Shift summary: 34 hours, 10 treatments, 2 delayed or missed tasks this week, an on-time check-in, a tip about the longest day, and a 4.8 rating from guests"></figure>
+          <figure class="real phone raw tall"><img src="./assets/6dd147840d2d04f00c3e3b28e531ebb7.jpg" alt="Shift summary: 34 hours, 10 treatments, 2 delayed or missed tasks this week, an on-time check-in, a tip about the longest day, and a 4.8 rating from guests"><span class="scrollcue" aria-hidden="true">scroll ↓</span></figure>
           <div>
             <h3 class="h3">"How did I do today?"</h3>
             <p class="cap">The shift summary.</p>
@@ -778,6 +786,11 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+/* the "scroll" label inside a long phone screen fades away once you reach the bottom */
+(function(){function wire(){document.querySelectorAll('.real.phone.raw.tall').forEach(function(f){if(f._cue)return;f._cue=1;var u=function(){f.classList.toggle('end',f.scrollTop+f.clientHeight>=f.scrollHeight-6)};f.addEventListener('scroll',u,{passive:true});u();});}
+if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);setTimeout(wire,1500);})();
 </script>
 </body>
 </html>
