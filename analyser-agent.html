@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jaanvi — Chapter 1: Analyser Agent</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* A chapter of the trail guide: picture first, one line each, the long story folded away. */
+:root{--paper:#F4ECDA;--ink:#2B2520;--soft:#6B625A;--faint:#857A6C;--tomato:#E24A2B;--tomato-ink:#B8361C;--cloth:#2F4A36;--foil:#E9D49B;--butter:#F2DE86;--card:#FBF6EA;--line:rgba(110,90,60,.22)}
+body{margin:0;background:#2F4A36}
+.pf{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:#2B4632;padding:0 0 80px}
+:focus-visible{outline:2px solid var(--tomato);outline-offset:3px;border-radius:6px}
+
+.page{position:relative;max-width:1180px;margin:0 auto;min-height:100vh;background:radial-gradient(130% 80% at 50% 0%,transparent 60%,rgba(140,110,60,.12) 100%),var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 40px 80px rgba(0,0,0,.35);animation:open 900ms cubic-bezier(.2,.8,.25,1) both;transform-origin:22% 30%}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(110,90,60,.22) .9px,transparent 1.3px) 0 0/16px 16px;opacity:.7}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(./assets/8f257142f3025c918627c151d2ff2694.svg);mix-blend-mode:multiply;opacity:.4}
+@keyframes open{0%{transform:scale(.42) translateY(-20px);border-radius:6px;opacity:.6}100%{transform:none;opacity:1}}
+.page > *{position:relative;z-index:1}
+
+.bookmark{position:fixed;left:max(24px,calc(50% - 560px));top:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:74px;height:92px;padding-bottom:22px;box-sizing:border-box;text-decoration:none;background:linear-gradient(180deg,#E9603F,#C9401F);color:#FFF4EC;font:600 10px/1.15 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));transition:height 300ms cubic-bezier(.2,.8,.3,1.3)}
+.bookmark:hover{height:104px}
+.woven{position:fixed;right:28px;top:22px;z-index:50;display:inline-flex;flex-direction:column;align-items:center;padding:7px 18px 8px;background:#FBF6EA repeating-linear-gradient(0deg,rgba(120,100,70,.07) 0 1px,transparent 1px 3px);border-top:2px solid #E9DFC9;border-bottom:2px solid #E9DFC9;text-decoration:none;transform:rotate(2deg);box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.woven b{font:600 15px/1 "Newsreader",serif;letter-spacing:.3em;margin-right:-.3em;color:#C93C20}
+.woven i{margin-top:4px;font:500 8px/1 "Instrument Sans",sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#6E6152}
+.themebtn{position:fixed;right:30px;top:86px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:#FBF6EA;color:#2B2520;box-shadow:0 6px 10px rgba(0,0,0,.25);cursor:pointer}
+
+/* layout: a stitched spine on the left, everything else in one wide column */
+.wrap{display:grid;grid-template-columns:110px minmax(0,1fr);padding:120px 72px 110px 30px}
+.spine{position:absolute;left:96px;top:0;bottom:0;width:20px;pointer-events:none}
+.spine svg{position:absolute;left:0;top:0;width:20px;height:100%;overflow:visible}
+.col{grid-column:2}
+.runhead{display:flex;justify-content:space-between;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
+.runhead .r{color:var(--tomato-ink)}
+h1{margin:0;font:500 64px/1 "Newsreader",serif;letter-spacing:-.02em}
+.dek{margin:14px 0 0;max-width:720px;font:italic 24px/1.4 "Newsreader",serif;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(43,37,32,.06);font:500 13px "Instrument Sans",sans-serif;color:var(--ink)}
+.chip i{font-style:normal;color:var(--faint);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.listen{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(43,37,32,.28);background:transparent;color:var(--ink);font:500 13px "Instrument Sans",sans-serif;cursor:pointer}
+.listen:hover{border-color:var(--tomato);color:var(--tomato-ink)}
+
+/* sections */
+.sec{position:relative;margin-top:96px}
+.knot{position:absolute;left:-92px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--tomato);transition:background 300ms}
+.knot.on{background:var(--tomato)}
+.eyebrow{margin:0;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink)}
+h2{margin:8px 0 0;max-width:760px;font:500 38px/1.1 "Newsreader",serif;letter-spacing:-.01em}
+.cap{margin:10px 0 0;max-width:640px;font:400 17px/1.55 "Newsreader",serif;color:var(--soft)}
+details.more{margin-top:18px;max-width:700px}
+details.more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:600 13px "Instrument Sans",sans-serif;color:var(--tomato-ink)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;line-height:1}
+details.more[open] summary::before{content:"–"}
+details.more .in{margin-top:12px;padding:14px 18px;border-left:2px solid rgba(226,74,43,.35);font:400 16px/1.6 "Newsreader",serif;color:#3F3933}
+details.more .in p{margin:0 0 10px}
+details.more .in p:last-child{margin:0}
+
+/* ---------- the drawn product UI (redrawn for this page, not screenshots) ---------- */
+.ui{position:relative;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16);padding:16px;font:13px/1.4 "Instrument Sans",sans-serif;color:#24211E;text-align:left}
+.ui .top{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #EEE9E1}
+.ui .step{font-weight:600}
+.ui .num{color:#8A8178;font-weight:500}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.04em}
+.badge.fail{background:#FDE7E2;color:#B8361C}
+.badge.heal{background:#E5F1E8;color:#2F6B43}
+.badge.wait{background:#FFF3D6;color:#8A5A0B}
+.mono{font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:#6B625A}
+.ui .err{margin-top:10px;padding:8px 10px;border-radius:6px;background:#F7F4EF}
+.ui .lines{display:grid;gap:6px;margin-top:10px}
+.ui .lines i{display:block;height:7px;border-radius:4px;background:#E9E3D9}
+.ui .say{margin-top:12px;font:500 14px/1.4 "Instrument Sans",sans-serif}
+.ui .lbl{margin-top:12px;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8178}
+.ui .proof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ui .thumb{position:relative;height:62px;border-radius:6px;background:#F2EEE7;overflow:hidden}
+.ui .thumb span{position:absolute;left:6px;bottom:4px;font:600 9.5px "Instrument Sans",sans-serif;color:#8A8178}
+.ui .thumb b{position:absolute;width:30px;height:12px;border-radius:3px;background:#2B2520}
+.ui .thumb b.moved{outline:2px dashed #E24A2B;outline-offset:3px}
+.ui .fix{margin-top:6px;padding:10px;border:1px solid #EEE9E1;border-radius:8px}
+.ui .fix .t{font-weight:600}
+.reach{display:inline-flex;margin-top:6px;height:20px;padding:0 8px;border-radius:999px;background:#FFF1EC;color:#B8361C;font:600 10.5px "Instrument Sans",sans-serif;align-items:center}
+.btns{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #EEE9E1}
+.b{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;border:1px solid #DDD5C9;background:#fff;font:600 11.5px "Instrument Sans",sans-serif;color:#2B2520}
+.b.pri{background:#E24A2B;border-color:#E24A2B;color:#fff}
+.b.ghost{border-style:dashed;color:#8A8178}
+.ui .link{margin-top:8px;font:600 11.5px "Instrument Sans",sans-serif;color:#B8361C}
+.ui .radio{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12.5px}
+.ui .radio i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid #B9AFA2}
+.ui .radio.on i{border:4px solid #2B2520}
+.ui .old{text-decoration:line-through;color:#A1978A}
+.ui .arrowto{color:#2F6B43;font-weight:600}
+.pin{position:absolute;z-index:3;width:24px;height:24px;border-radius:50%;background:#E24A2B;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px "Instrument Sans",sans-serif;box-shadow:0 0 0 3px var(--paper),0 3px 8px rgba(0,0,0,.25)}
+.pin.dark{background:#2B2520}
+.zap{position:absolute;z-index:3;padding:5px 9px;border-radius:6px;background:#2B2520;color:#fff;font:600 11px "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+
+/* hero: before → after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;margin-top:38px}
+.ba .side-l,.ba .side-r{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 30px;align-items:start}
+.ba .tag{grid-column:1/-1}
+.ba .side-l .legend,.ba .side-r .legend{margin-top:0}
+.ba .tag{font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ba .tag.after{color:var(--tomato-ink)}
+.ba .mid{display:flex;justify-content:center;width:calc(100% - 290px);padding:10px 0 14px;color:var(--tomato)}
+.ba .mid svg{transform:rotate(90deg)}
+.stack{position:relative;min-height:340px}
+.stack > .ui:first-child{width:70%}
+.stack .atto{position:absolute;right:0;top:112px;width:58%;transform:rotate(1.5deg)}
+.legend{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:6px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.35 "Instrument Sans",sans-serif}
+.legend .pin{position:static;flex:none;box-shadow:none}
+.legend.dark .pin{background:#2B2520}
+.real{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.real img{display:block;width:100%;height:auto}
+.legend .pin{font-size:11px}
+.shotf{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 26px rgba(60,40,10,.14)}
+.shotf img{display:block;width:100%;height:auto}
+.said{display:grid;gap:12px;margin-top:26px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr);align-items:center}
+.row .ar{display:flex;justify-content:center;color:var(--tomato)}
+.row .do{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border-radius:10px;font:500 15px/1.4 "Instrument Sans",sans-serif;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.row .do .pin{position:static;flex:none;box-shadow:none}
+.panelfig{position:relative;margin:30px 0 0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.panelfig img{display:block;width:100%;border-radius:12px}
+.panelfig .pin{transform:translate(-50%,-50%)}
+.panelfig figcaption{position:absolute;left:0;right:0;top:100%;margin-top:10px;font:italic 14px "Newsreader",serif;color:var(--soft)}
+.statline{display:flex;gap:18px;align-items:center;margin-top:64px;padding:16px 20px;background:var(--card);border-radius:10px}
+.statline b{font:500 44px/1 "Newsreader",serif;color:var(--tomato)}
+.statline span{font:500 15px/1.45 "Instrument Sans",sans-serif}
+.drawn{margin-top:10px;font:italic 13px "Newsreader",serif;color:var(--faint)}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.g{padding:18px 18px 20px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08);border-top:4px solid var(--c,#E24A2B)}
+.g i{display:block;font-style:normal;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c,#E24A2B)}
+.g b{display:block;margin-top:8px;font:500 21px/1.25 "Newsreader",serif;color:var(--ink)}
+
+/* problem flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:26px;flex-wrap:wrap}
+.flow .f{flex:1 1 150px;padding:14px 14px 16px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.flow .f.bad{background:#FFE9E2;box-shadow:inset 0 0 0 2px #E24A2B}
+.flow .f small{display:block;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.flow .f.bad small{color:#B8361C}
+.flow .f b{display:block;margin-top:6px;font:500 17px/1.3 "Newsreader",serif;color:#2B2520}
+.flow .ar{flex:none;width:28px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.person{padding:16px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--c,#E24A2B);color:#fff;display:flex;align-items:center;justify-content:center;font:500 21px "Newsreader",serif}
+.ill{height:200px;margin:-16px -16px 2px;border-radius:8px 8px 0 0;background:var(--bg);overflow:hidden}
+.ill svg{display:block;width:100%;height:100%}
+.person .name{margin-top:10px;font:500 19px/1.15 "Newsreader",serif}
+.person .role{font:500 12px "Instrument Sans",sans-serif;color:var(--soft)}
+.person .need{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:500 14px/1.4 "Instrument Sans",sans-serif}
+.person .need i{display:block;font-style:normal;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#E24A2B);margin-bottom:3px}
+.tagline{display:inline-block;margin-top:14px;padding:4px 10px;border:1px solid rgba(110,90,60,.35);border-radius:999px;font:500 12px "Instrument Sans",sans-serif;color:var(--soft)}
+
+/* research: big stat + speech bubbles */
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.stat{padding:20px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.stat .n{font:500 64px/1 "Newsreader",serif;color:var(--tomato)}
+.stat .t{margin-top:6px;font:500 15px/1.35 "Instrument Sans",sans-serif}
+.stat .s{margin-top:8px;font:13px/1.4 "Instrument Sans",sans-serif;color:var(--soft)}
+.donut{width:100%;height:12px;border-radius:6px;margin-top:14px;background:linear-gradient(90deg,#E24A2B 0 42%,#E9B4A6 42% 59%,#D9CFBE 59% 100%)}
+.bubbles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bub{position:relative;padding:14px 16px;background:#fff;border-radius:14px 14px 14px 4px;box-shadow:0 2px 3px rgba(0,0,0,.06),0 8px 18px rgba(60,40,10,.08);font:500 15.5px/1.4 "Newsreader",serif;color:#2B2520}
+.bub small{display:block;margin-top:6px;font:500 11px "Instrument Sans",sans-serif;color:var(--faint)}
+.bub.key{background:#2B2520;color:#FBF6EA}
+.bub.key small{color:#C9BFAE}
+.para{margin-top:10px;font:italic 12.5px "Newsreader",serif;color:var(--faint)}
+
+/* other tools */
+.scale{margin-top:26px}
+.scale .ends{display:flex;justify-content:space-between;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.track{position:relative;height:96px;margin-top:8px}
+.track .ln{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#C9BFAE,var(--tomato))}
+.dotp{position:absolute;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:120px;text-align:center}
+.dotp i{width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px #8A8178}
+.dotp b{font:600 13px "Instrument Sans",sans-serif}
+.dotp span{font:12px/1.3 "Instrument Sans",sans-serif;color:var(--soft)}
+.dotp.me i{background:var(--tomato);box-shadow:0 0 0 4px rgba(226,74,43,.25)}
+.dotp.me b{color:var(--tomato-ink)}
+.callout{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:8px;background:#FFF1EC;font:500 15px "Instrument Sans",sans-serif;color:#2B2520}
+.callout b{color:var(--tomato-ink)}
+
+/* iterations */
+.dots{display:flex;align-items:center;gap:0;margin-top:26px}
+.dots .d{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:58px;font:600 11px "Instrument Sans",sans-serif;color:var(--soft)}
+.dots .d i{width:14px;height:14px;border-radius:50%;background:#D9CFBE}
+.dots .d.mine i{background:#F2A894}
+.dots .d.key i{width:20px;height:20px;background:var(--ink)}
+.dots .d.key.mine i{background:var(--tomato)}
+.dots .d u{text-decoration:none;font:600 9px "Instrument Sans",sans-serif;letter-spacing:.06em;color:var(--cloth);height:12px}
+.dots .rail{flex:1;height:2px;background:repeating-linear-gradient(90deg,#C9BFAE 0 6px,transparent 6px 10px);margin-bottom:28px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px;align-items:start}
+.frame figcaption{margin-top:10px;font:500 14px/1.35 "Instrument Sans",sans-serif}
+.frame figcaption i{display:block;font-style:normal;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.frame figcaption em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(47,74,54,.12);font:600 10.5px "Instrument Sans",sans-serif;font-style:normal;color:var(--cloth)}
+.frame{margin:0}
+.mini{padding:10px;font-size:10px;border-radius:9px;min-height:150px;box-sizing:border-box}
+.mini .top{padding-bottom:6px}
+.mini .say{font-size:11px;margin-top:8px}
+.mini .lines{gap:4px;margin-top:6px}
+.mini .lines i{height:5px}
+.mini .btns{margin-top:8px;padding-top:6px;gap:4px}
+.mini .b{height:18px;padding:0 6px;font-size:9px;border-radius:5px}
+.mini .badge{height:16px;font-size:9px;padding:0 6px}
+.mini .reach{height:16px;font-size:9px}
+.mini .thumb{height:34px}
+.mini .tabs{display:flex;gap:10px;margin-top:6px;font:600 9px "Instrument Sans",sans-serif;color:#8A8178}
+.mini .tabs b{color:#2B2520;border-bottom:2px solid #E24A2B}
+.credit{margin-top:16px;font:500 13px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+
+/* decisions */
+.decs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.dec{padding:18px;background:var(--card);border-radius:10px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.dec h3{margin:0;font:500 21px/1.25 "Newsreader",serif}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;margin-top:14px}
+.vs .x,.vs .y{padding:10px;border-radius:8px;background:#fff;font:12px/1.35 "Instrument Sans",sans-serif;min-height:58px;box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.vs .x{opacity:.75}
+.vs .x small,.vs .y small{display:block;font:600 9.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8178;margin-bottom:5px}
+.vs .y small{color:#B8361C}
+.vs .ar{display:flex;justify-content:center;color:var(--tomato)}
+.dec .why{margin-top:12px;font:500 14px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+.dec .why b{color:var(--ink)}
+
+/* outcome */
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.ol{padding:18px;background:var(--card);border-radius:10px}
+.ol h4{margin:0 0 10px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ol.yes h4{color:#2F6B43}
+.ol.no h4{color:#B8361C}
+.ol ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ol li{display:flex;gap:10px;font:500 15px/1.4 "Instrument Sans",sans-serif}
+.ol li i{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.ol.yes li i{background:#2F6B43}
+.ol.no li i{background:#B8361C}
+.measure{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.measure span{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13.5px "Instrument Sans",sans-serif}
+.lesson{margin-top:40px;padding:28px 32px;border-radius:12px;background:#2B2520;color:#FBF6EA}
+.lesson i{display:block;font-style:normal;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A894}
+.lesson p{margin:8px 0 0;font:500 28px/1.3 "Newsreader",serif}
+.note{display:inline-block;margin-top:16px;padding:10px 14px;background:#FFF7D6;box-shadow:0 2px 3px rgba(0,0,0,.08),0 8px 14px rgba(60,40,10,.12);transform:rotate(-1deg);font:400 14.5px/1.45 "Newsreader",serif;color:#3F3933}
+.note b{font:600 10px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink);margin-right:6px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:28px;border-top:1px solid var(--line)}
+.next a{color:var(--ink);text-decoration:none;font:500 22px "Newsreader",serif}
+.next a span{display:block;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink);margin-bottom:4px}
+.next a:hover{color:var(--tomato)}
+.src{margin-top:12px;font:400 12.5px/1.5 "Instrument Sans",sans-serif;color:var(--soft)}
+.src a{color:var(--soft)}
+
+/* ---- NIGHT ---- */
+.pf.night{--paper:#0E1934;--card:#14224A;--ink:#ECE5D9;--soft:#B7AD9F;--faint:#968C7E;--tomato-ink:#F07A5C;--line:rgba(255,255,255,.14);background:#08112A;background:linear-gradient(180deg,#0A1430 0%,#08112A 45%,#0C1A3D 100%)}
+.pf.night .page{background:radial-gradient(120% 50% at 50% 0%,#17295A 0%,#0F1C3D 45%,transparent 75%),linear-gradient(180deg,#0E1934 0%,#0B1530 60%,#0E1C40 100%)}
+.pf.night .themebtn svg{fill:none}
+html.night-theme body{background:#08112A}
+.pf.night .woven{background:#F3EBDB}
+.pf.night .themebtn{background:#16244A;color:#F3E9D8}
+.pf.night .page::after{opacity:.08}
+.pf.night .page::before{opacity:.25}
+.pf.night .chip{background:rgba(255,255,255,.07)}
+.pf.night .listen{border-color:rgba(255,255,255,.3)}
+.pf.night details.more .in{color:#D9D1C4}
+.pf.night .flow .f.bad{background:#3A1E2E}
+.pf.night .flow .f b{color:#ECE5D9}
+.pf.night .flow .f.bad small{color:#F07A5C}
+.pf.night .bub{background:#1B2B55;color:#ECE5D9}
+.pf.night .bub.key{background:#F3EBDB;color:#1B2440}
+.pf.night .bub.key small{color:#6B625A}
+.pf.night .callout{background:#3A1E2E;color:#ECE5D9}
+.pf.night .dotp i{background:#0E1934}
+.pf.night .lesson{background:#F3EBDB;color:#14224A}
+.pf.night .lesson i{color:#B8361C}
+.pf.night .pin{box-shadow:0 0 0 3px #0E1934,0 3px 8px rgba(0,0,0,.4)}
+.pf.night .pin.dark{background:#ECE5D9;color:#0E1934}
+.pf.night .dots .d.key i{background:#ECE5D9}
+.pf.night .dots .d.key.mine i{background:var(--tomato)}
+
+.jr .f{flex:1 1 120px}
+.jr .f b{font-size:16px}
+.jr .f.gap{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border:0}
+.jr .f.gap b{color:var(--soft)}
+.cov{display:block;margin-top:10px;font:500 12.5px/1.35 "Instrument Sans",sans-serif;color:#2F6B43}
+.f.gap .cov{color:#B8361C}
+.h3{margin:8px 0 0;font:500 30px/1.2 "Newsreader",serif}
+.ol.dev h4{color:#B8361C}.ol.tst h4{color:#2F6B43}.ol.nx h4{color:var(--tomato-ink)}
+.ol.dev li i{background:#B8361C}.ol.tst li i{background:#2F6B43}.ol.nx li i{background:var(--tomato)}
+.ol.nx{margin-top:14px}
+.pf.night .jr .f.gap b{color:#B9B2A6}
+.pf.night .cov{color:#8FD0A2}.pf.night .f.gap .cov{color:#F07A5C}
+.lad{list-style:none;margin:16px 0 0 6px;padding:0 0 0 20px;border-left:2px solid var(--line);display:grid;gap:14px}
+.lad li{position:relative;font:500 14.5px/1.4 "Instrument Sans",sans-serif}
+.lad li::before{content:"";position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px #B9AE9C}
+.lad li.mine::before{background:var(--tomato);box-shadow:none}
+.lad li.now{padding:10px 12px;margin-left:-6px;background:rgba(47,107,67,.10);border-radius:8px}
+.lad li.now::before{left:-21px;top:13px;background:#2F6B43;box-shadow:none}
+.lad small{display:block;margin-bottom:2px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lad li.mine small{color:var(--tomato-ink)}
+.lad li.now small{color:#2F6B43}
+.lad em{display:block;margin-top:3px;font:italic 400 14.5px/1.4 "Newsreader",serif;color:var(--soft)}
+.lad-key{display:flex;gap:16px;margin-top:14px;font:500 12.5px "Instrument Sans",sans-serif;color:var(--soft)}
+.lad-key .k::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;vertical-align:-1px;box-shadow:inset 0 0 0 2px #B9AE9C}
+.lad-key .k.mine::before{background:var(--tomato);box-shadow:none}
+.lad-key .k.now::before{background:#2F6B43;box-shadow:none}
+.pf.night .lad li.now{background:rgba(143,208,162,.12)}
+.pf.night .lad li.now small{color:#8FD0A2}
+.shipfig{margin:30px 0 0}
+.shipfig img{display:block;width:100%;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.shipfig figcaption{margin-top:10px;font:italic 15px/1.45 "Newsreader",serif;color:var(--soft)}
+.vid{margin:34px 0 0}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#F4ECDA;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.vid figcaption{margin-top:10px;font:italic 15px/1.45 "Newsreader",serif;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px}
+.toc b{margin-right:6px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.toc button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13.5px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;transition:border-color 150ms,color 150ms}
+.toc button:hover{border-color:var(--tomato);color:var(--tomato-ink)}
+.toc button i{font-style:normal;margin-right:6px;color:var(--faint)}
+.ill img.pix{display:block;width:208px;height:208px;margin:-8px auto 0;image-rendering:pixelated;image-rendering:crisp-edges}
+@media (max-width: 960px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:110px 16px 80px}
+  .col{grid-column:1}
+  .spine,.knot{display:none}
+  h1{font-size:46px}
+  h2{font-size:30px}
+  .ba{grid-template-columns:minmax(0,1fr)}
+  .ba .mid{width:100%}
+  .ba .side-l,.ba .side-r{grid-template-columns:minmax(0,1fr)}
+  .legend,.glance,.people,.frames,.decs,.out,.bubbles{grid-template-columns:minmax(0,1fr)}
+  .learn{grid-template-columns:minmax(0,1fr)}
+  .flow .ar{transform:rotate(90deg);width:100%;height:24px}
+  .track{height:auto;display:grid;gap:12px}
+  .track .ln{display:none}
+  .dotp{position:static;transform:none;flex-direction:row;width:auto;text-align:left}
+  .dots{overflow-x:auto}
+  .woven{display:none}
+  .stack{min-height:0}
+  .stack > .ui:first-child{width:auto}
+  .stack .atto{position:relative;top:auto;width:auto;margin-top:12px}
+}
+@media (max-width: 640px){
+  .wrap{padding-top:92px}
+  .bookmark{left:14px;width:54px;height:66px;padding-bottom:16px;font-size:8.5px}
+  .bookmark:hover{height:72px}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .row .ar{transform:rotate(90deg);height:20px}
+  .runhead{padding-right:54px}
+  h1{font-size:40px}
+  h2{font-size:27px}
+}
+@media (prefers-reduced-motion: reduce){.page{animation:none}}
+.steam{transform-box:fill-box;transform-origin:50% 100%;animation:steam 2.4s ease-in-out infinite}
+.steam.s2{animation-delay:-1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(2px) scaleY(.7)}30%{opacity:1}70%{opacity:.8;transform:translateY(-1.5px) scaleY(1.1) skewX(-8deg)}100%{opacity:0;transform:translateY(-3.5px) scaleY(1.2) skewX(6deg)}}
+@media (prefers-reduced-motion: reduce){.steam{animation:none}}
+</style>
+</helmet>
+
+<div class="pf {{ themeCls }}" ref="{{ rootRef }}">
+  <a class="bookmark" href="index.html#work" onClick="{{ toStops }}">All<br>stops</a>
+  <a class="woven" href="index.html"><b>JAANVI</b><i>product designer · made in India</i></a>
+  <button class="themebtn" type="button" onClick="{{ toggleNight }}" aria-pressed="{{ nightPressed }}" aria-label="{{ nightLabel }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path><path class="steam s1" d="M6.2 5.6c-.7-.9.7-1.6 0-2.6"></path><path class="steam s2" d="M9.2 5.6c-.7-.9.7-1.6 0-2.6"></path></svg></button>
+
+  <article class="page">
+    <div class="spine" aria-hidden="true">
+      <svg ref="{{ spineRef }}" preserveAspectRatio="none" viewBox="0 0 20 1000">
+        <path d="M10 0 V1000" stroke="rgba(110,90,60,.25)" stroke-width="1.5" stroke-dasharray="2 8" fill="none" vector-effect="non-scaling-stroke"></path>
+        <path ref="{{ threadRef }}" d="M10 0 V1000" stroke="#E24A2B" stroke-width="3" stroke-dasharray="14 9" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" style="clip-path: inset(0 0 100% 0)"></path>
+      </svg>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ===================== OPENING: the whole story in one look ===================== -->
+      <header class="col">
+        <div class="runhead"><span>The Trail · Testsigma</span><span class="r">Stop 1 of 3</span></div>
+        <h1>Analyser Agent</h1>
+        <p class="dek">An AI explains why a test failed and offers a fix. I redesigned the moment a tester decides whether to trust it.</p>
+        <div class="chips">
+          <span class="chip"><i>Role</i>Product designer</span>
+          <span class="chip"><i>Timeline</i>4 weeks</span>
+          <span class="chip"><i>Surface</i>Step result panel</span>
+          <span class="chip"><i>Status</i>Shipped</span>
+          <button class="listen" type="button" onClick="{{ listen }}" aria-pressed="{{ pressed }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ icon }}" fill="currentColor"></path></svg>{{ listenText }}</button>
+        </div>
+
+        <figure class="vid"><video ref="{{ vidRef }}" src="./assets/92029714a2a70d4ab46a67ad373abe69.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="A 27-second walkthrough of my V8 redesign: a failed step with a plain reason, the heal waiting for approval, the saved locator next to the one working now, the recording next to this run, and the locator being replaced."></video><figcaption>27 seconds: my V8 in Figma, from a failed step to a replaced locator. Sample test data.</figcaption></figure>
+
+        <div class="ba">
+          <!-- BEFORE -->
+          <div class="side-l">
+            <span class="tag">Before · the original analyser</span>
+            <figure class="real"><img src="./assets/579257f82f268ebdcdb14c460918085d.jpg" alt="The original Analyzer Agent side panel: an error type, a root cause that repeats the error, a screenshot, three generic suggestions and buttons for Deep Analysis, Report Bug and Fix using Live Editor."></figure>
+            <div class="legend dark">
+              <div><span class="pin dark">✕</span>Opens in a separate panel</div>
+              <div><span class="pin dark">✕</span>Root cause repeats the error</div>
+              <div><span class="pin dark">✕</span>Generic tips, no single fix</div>
+            </div>
+          </div>
+          <div class="mid" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 H36 M26 3 L36 12 L26 21"></path></svg></div>
+          <!-- AFTER -->
+          <div class="side-r">
+            <span class="tag after">After · my redesign (V8, Figma)</span>
+            <figure class="real"><img src="./assets/47c50fce9a9a596f5ddb5ab28f233a3f.jpg" alt="My V8 redesign of a failed step: status and a plain reason on top, the error code as a small tag, Analysis, Locators, Logs, Step Settings and Metadata tabs, a healed-step card with Approve as Primary or Ignore and 12 linked test cases, the saved locator next to the one working now with Reject or Approve as Primary, and the recording next to this run below."></figure>
+            <div class="legend">
+              <div><span class="pin">✓</span>A plain reason first, the code as a small tag</div>
+              <div><span class="pin">✓</span>The heal waits for you: Approve or Ignore, with the tests it touches</div>
+              <div><span class="pin">✓</span>Proof: the saved locator next to the one working now, then recording vs this run</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="drawn">Real screens: the original product, and my V8 in Figma (its test data is made up).</p>
+
+        <div class="glance">
+          <div class="g" style="--c: #2B2520"><i>Problem</i><b>Testers couldn't check the AI's fixes.</b></div>
+          <div class="g" style="--c: #E24A2B"><i>What I did</i><b>Put proof next to one fix, with a way to say no.</b></div>
+          <div class="g" style="--c: #2F6B43"><i>Result</i><b>The approval step for auto-heals shipped.</b></div>
+        </div>
+        <nav class="toc" aria-label="Jump to a section"><b>Jump to</b>
+          <button type="button" data-to="0" onClick="{{ jump }}"><i>01</i>Problem</button>
+          <button type="button" data-to="1" onClick="{{ jump }}"><i>02</i>People</button>
+          <button type="button" data-to="2" onClick="{{ jump }}"><i>03</i>Research</button>
+          <button type="button" data-to="3" onClick="{{ jump }}"><i>04</i>Other tools</button>
+          <button type="button" data-to="4" onClick="{{ jump }}"><i>05</i>Iterations</button>
+          <button type="button" data-to="5" onClick="{{ jump }}"><i>06</i>Decisions</button>
+          <button type="button" data-to="6" onClick="{{ jump }}"><i>07</i>Outcome</button>
+        </nav>
+      </header>
+
+      <!-- ===================== 01 PROBLEM ===================== -->
+      <section class="sec col" data-sec="0">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">01 · The problem</p>
+        <h2>One wrong click could quietly break a dozen tests.</h2>
+        <div class="flow">
+          <div class="f"><small>1</small><b>A test step fails</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>2</small><b>Tester opens a separate AI panel</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>3</small><b>It repeats the error and offers shortcuts</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f bad"><small>4 · Risk</small><b>One click applies it to a shared element</b></div>
+        </div>
+        <p class="cap">So support engineers ignored it, leads couldn't trust it at scale, and pre-sales couldn't demo it.</p>
+        <details class="more"><summary>Read more</summary><div class="in">
+          <p>The AI could only look at the page, not check it. An element behind a popup or below the scroll looked missing, and a slow page was called a "flow change".</p>
+          <p>Many of its fixes hid the problem instead of solving it: wait longer, skip the step, ignore the result. The test turns green but stops testing.</p>
+          <p>The request to fix it came from pre-sales, through support. The product spec put it plainly: a wrong heal is worse than no heal.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 02 PEOPLE ===================== -->
+      <section class="sec col" data-sec="1">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">02 · Who it's for</p>
+        <h2>Three people, one need: check it, then decide.</h2>
+        <div class="people">
+          <div class="person" style="--c: #E24A2B"><div class="ill" style="--bg: #FBE3DA"><img class="pix" src="./assets/cd4b62e056fa5d75c2d39fcfe091dda5.png" alt="Pixel portrait of Ravi, a support engineer with a headset and a beard"></div><div class="name">Ravi</div><div class="role">Support engineer</div><div class="need"><i>Needs</i>Proof, so he can overrule a wrong answer fast</div></div>
+          <div class="person" style="--c: #8A5A2B"><div class="ill" style="--bg: #F1E2CC"><img class="pix" src="./assets/0ba89bba4b80a6514884792e157b7079.png" alt="Pixel portrait of Arjun, a QA lead with glasses and an ID lanyard"></div><div class="name">Arjun</div><div class="role">QA lead</div><div class="need"><i>Needs</i>To see how many tests each fix touches</div></div>
+          <div class="person" style="--c: #6A4A7A"><div class="ill" style="--bg: #ECE0EE"><img class="pix" src="./assets/e66d203d787495085ffba6807650192d.png" alt="Pixel portrait of Sana, a pre-sales engineer with her hair in a bun and gold hoops"></div><div class="name">Sana</div><div class="role">Pre-sales engineer</div><div class="need"><i>Needs</i>An answer she can explain in a demo</div></div>
+        </div>
+        <span class="tagline">Proto-personas built from the roles I worked with · illustrations are not real people</span>
+        <details class="more"><summary>Their stories, before and after</summary><div class="in">
+          
+          <p><b>Ravi.</b> <i>Before:</i> a test fails at "Click on Setup". The step's screenshot is there, but the AI's answer sits in a separate panel and only repeats the error. So he can't check one against the other, and digs through logs himself. <i>After:</i> the AI's reason sits right above the screenshot. It says "update the Setup element"; the screenshot shows the login page with "wrong username or password". They don't match, so he sees the AI is wrong in one glance and leaves the fix alone.</p>
+          <p><b>Arjun.</b> <i>Before:</i> Monday morning, 40 failures, and every one means opening a second panel. <i>With my redesign:</i> routine heals are one click to approve, so his time goes to the few that need thought.</p>
+          <p><b>Sana.</b> <i>Before:</i> mid-demo, the AI calls a slow page a "flow change" and the prospect asks why. She has no answer. <i>With my redesign:</i> the reason is one plain sentence with proof under it, and nothing changes until she says yes.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 03 RESEARCH ===================== -->
+      <section class="sec col" data-sec="2">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">03 · What I learned, and what it changed</p>
+        <h2>Checking the AI took longer than fixing it. So checking had to get faster.</h2>
+        <p class="cap">What the QA and support team told me, and how the panel answers each point.</p>
+        <div class="said">
+          <div class="row"><div class="bub">Error codes mean nothing to us.<small>QA team</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">2</span><span>Lead with what failed and why, in plain words. The code shrinks to a small tag.</span></div></div>
+          <div class="row"><div class="bub">Don't show me logs first.<small>QA team</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">5</span><span>Logs move behind a tab or icon, one click away.</span></div></div>
+          <div class="row"><div class="bub">The locator makes sense. That's what I change.<small>QA team</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">3</span><span>Keep locators one click away: a Locators tab, and the saved locator next to the one working now.</span></div></div>
+          <div class="row"><div class="bub key">I just update the element myself. It's quicker than checking the AI.<small>Support engineer</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">4</span><span>He was going to change the locator anyway. So the card shows his proof right there: the step <b>passed</b> with the new locator, the screenshot from the recording sits next to this run's, and the old and new locators are one click away. If they match, Approve as Primary does his job in one click. If not, Ignore.</span></div></div>
+        </div>
+        <p class="cap">And the very top answers the first questions at a glance: did it fail, which step, and when <span class="pin" style="position: static; display: inline-flex; width: 20px; height: 20px; font-size: 11px; vertical-align: -3px; box-shadow: none">1</span></p>
+        <figure class="panelfig">
+          <img src="./assets/a9df9bf03450995e2d4cda686d70adb8.jpg" alt="My V8 panel for a healed step: status Passed with date and time, the plain reason, Analysis, Locators and Logs tabs, the error code as a small tag, a Healed this step card with Approve as Primary and Ignore and a count of linked test cases, a link to the saved locators, and visual evidence below.">
+          <span class="pin" style="left: 45.1%; top: 15.5%">1</span>
+          <span class="pin" style="left: 45.1%; top: 19.9%">2</span>
+          <span class="pin" style="left: 45.1%; top: 60.4%">3</span>
+          <span class="pin" style="left: 65%; top: 53.4%">4</span>
+          <span class="pin" style="left: 63%; top: 28.7%">5</span>
+          <figcaption>My V8 in Figma. In the panel, top to bottom: the screenshots of the run sit below the decision, not above it.</figcaption>
+        </figure>
+        <div class="statline"><b>42%</b><span>of failures were "element not found", from my own count of failure codes. So a locator fix is the decision testers make most often, and the one worth making fastest.</span></div>
+        <details class="more"><summary>Where this came from</summary><div class="in">
+          <p>The change request from pre-sales; conversations with the QA and support team (paraphrased above); the product specs, which named the AI's defects; my own count of failure codes; a live audit, where the AI suggested fixing an element on a page that never loaded; and an expert walkthrough of every version with the three proto-personas (a structured review, not user testing). After the project, I also showed all nine versions to a working QA engineer in one session (below).</p>
+          <p>The tabbed layout came from the team's V7; my V8 built these answers into it.</p>
+        </div></details>
+
+        <p class="eyebrow" style="margin-top: 84px">Later · after the project</p>
+        <h3 class="h3">I walked a working QA engineer through all nine versions.</h3>
+        <p class="cap">His path through a failed test, in his order, and whether my V8 answers each step.</p>
+        <div class="flow jr">
+          <div class="f"><small>1</small><b>Read the error and its type</b><span class="cov">✓ V8: plain reason, code as a tag</span></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>2</small><b>Find what caused it</b><span class="cov">✓ V8: the cause in one sentence</span></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>3</small><b>Check the screenshot</b><span class="cov">✓ V8: recording next to this run</span></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f gap"><small>4</small><b>Redo it by hand, read the server logs</b><span class="cov">○ Gap: no page link, no server calls</span></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f gap"><small>5 · The real question</small><b>A bug in the app, or a problem in the test?</b><span class="cov">○ Gap: the panel never says</span></div>
+        </div>
+        <p class="cap">Step 5 decides who fixes it. Get it wrong and the problem goes to the wrong person.</p>
+        <div class="out">
+          <div class="ol dev"><h4>Developer fixes</h4><ul>
+            <li><i aria-hidden="true">→</i>The server was slow or failed</li>
+            <li><i aria-hidden="true">→</i>The app broke by mistake, like a button losing its hidden id</li>
+          </ul></div>
+          <div class="ol tst"><h4>Tester fixes</h4><ul>
+            <li><i aria-hidden="true">→</i>The app changed on purpose, like a renamed button</li>
+            <li><i aria-hidden="true">→</i>A weak locator, wrong test data, or flaky timing</li>
+          </ul></div>
+        </div>
+        <p class="cap" style="margin-top: 26px">Only a renamed button or a weak locator is fixed by a new locator. So the AI's usual answer, "update the locator", is right less often than it sounds.</p>
+        <details class="more"><summary>What he said, and what it changes</summary><div class="in">
+        <div class="said">
+          <div class="row"><div class="bub">The sections below the screenshots are good for a beginner, or a PM. Nice to have, not a must.<small>QA engineer</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span>Backs the move to tabs: the extra detail stays one click away.</span></div></div>
+          <div class="row"><div class="bub">Show me the link of the page where it failed.<small>QA engineer</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span>Cheap to save. If it still says /login, he knows an earlier step failed before he opens the screenshot.</span></div></div>
+          <div class="row"><div class="bub">The locators screen is great, but I couldn't tell it was trying them one by one.<small>QA engineer</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span>My V8's Locators tab already lists each try. He still couldn't read it as a sequence, so the order has to be obvious: numbered tries, ✕ ✕ ✓, step passed.</span></div></div>
+          <div class="row"><div class="bub key">Comparing with the recording matters. But can it store the page for every step?<small>QA engineer</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span>A real cost I hadn't weighed. Saving every element's page code for every step is heavy, so it's a question for engineering early, not after the design.</span></div></div>
+        </div>
+        </div></details>
+      </section>
+
+      <!-- ===================== 04 OTHER TOOLS ===================== -->
+      <section class="sec col" data-sec="3">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">04 · How others do it</p>
+        <h2>Most tools let the AI act first. The safer ones ask.</h2>
+        <div class="scale">
+          <div class="ends"><span>AI acts alone</span><span>Person decides</span></div>
+          <div class="track">
+            <div class="ln" aria-hidden="true"></div>
+            <div class="dotp" style="left: 6%"><i></i><b>Testim</b><span>Swaps it silently</span></div>
+            <div class="dotp" style="left: 27%"><i></i><b>mabl</b><span>Heals, review later</span></div>
+            <div class="dotp" style="left: 48%"><i></i><b>BrowserStack</b><span>Explains, fix elsewhere</span></div>
+            <div class="dotp" style="left: 69%"><i></i><b>Katalon</b><span>Approve or discard</span></div>
+            <div class="dotp me" style="left: 91%"><i></i><b>My redesign</b><span>Proof, then decide</span></div>
+          </div>
+        </div>
+        <div class="callout"><b>The gap:</b> none of them showed how many tests a fix would touch.</div>
+        <p class="src">A look back, done after the project. Sources: <a href="https://docs.tricentis.com/testim/content/test-management/locators-auto-improve.htm">Testim</a> · <a href="https://help.mabl.com/hc/en-us/articles/19078598947092-Reviewing-auto-heals">mabl</a> · <a href="https://www.browserstack.com/docs/test-reporting-and-analytics/agents/test-failure-analysis">BrowserStack</a> · <a href="https://docs.katalon.com/katalon-studio/maintain-tests/self-healing-tests-in-katalon-studio">Katalon</a></p>
+      </section>
+
+      <!-- ===================== 05 ITERATIONS ===================== -->
+      <section class="sec col" data-sec="4">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">05 · Iterations</p>
+        <h2>Eight versions in four weeks. Then the team shipped a ninth.</h2>
+        <div class="dots" role="img" aria-label="Nine versions. V1 is the original. V2 to V4 and V8 are mine. V4, V7 and V8 were reviewed with QA. V9 is the live product, finished later by the team.">
+          <div class="d key"><i></i>V1<u></u></div><div class="rail"></div>
+          <div class="d mine"><i></i>V2<u></u></div><div class="rail"></div>
+          <div class="d mine"><i></i>V3<u></u></div><div class="rail"></div>
+          <div class="d key mine"><i></i>V4<u>QA</u></div><div class="rail"></div>
+          <div class="d"><i></i>V5<u></u></div><div class="rail"></div>
+          <div class="d"><i></i>V6<u></u></div><div class="rail"></div>
+          <div class="d key"><i></i>V7<u>QA</u></div><div class="rail"></div>
+          <div class="d key mine"><i></i>V8<u>QA</u></div><div class="rail"></div>
+          <div class="d key"><i></i>V9<u>LIVE</u></div>
+        </div>
+        <div class="frames">
+          <figure class="frame"><div class="shotf"><img src="./assets/28c4075b17de75403dba3ce65e596316.jpg" alt="Original: step list with the Analyzer Agent opened as a side panel."></div><figcaption><i>V1 · Original</i>Error in the list, answer in a side panel</figcaption></figure>
+          <figure class="frame"><div class="shotf"><img src="./assets/244701be09afe7148acb2390d99f205b.jpg" alt="My version: the analysis inside the result panel with a recording comparison."></div><figcaption><i>V2–V4 · Mine</i>Analysis moves into the panel, with proof<br><em>V4 reviewed with QA</em></figcaption></figure>
+          <figure class="frame"><div class="shotf"><img src="./assets/40ee0dc61b74e932c2c6c97fca04fa9e.jpg" alt="Team version: status, time and a plain reason on top, with Analysis, Screens and Logs tabs."></div><figcaption><i>V5–V7 · Team, tabbed</i>Reason first, screens and logs in tabs<br><em>Reviewed with QA</em></figcaption></figure>
+          <figure class="frame"><div class="shotf"><img src="./assets/47c50fce9a9a596f5ddb5ab28f233a3f.jpg" alt="My V8 in Figma: the step list, and the panel with a plain reason, a Locators tab, the heal waiting for approval, and the saved locator next to the one working now."></div><figcaption><i>V8 · Mine, in Figma</i>Plain reason, one fix, approval for heals<br><em>Reviewed with QA</em></figcaption></figure>
+          <figure class="frame"><div class="shotf"><img src="./assets/431d5c9ccf5200a6aced9f9f159e916b.jpg" alt="The live product: a healed step with Approve as Primary or Ignore, the old and new locator, Locators tried, and this run's screenshot below."></div><figcaption><i>V9 · Live, later</i>Approval for heals shipped, comparison behind a button<br><em>Finished by the team</em></figcaption></figure>
+        </div>
+        <p class="credit">Mine: V2 to V4, and V8 in Figma, built on the team's tabbed V7. V9 is the live product, finished later by the team on top of this work. The cross-run comparison, the earlier auto-heal designs and the tabbed direction came from teammates.</p>
+      </section>
+
+      <!-- ===================== 06 DECISIONS ===================== -->
+      <section class="sec col" data-sec="5">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">06 · How each call grew</p>
+        <h2>Four calls, from the first version to the live one.</h2>
+        <div class="lad-key"><span class="k mine">Mine</span><span class="k">Original or team</span><span class="k now">Live today</span></div>
+        <div class="decs">
+          <div class="dec">
+            <h3>"Fixed" isn't fixed until someone approves it</h3>
+            <ol class="lad">
+              <li class=""><small>Earlier auto-heal design</small>Heals were marked "Fixed automatically ✓" and applied straight away.<em>A wrong heal on a shared element quietly breaks many tests.</em></li>
+              <li class="mine"><small>Mine · V2–V4</small>"Healed · needs your review", with an Approve button.<em>The person decides, not the AI.</em></li>
+              <li class="mine"><small>Mine · V8</small>A "Healed this step" card: Approve as Primary or Ignore, and how many tests use that element.<em>A lead needs to see how far a fix spreads before saying yes.</em></li>
+              <li class="now"><small>Now · V9, live</small>The same card shipped: Approve as Primary or Ignore, the old and new locator, the locators tried, and the linked count.</li>
+            </ol>
+          </div>
+          <div class="dec">
+            <h3>Verdict first, reasoning one click away</h3>
+            <ol class="lad">
+              <li class=""><small>V1 · Original</small>The "root cause" repeated the error, then three generic tips.<em>Testers still didn't know what to do.</em></li>
+              <li class="mine"><small>Mine · V2–V4</small>A one-line verdict, with the full reasoning behind "View root cause".<em>The answer first, the reasoning only when they doubt it.</em></li>
+              <li class=""><small>Team · V5–V7</small>Status, time and a plain reason on top. Screens and logs moved into tabs.</li>
+              <li class="mine"><small>Mine · V8</small>One plain sentence on top, the error code shrunk to a small tag, "read more" for the rest.<em>The QA team said error codes meant nothing to them.</em></li>
+              <li class="now"><small>Now · V9, live</small>Heals explain themselves in one line. For failed steps, the diagnosis waits behind a button, to save cost.</li>
+            </ol>
+          </div>
+          <div class="dec">
+            <h3>The comparison gets its own place</h3>
+            <ol class="lad">
+              <li class=""><small>V1 · Original</small>One small, dark screenshot from this run.<em>Nothing to compare it with.</em></li>
+              <li class="mine"><small>Mine · V2–V4</small>"Recording vs this run" as its own section, above the other evidence.<em>That comparison is how a tester checks the AI in seconds.</em></li>
+              <li class="mine"><small>Mine · V8</small>The recording and this run side by side, each marked passed or failed.</li>
+              <li class="now"><small>Now · V9, live</small>This run's screenshot sits in the panel. The side-by-side opens from "Compare Steps", one click away.</li>
+            </ol>
+          </div>
+          <div class="dec">
+            <h3>The decision always in the same place</h3>
+            <ol class="lad">
+              <li class=""><small>V1 · Original</small>Deep Analysis, Report Bug and Fix using Live Editor, under the tips.<em>Three actions, and none of them was "say no".</em></li>
+              <li class="mine"><small>Mine · V2–V4</small>Every decision in one fixed footer: Apply, Edit, Reject.<em>The choice never moves as sections open.</em></li>
+              <li class=""><small>Team</small>Actions moved next to the thing they act on.<em>Clearer which fix a button belongs to.</em></li>
+              <li class="mine"><small>Mine · V8</small>Apply fix, Edit and Reject inside the fix card.</li>
+              <li class="now"><small>Now · V9, live</small>Approve as Primary or Ignore inside the heal card. Edit and Reject didn't ship.</li>
+            </ol>
+          </div>
+        </div>
+        <details class="more"><summary>Tradeoffs</summary><div class="in">
+          <p>The approval step adds one click for heals that were already right. The root cause behind a link means people who always want the reasoning have to click. The split sections make the panel longer. The fixed footer leaves less room for content on small screens.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 07 OUTCOME ===================== -->
+      <section class="sec col" data-sec="6">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">07 · Outcome</p>
+        <h2>The approval step shipped. The rest is still a gap.</h2>
+        <div class="out">
+          <div class="ol yes"><h4>Shipped</h4><ul>
+            <li><i aria-hidden="true">✓</i>Healed steps wait for a person: Approve as Primary or Ignore</li>
+            <li><i aria-hidden="true">✓</i>Shows how many tests use that element</li>
+          </ul></div>
+          <div class="ol no"><h4>Didn't ship</h4><ul>
+            <li><i aria-hidden="true">✕</i>Diagnosis on failed steps (moved behind a button, for cost)</li>
+            <li><i aria-hidden="true">✕</i>Reject, and undo after applying a fix</li>
+          </ul></div>
+        </div>
+        <figure class="shipfig"><img src="./assets/431d5c9ccf5200a6aced9f9f159e916b.jpg" alt="The live product today: a healed step with Approve as Primary or Ignore, the old and new locator, Locators tried, how many tests use the element, and this run's screenshot below."><figcaption>What's live today (V9), finished later by the team on top of this research. The approval step, the old and new locator side by side, and how many tests a heal touches all came out of it.</figcaption></figure>
+        <div class="note"><b>Honest note</b>Nothing was measured. In the live product the AI still suggested fixing an element on a page that never loaded: the exact mistake my proof and Reject were built to catch.</div>
+        <p class="cap" style="margin-top: 26px">What I'd measure next:</p>
+        <div class="measure"><span>Approve vs ignore rate</span><span>Time to first action</span><span>Fixes undone within a day</span><span>Analysis opens per failure</span><span>Trust rating, 1 to 7</span></div>
+        <div class="ol nx"><h4>What I'd design next, from the QA session</h4><ul>
+          <li><i aria-hidden="true">1</i>Proof that fits the error. Can't find it: the recording and the saved locator. Wrong result: the test data and server calls. Page never came: the page link and whether the site was up.</li>
+          <li><i aria-hidden="true">2</i>Clues for "bug or test problem?": how many tests failed on the same element, since which version, and whether the change is visible or hidden.</li>
+          <li><i aria-hidden="true">3</i>The link of the page where the step failed.</li>
+          <li><i aria-hidden="true">4</i>Make the order of locator tries obvious in the Locators tab.</li>
+          <li><i aria-hidden="true">5</i>Offer a new locator only when the locator is the problem.</li>
+        </ul></div>
+
+        <div class="lesson"><i>What I learned</i><p>With AI, the job isn't to show more of what it thinks. It's to make it easy to check, and easy to say no to.</p></div>
+
+        <nav class="next" aria-label="Chapter navigation">
+          <a href="index.html#work" onClick="{{ toStops }}"><span>← Back to</span>All stops</a>
+          <a href="index.html#work" onClick="{{ toStops }}" style="text-align: right"><span>Next stop →</span>QI dashboard, coming soon</a>
+        </nav>
+      </section>
+
+    </div>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  initialNight() {
+    try { const v = localStorage.getItem('jaanvi-theme-v2'); if (v === 'night') return true; if (v === 'day') return false; } catch (e) {}
+    return typeof window !== 'undefined' && !!window.matchMedia && false;
+  }
+  constructor(props) { super(props); this.state = { speaking: false, night: this.initialNight() }; if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', this.state.night); }
+  componentWillUnmount() { if (this.onScroll) window.removeEventListener('scroll', this.onScroll, true); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+  // YOUR VOICE: paste the link of your recording here; while it is empty, the browser's voice reads the script.
+  voiceUrl() { return ''; }
+  toggleListen() {
+    const url = this.voiceUrl();
+    if (url) {
+      if (this.state.speaking && this.au) { this.au.pause(); this.au = null; this.setState({ speaking: false }); return; }
+      const au = new Audio(url); this.au = au; au.onended = au.onerror = () => this.setState({ speaking: false });
+      this.setState({ speaking: true }); const pr = au.play(); if (pr && pr.catch) pr.catch(() => this.setState({ speaking: false }));
+      return;
+    }
+    const sy = window.speechSynthesis; if (!sy) return;
+    if (this.state.speaking) { sy.cancel(); this.setState({ speaking: false }); return; }
+    sy.cancel();
+    const u = new SpeechSynthesisUtterance("Chapter one, the Analyser Agent. When an automated test fails at Testsigma, an AI tells the tester why and offers a fix. Testers had stopped trusting it. It lived in a separate panel, repeated the error back, offered shortcuts that hid the problem, and applied a fix the moment you picked it. Since many tests share the same element, one wrong click could quietly break a dozen of them. The QA and support team told me error codes meant nothing to them, they didn't want logs first, and the locator was what made sense. One support engineer just fixed things himself, because checking the AI took longer. So I redesigned the panel around checking. One plain sentence on what happened. Proof: the step as it was recorded, next to this run. One fix, showing how many tests it touches. And Apply, Edit or Reject. I also turned the label fixed automatically into an approval step. That approval step shipped. The diagnosis for failed steps went back behind a button, to save cost, and there's still no reject or undo. What I learned: with AI, the job isn't to show more of what it thinks. It's to make it easy to check, and easy to say no to."), vs = sy.getVoices();
+    u.lang = 'en-US';
+    u.voice = (() => { const us = vs.filter((v) => /^en[-_]US/i.test(v.lang)); const best = ['Ava', 'Samantha', 'Allison', 'Aria', 'Jenny', 'Michelle', 'Google US English', 'Zira']; for (const n of best) { const v = us.find((x) => x.name.indexOf(n) >= 0 && /natural|online|premium|enhanced/i.test(x.name)) || us.find((x) => x.name.indexOf(n) >= 0); if (v) return v; } return us[0] || null; })();
+    u.rate = 1; u.pitch = 1;
+    u.onend = u.onerror = () => this.setState({ speaking: false });
+    this.setState({ speaking: true }); sy.speak(u);
+  }
+  // the red thread sews down the spine as you read; each section's knot fills when you reach it
+  update() {
+    if (!this.thread || !this.root) return;
+    const page = this.root.querySelector('.page'); if (!page) return;
+    const r = page.getBoundingClientRect(), vh = window.innerHeight || 900;
+    // empty at the top of the page, full at the bottom: the thread grows only as the reader scrolls
+    const sc = Math.max(0, -r.top), max = Math.max(1, r.height - vh), p = Math.min(1, sc / max);
+    const f = Math.max(0, Math.min(1, (sc + p * vh) / r.height));
+    this.thread.style.clipPath = 'inset(0 0 ' + ((1 - f) * 100).toFixed(2) + '% 0)';
+    const tip = r.top + f * r.height;
+    this.root.querySelectorAll('.sec').forEach((s) => { const k = s.querySelector('.knot'); if (k) k.classList.toggle('on', k.getBoundingClientRect().top <= tip); });
+  }
+  // DAY ↔ NIGHT, poured like coffee: a dark pour (or a milky one) spreads out from the button, crema at its edge,
+  // the theme changes under it, then it settles away. Instant when the visitor asks for less motion.
+  coffeeSwitch(ev, toNight, done) {
+    const reduce = typeof window === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || typeof document === 'undefined' || !document.body.animate) { done(); return; }
+    // one clean spill: a single liquid shape with a soft, uneven edge spreads out from the cup, the theme
+    // changes underneath it, and it fades away. Coffee going to night, milk going to day.
+    const btn = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget.getBoundingClientRect() : null;
+    const W = window.innerWidth, H = window.innerHeight, x = btn ? btn.left + btn.width / 2 : W - 50, y = btn ? btn.top + btn.height / 2 : 50;
+    const R = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, H - y))) * 1.25;
+    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:fixed;pointer-events:none;z-index:100000;left:' + (x - R) + 'px;top:' + (y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;border-radius:47% 53% 44% 56% / 55% 43% 57% 45%;transform:scale(0) rotate(-8deg);will-change:transform;background:' +
+      (toNight ? 'radial-gradient(circle at 50% 50%,#4A2A17 0%,#2E1A0E 35%,#1A1020 70%,#0B1530 100%)' : 'radial-gradient(circle at 50% 50%,#FFFDF8 0%,#F7ECDC 45%,#EFDDC2 80%,#F4ECDA 100%)');
+    document.body.appendChild(d);
+    const spill = d.animate([{ transform: 'scale(0) rotate(-8deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 900, easing: 'cubic-bezier(.3,.05,.15,1)', fill: 'forwards' });
+    spill.onfinish = () => {
+      done();
+      setTimeout(() => { const f = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' }); f.onfinish = () => d.remove(); }, 80);
+    };
+  }
+
+
+  renderVals() {
+    return {
+      themeCls: this.state.night ? 'night' : '',
+      nightPressed: this.state.night ? 'true' : 'false',
+      nightLabel: this.state.night ? 'Switch to day' : 'Switch to night',
+      themeIcon: this.state.night ? 'M3.5 7.5h9v3.2a4.2 4.2 0 0 1-4.2 4.2h-.6a4.2 4.2 0 0 1-4.2-4.2z M12.5 8.6h1.2a1.7 1.7 0 0 1 0 3.4h-1.4 M4.2 9.6h7.6' : 'M3.5 7.5h9v3.2a4.2 4.2 0 0 1-4.2 4.2h-.6a4.2 4.2 0 0 1-4.2-4.2z M12.5 8.6h1.2a1.7 1.7 0 0 1 0 3.4h-1.4',
+      toggleNight: (ev) => { const n = !this.state.night; this.coffeeSwitch(ev, n, () => { if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', n); try { localStorage.setItem('jaanvi-theme-v2', n ? 'night' : 'day'); } catch (e) {} this.setState({ night: n }); }); },
+      listen: () => this.toggleListen(),
+      toStops: () => { try { sessionStorage.setItem('jaanvi-goto', 'trail'); } catch (e) {} },
+      vidRef: (el) => { if (el && !el._m) { el._m = true; el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } },
+      jump: (ev) => { const n = ev && ev.currentTarget ? ev.currentTarget.getAttribute('data-to') : null; const t = this.root && n != null ? this.root.querySelector('.sec[data-sec="' + n + '"]') : null; if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      pressed: this.state.speaking ? 'true' : 'false',
+      listenText: this.state.speaking ? 'Stop' : 'Listen · 1 min',
+      icon: this.state.speaking ? 'M2 2 H10 V10 H2 Z' : 'M2 1 L11 6 L2 11 Z',
+      rootRef: (el) => {
+        this.root = el;
+        if (el && !this.onScroll) { this.onScroll = () => this.update(); window.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); requestAnimationFrame(() => this.update()); }
+      },
+      spineRef: (el) => { this.spine = el; },
+      threadRef: (el) => { this.thread = el; if (el) requestAnimationFrame(() => this.update()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

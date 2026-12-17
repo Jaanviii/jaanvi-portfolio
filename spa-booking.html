@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jaanvi — Spa booking management system: From confusion to coordination</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+/* A chapter of the trail guide: picture first, one line each, the long story folded away. */
+:root{--paper:#F4ECDA;--ink:#2B2520;--soft:#6B625A;--faint:#857A6C;--tomato:#E24A2B;--tomato-ink:#B8361C;--cloth:#2F4A36;--foil:#E9D49B;--butter:#F2DE86;--card:#FBF6EA;--line:rgba(110,90,60,.22)}
+body{margin:0;background:#2F4A36}
+.pf{font-family:"Instrument Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:#2B4632;padding:0 0 80px}
+:focus-visible{outline:2px solid var(--tomato);outline-offset:3px;border-radius:6px}
+
+.page{position:relative;max-width:1180px;margin:0 auto;min-height:100vh;background:radial-gradient(130% 80% at 50% 0%,transparent 60%,rgba(140,110,60,.12) 100%),var(--paper);box-shadow:0 0 0 1px rgba(0,0,0,.1),0 40px 80px rgba(0,0,0,.35);animation:open 900ms cubic-bezier(.2,.8,.25,1) both;transform-origin:22% 30%}
+.page::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(110,90,60,.22) .9px,transparent 1.3px) 0 0/16px 16px;opacity:.7}
+.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(./assets/8f257142f3025c918627c151d2ff2694.svg);mix-blend-mode:multiply;opacity:.4}
+@keyframes open{0%{transform:scale(.42) translateY(-20px);border-radius:6px;opacity:.6}100%{transform:none;opacity:1}}
+.page > *{position:relative;z-index:1}
+
+.bookmark{position:fixed;left:max(24px,calc(50% - 560px));top:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:74px;height:92px;padding-bottom:22px;box-sizing:border-box;text-decoration:none;background:linear-gradient(180deg,#E9603F,#C9401F);color:#FFF4EC;font:600 10px/1.15 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));transition:height 300ms cubic-bezier(.2,.8,.3,1.3)}
+.bookmark:hover{height:104px}
+.woven{position:fixed;right:28px;top:22px;z-index:50;display:inline-flex;flex-direction:column;align-items:center;padding:7px 18px 8px;background:#FBF6EA repeating-linear-gradient(0deg,rgba(120,100,70,.07) 0 1px,transparent 1px 3px);border-top:2px solid #E9DFC9;border-bottom:2px solid #E9DFC9;text-decoration:none;transform:rotate(2deg);box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.woven b{font:600 15px/1 "Newsreader",serif;letter-spacing:.3em;margin-right:-.3em;color:#C93C20}
+.woven i{margin-top:4px;font:500 8px/1 "Instrument Sans",sans-serif;font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:#6E6152}
+.themebtn{position:fixed;right:30px;top:86px;z-index:50;width:44px;height:44px;border-radius:50%;border:0;display:flex;align-items:center;justify-content:center;background:#FBF6EA;color:#2B2520;box-shadow:0 6px 10px rgba(0,0,0,.25);cursor:pointer}
+
+/* layout: a stitched spine on the left, everything else in one wide column */
+.wrap{display:grid;grid-template-columns:110px minmax(0,1fr);padding:120px 72px 110px 30px}
+.spine{position:absolute;left:96px;top:0;bottom:0;width:20px;pointer-events:none}
+.spine svg{position:absolute;left:0;top:0;width:20px;height:100%;overflow:visible}
+.col{grid-column:2}
+.runhead{display:flex;justify-content:space-between;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
+.runhead .r{color:var(--tomato-ink)}
+h1{margin:0;font:500 64px/1 "Newsreader",serif;letter-spacing:-.02em}
+.dek{margin:14px 0 0;max-width:720px;font:italic 24px/1.4 "Newsreader",serif;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:rgba(43,37,32,.06);font:500 13px "Instrument Sans",sans-serif;color:var(--ink)}
+.chip i{font-style:normal;color:var(--faint);font-weight:600;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+.listen{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 14px;border-radius:999px;border:1px solid rgba(43,37,32,.28);background:transparent;color:var(--ink);font:500 13px "Instrument Sans",sans-serif;cursor:pointer}
+.listen:hover{border-color:var(--tomato);color:var(--tomato-ink)}
+
+/* sections */
+.sec{position:relative;margin-top:96px}
+.knot{position:absolute;left:-92px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--tomato);transition:background 300ms}
+.knot.on{background:var(--tomato)}
+.eyebrow{margin:0;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink)}
+h2{margin:8px 0 0;max-width:760px;font:500 38px/1.1 "Newsreader",serif;letter-spacing:-.01em}
+.cap{margin:10px 0 0;max-width:640px;font:400 17px/1.55 "Newsreader",serif;color:var(--soft)}
+details.more{margin-top:18px;max-width:700px}
+details.more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font:600 13px "Instrument Sans",sans-serif;color:var(--tomato-ink)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:14px;line-height:1}
+details.more[open] summary::before{content:"–"}
+details.more .in{margin-top:12px;padding:14px 18px;border-left:2px solid rgba(226,74,43,.35);font:400 16px/1.6 "Newsreader",serif;color:#3F3933}
+details.more .in p{margin:0 0 10px}
+details.more .in p:last-child{margin:0}
+
+/* ---------- the drawn product UI (redrawn for this page, not screenshots) ---------- */
+.ui{position:relative;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16);padding:16px;font:13px/1.4 "Instrument Sans",sans-serif;color:#24211E;text-align:left}
+.ui .top{display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:1px solid #EEE9E1}
+.ui .step{font-weight:600}
+.ui .num{color:#8A8178;font-weight:500}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.04em}
+.badge.fail{background:#FDE7E2;color:#B8361C}
+.badge.heal{background:#E5F1E8;color:#2F6B43}
+.badge.wait{background:#FFF3D6;color:#8A5A0B}
+.mono{font:500 11.5px "JetBrains Mono",ui-monospace,monospace;color:#6B625A}
+.ui .err{margin-top:10px;padding:8px 10px;border-radius:6px;background:#F7F4EF}
+.ui .lines{display:grid;gap:6px;margin-top:10px}
+.ui .lines i{display:block;height:7px;border-radius:4px;background:#E9E3D9}
+.ui .say{margin-top:12px;font:500 14px/1.4 "Instrument Sans",sans-serif}
+.ui .lbl{margin-top:12px;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8178}
+.ui .proof{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.ui .thumb{position:relative;height:62px;border-radius:6px;background:#F2EEE7;overflow:hidden}
+.ui .thumb span{position:absolute;left:6px;bottom:4px;font:600 9.5px "Instrument Sans",sans-serif;color:#8A8178}
+.ui .thumb b{position:absolute;width:30px;height:12px;border-radius:3px;background:#2B2520}
+.ui .thumb b.moved{outline:2px dashed #E24A2B;outline-offset:3px}
+.ui .fix{margin-top:6px;padding:10px;border:1px solid #EEE9E1;border-radius:8px}
+.ui .fix .t{font-weight:600}
+.reach{display:inline-flex;margin-top:6px;height:20px;padding:0 8px;border-radius:999px;background:#FFF1EC;color:#B8361C;font:600 10.5px "Instrument Sans",sans-serif;align-items:center}
+.btns{display:flex;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #EEE9E1}
+.b{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:7px;border:1px solid #DDD5C9;background:#fff;font:600 11.5px "Instrument Sans",sans-serif;color:#2B2520}
+.b.pri{background:#E24A2B;border-color:#E24A2B;color:#fff}
+.b.ghost{border-style:dashed;color:#8A8178}
+.ui .link{margin-top:8px;font:600 11.5px "Instrument Sans",sans-serif;color:#B8361C}
+.ui .radio{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12.5px}
+.ui .radio i{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid #B9AFA2}
+.ui .radio.on i{border:4px solid #2B2520}
+.ui .old{text-decoration:line-through;color:#A1978A}
+.ui .arrowto{color:#2F6B43;font-weight:600}
+.pin{position:absolute;z-index:3;width:24px;height:24px;border-radius:50%;background:#E24A2B;color:#fff;display:flex;align-items:center;justify-content:center;font:700 12px "Instrument Sans",sans-serif;box-shadow:0 0 0 3px var(--paper),0 3px 8px rgba(0,0,0,.25)}
+.pin.dark{background:#2B2520}
+.zap{position:absolute;z-index:3;padding:5px 9px;border-radius:6px;background:#2B2520;color:#fff;font:600 11px "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.2)}
+
+/* hero: before → after */
+.ba{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:0;margin-top:38px}
+.ba .side-l,.ba .side-r{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 30px;align-items:start}
+.ba .tag{grid-column:1/-1}
+.ba .side-l .legend,.ba .side-r .legend{margin-top:0}
+.ba .tag{font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.ba .tag.after{color:var(--tomato-ink)}
+.ba .mid{display:flex;justify-content:center;width:calc(100% - 290px);padding:10px 0 14px;color:var(--tomato)}
+.ba .mid svg{transform:rotate(90deg)}
+.stack{position:relative;min-height:340px}
+.stack > .ui:first-child{width:70%}
+.stack .atto{position:absolute;right:0;top:112px;width:58%;transform:rotate(1.5deg)}
+.legend{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:6px}
+.legend div{display:flex;gap:10px;align-items:flex-start;font:500 14px/1.35 "Instrument Sans",sans-serif}
+.legend .pin{position:static;flex:none;box-shadow:none}
+.legend.dark .pin{background:#2B2520}
+.real{margin:0;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.real img{display:block;width:100%;height:auto}
+.legend .pin{font-size:11px}
+.shotf{margin:0;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 26px rgba(60,40,10,.14)}
+.shotf img{display:block;width:100%;height:auto}
+.said{display:grid;gap:12px;margin-top:26px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.25fr);align-items:center}
+.row .ar{display:flex;justify-content:center;color:var(--tomato)}
+.row .do{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;background:var(--card);border-radius:10px;font:500 15px/1.4 "Instrument Sans",sans-serif;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.row .do .pin{position:static;flex:none;box-shadow:none}
+.panelfig{position:relative;margin:30px 0 0;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.panelfig img{display:block;width:100%;border-radius:12px}
+.panelfig .pin{transform:translate(-50%,-50%)}
+.panelfig figcaption{position:absolute;left:0;right:0;top:100%;margin-top:10px;font:italic 14px "Newsreader",serif;color:var(--soft)}
+.statline{display:flex;gap:18px;align-items:center;margin-top:64px;padding:16px 20px;background:var(--card);border-radius:10px}
+.statline b{font:500 44px/1 "Newsreader",serif;color:var(--tomato)}
+.statline span{font:500 15px/1.45 "Instrument Sans",sans-serif}
+.drawn{margin-top:10px;font:italic 13px "Newsreader",serif;color:var(--faint)}
+
+/* at a glance */
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.g{padding:18px 18px 20px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08);border-top:4px solid var(--c,#E24A2B)}
+.g i{display:block;font-style:normal;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c,#E24A2B)}
+.g b{display:block;margin-top:8px;font:500 21px/1.25 "Newsreader",serif;color:var(--ink)}
+
+/* problem flow */
+.flow{display:flex;align-items:stretch;gap:0;margin-top:26px;flex-wrap:wrap}
+.flow .f{flex:1 1 150px;padding:14px 14px 16px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.flow .f.bad{background:#FFE9E2;box-shadow:inset 0 0 0 2px #E24A2B}
+.flow .f small{display:block;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.flow .f.bad small{color:#B8361C}
+.flow .f b{display:block;margin-top:6px;font:500 17px/1.3 "Newsreader",serif;color:#2B2520}
+.flow .ar{flex:none;width:28px;display:flex;align-items:center;justify-content:center;color:var(--faint)}
+
+/* people */
+.people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.person{padding:16px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.avatar{width:46px;height:46px;border-radius:50%;background:var(--c,#E24A2B);color:#fff;display:flex;align-items:center;justify-content:center;font:500 21px "Newsreader",serif}
+.ill{height:200px;margin:-16px -16px 2px;border-radius:8px 8px 0 0;background:var(--bg);overflow:hidden}
+.ill svg{display:block;width:100%;height:100%}
+.person .name{margin-top:10px;font:500 19px/1.15 "Newsreader",serif}
+.person .role{font:500 12px "Instrument Sans",sans-serif;color:var(--soft)}
+.person .need{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font:500 14px/1.4 "Instrument Sans",sans-serif}
+.person .need i{display:block;font-style:normal;font:600 10px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c,#E24A2B);margin-bottom:3px}
+.tagline{display:inline-block;margin-top:14px;padding:4px 10px;border:1px solid rgba(110,90,60,.35);border-radius:999px;font:500 12px "Instrument Sans",sans-serif;color:var(--soft)}
+
+/* research: big stat + speech bubbles */
+.learn{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+.stat{padding:20px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.stat .n{font:500 64px/1 "Newsreader",serif;color:var(--tomato)}
+.stat .t{margin-top:6px;font:500 15px/1.35 "Instrument Sans",sans-serif}
+.stat .s{margin-top:8px;font:13px/1.4 "Instrument Sans",sans-serif;color:var(--soft)}
+.donut{width:100%;height:12px;border-radius:6px;margin-top:14px;background:linear-gradient(90deg,#E24A2B 0 42%,#E9B4A6 42% 59%,#D9CFBE 59% 100%)}
+.bubbles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bub{position:relative;padding:14px 16px;background:#fff;border-radius:14px 14px 14px 4px;box-shadow:0 2px 3px rgba(0,0,0,.06),0 8px 18px rgba(60,40,10,.08);font:500 15.5px/1.4 "Newsreader",serif;color:#2B2520}
+.bub small{display:block;margin-top:6px;font:500 11px "Instrument Sans",sans-serif;color:var(--faint)}
+.bub.key{background:#2B2520;color:#FBF6EA}
+.bub.key small{color:#C9BFAE}
+.para{margin-top:10px;font:italic 12.5px "Newsreader",serif;color:var(--faint)}
+
+/* other tools */
+.scale{margin-top:26px}
+.scale .ends{display:flex;justify-content:space-between;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.track{position:relative;height:96px;margin-top:8px}
+.track .ln{position:absolute;left:0;right:0;top:20px;height:4px;border-radius:2px;background:linear-gradient(90deg,#C9BFAE,var(--tomato))}
+.dotp{position:absolute;top:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:120px;text-align:center}
+.dotp i{width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 4px #8A8178}
+.dotp b{font:600 13px "Instrument Sans",sans-serif}
+.dotp span{font:12px/1.3 "Instrument Sans",sans-serif;color:var(--soft)}
+.dotp.me i{background:var(--tomato);box-shadow:0 0 0 4px rgba(226,74,43,.25)}
+.dotp.me b{color:var(--tomato-ink)}
+.callout{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:8px;background:#FFF1EC;font:500 15px "Instrument Sans",sans-serif;color:#2B2520}
+.callout b{color:var(--tomato-ink)}
+
+/* iterations */
+.dots{display:flex;align-items:center;gap:0;margin-top:26px}
+.dots .d{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:58px;font:600 11px "Instrument Sans",sans-serif;color:var(--soft)}
+.dots .d i{width:14px;height:14px;border-radius:50%;background:#D9CFBE}
+.dots .d.mine i{background:#F2A894}
+.dots .d.key i{width:20px;height:20px;background:var(--ink)}
+.dots .d.key.mine i{background:var(--tomato)}
+.dots .d u{text-decoration:none;font:600 9px "Instrument Sans",sans-serif;letter-spacing:.06em;color:var(--cloth);height:12px}
+.dots .rail{flex:1;height:2px;background:repeating-linear-gradient(90deg,#C9BFAE 0 6px,transparent 6px 10px);margin-bottom:28px}
+.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:22px;align-items:start}
+.frame figcaption{margin-top:10px;font:500 14px/1.35 "Instrument Sans",sans-serif}
+.frame figcaption i{display:block;font-style:normal;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.frame figcaption em{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:rgba(47,74,54,.12);font:600 10.5px "Instrument Sans",sans-serif;font-style:normal;color:var(--cloth)}
+.frame{margin:0}
+.mini{padding:10px;font-size:10px;border-radius:9px;min-height:150px;box-sizing:border-box}
+.mini .top{padding-bottom:6px}
+.mini .say{font-size:11px;margin-top:8px}
+.mini .lines{gap:4px;margin-top:6px}
+.mini .lines i{height:5px}
+.mini .btns{margin-top:8px;padding-top:6px;gap:4px}
+.mini .b{height:18px;padding:0 6px;font-size:9px;border-radius:5px}
+.mini .badge{height:16px;font-size:9px;padding:0 6px}
+.mini .reach{height:16px;font-size:9px}
+.mini .thumb{height:34px}
+.mini .tabs{display:flex;gap:10px;margin-top:6px;font:600 9px "Instrument Sans",sans-serif;color:#8A8178}
+.mini .tabs b{color:#2B2520;border-bottom:2px solid #E24A2B}
+.credit{margin-top:16px;font:500 13px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+
+/* decisions */
+.decs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.dec{padding:18px;background:var(--card);border-radius:10px;box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.dec h3{margin:0;font:500 21px/1.25 "Newsreader",serif}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);align-items:center;margin-top:14px}
+.vs .x,.vs .y{padding:10px;border-radius:8px;background:#fff;font:12px/1.35 "Instrument Sans",sans-serif;min-height:58px;box-sizing:border-box;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.vs .x{opacity:.75}
+.vs .x small,.vs .y small{display:block;font:600 9.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8178;margin-bottom:5px}
+.vs .y small{color:#B8361C}
+.vs .ar{display:flex;justify-content:center;color:var(--tomato)}
+.dec .why{margin-top:12px;font:500 14px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+.dec .why b{color:var(--ink)}
+
+/* outcome */
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px}
+.ol{padding:18px;background:var(--card);border-radius:10px}
+.ol h4{margin:0 0 10px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.ol.yes h4{color:#2F6B43}
+.ol.no h4{color:#B8361C}
+.ol ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ol li{display:flex;gap:10px;font:500 15px/1.4 "Instrument Sans",sans-serif}
+.ol li i{flex:none;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;font-weight:700;color:#fff}
+.ol.yes li i{background:#2F6B43}
+.ol.no li i{background:#B8361C}
+.measure{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.measure span{display:inline-flex;align-items:center;height:32px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13.5px "Instrument Sans",sans-serif}
+.lesson{margin-top:40px;padding:28px 32px;border-radius:12px;background:#2B2520;color:#FBF6EA}
+.lesson i{display:block;font-style:normal;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2A894}
+.lesson p{margin:8px 0 0;font:500 28px/1.3 "Newsreader",serif}
+.note{display:inline-block;margin-top:16px;padding:10px 14px;background:#FFF7D6;box-shadow:0 2px 3px rgba(0,0,0,.08),0 8px 14px rgba(60,40,10,.12);transform:rotate(-1deg);font:400 14.5px/1.45 "Newsreader",serif;color:#3F3933}
+.note b{font:600 10px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink);margin-right:6px}
+.next{display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:28px;border-top:1px solid var(--line)}
+.next a{color:var(--ink);text-decoration:none;font:500 22px "Newsreader",serif}
+.next a span{display:block;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato-ink);margin-bottom:4px}
+.next a:hover{color:var(--tomato)}
+.src{margin-top:12px;font:400 12.5px/1.5 "Instrument Sans",sans-serif;color:var(--soft)}
+.src a{color:var(--soft)}
+
+/* ---- NIGHT ---- */
+.pf.night{--paper:#0E1934;--card:#14224A;--ink:#ECE5D9;--soft:#B7AD9F;--faint:#968C7E;--tomato-ink:#F07A5C;--line:rgba(255,255,255,.14);background:#08112A;background:linear-gradient(180deg,#0A1430 0%,#08112A 45%,#0C1A3D 100%)}
+.pf.night .page{background:radial-gradient(120% 50% at 50% 0%,#17295A 0%,#0F1C3D 45%,transparent 75%),linear-gradient(180deg,#0E1934 0%,#0B1530 60%,#0E1C40 100%)}
+.pf.night .themebtn svg{fill:none}
+html.night-theme body{background:#08112A}
+.pf.night .woven{background:#F3EBDB}
+.pf.night .themebtn{background:#16244A;color:#F3E9D8}
+.pf.night .page::after{opacity:.08}
+.pf.night .page::before{opacity:.25}
+.pf.night .chip{background:rgba(255,255,255,.07)}
+.pf.night .listen{border-color:rgba(255,255,255,.3)}
+.pf.night details.more .in{color:#D9D1C4}
+.pf.night .flow .f.bad{background:#3A1E2E}
+.pf.night .flow .f b{color:#ECE5D9}
+.pf.night .flow .f.bad small{color:#F07A5C}
+.pf.night .bub{background:#1B2B55;color:#ECE5D9}
+.pf.night .bub.key{background:#F3EBDB;color:#1B2440}
+.pf.night .bub.key small{color:#6B625A}
+.pf.night .callout{background:#3A1E2E;color:#ECE5D9}
+.pf.night .dotp i{background:#0E1934}
+.pf.night .lesson{background:#F3EBDB;color:#14224A}
+.pf.night .lesson i{color:#B8361C}
+.pf.night .pin{box-shadow:0 0 0 3px #0E1934,0 3px 8px rgba(0,0,0,.4)}
+.pf.night .pin.dark{background:#ECE5D9;color:#0E1934}
+.pf.night .dots .d.key i{background:#ECE5D9}
+.pf.night .dots .d.key.mine i{background:var(--tomato)}
+
+.jr .f{flex:1 1 120px}
+.jr .f b{font-size:16px}
+.jr .f.gap{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);border:0}
+.jr .f.gap b{color:var(--soft)}
+.cov{display:block;margin-top:10px;font:500 12.5px/1.35 "Instrument Sans",sans-serif;color:#2F6B43}
+.f.gap .cov{color:#B8361C}
+.h3{margin:8px 0 0;font:500 30px/1.2 "Newsreader",serif}
+.ol.dev h4{color:#B8361C}.ol.tst h4{color:#2F6B43}.ol.nx h4{color:var(--tomato-ink)}
+.ol.dev li i{background:#B8361C}.ol.tst li i{background:#2F6B43}.ol.nx li i{background:var(--tomato)}
+.ol.nx{margin-top:14px}
+.pf.night .jr .f.gap b{color:#B9B2A6}
+.pf.night .cov{color:#8FD0A2}.pf.night .f.gap .cov{color:#F07A5C}
+.lad{list-style:none;margin:16px 0 0 6px;padding:0 0 0 20px;border-left:2px solid var(--line);display:grid;gap:14px}
+.lad li{position:relative;font:500 14.5px/1.4 "Instrument Sans",sans-serif}
+.lad li::before{content:"";position:absolute;left:-27px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 2px #B9AE9C}
+.lad li.mine::before{background:var(--tomato);box-shadow:none}
+.lad li.now{padding:10px 12px;margin-left:-6px;background:rgba(47,107,67,.10);border-radius:8px}
+.lad li.now::before{left:-21px;top:13px;background:#2F6B43;box-shadow:none}
+.lad small{display:block;margin-bottom:2px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.lad li.mine small{color:var(--tomato-ink)}
+.lad li.now small{color:#2F6B43}
+.lad em{display:block;margin-top:3px;font:italic 400 14.5px/1.4 "Newsreader",serif;color:var(--soft)}
+.lad-key{display:flex;gap:16px;margin-top:14px;font:500 12.5px "Instrument Sans",sans-serif;color:var(--soft)}
+.lad-key .k::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;vertical-align:-1px;box-shadow:inset 0 0 0 2px #B9AE9C}
+.lad-key .k.mine::before{background:var(--tomato);box-shadow:none}
+.lad-key .k.now::before{background:#2F6B43;box-shadow:none}
+.pf.night .lad li.now{background:rgba(143,208,162,.12)}
+.pf.night .lad li.now small{color:#8FD0A2}
+.shipfig{margin:30px 0 0}
+.shipfig img{display:block;width:100%;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.shipfig figcaption{margin-top:10px;font:italic 15px/1.45 "Newsreader",serif;color:var(--soft)}
+.vid{margin:34px 0 0}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#F4ECDA;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px rgba(60,40,10,.16)}
+.vid figcaption{margin-top:10px;font:italic 15px/1.45 "Newsreader",serif;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px}
+.toc b{margin-right:6px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.toc button{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 13.5px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;transition:border-color 150ms,color 150ms}
+.toc button:hover{border-color:var(--tomato);color:var(--tomato-ink)}
+.toc button i{font-style:normal;margin-right:6px;color:var(--faint)}
+.ill img.pix{display:block;width:208px;height:208px;margin:-8px auto 0;image-rendering:pixelated;image-rendering:crisp-edges}
+@media (max-width: 960px){
+  .wrap{grid-template-columns:minmax(0,1fr);padding:110px 16px 80px}
+  .col{grid-column:1}
+  .spine,.knot{display:none}
+  h1{font-size:46px}
+  h2{font-size:30px}
+  .ba{grid-template-columns:minmax(0,1fr)}
+  .ba .mid{width:100%}
+  .ba .side-l,.ba .side-r{grid-template-columns:minmax(0,1fr)}
+  .legend,.glance,.people,.frames,.decs,.out,.bubbles{grid-template-columns:minmax(0,1fr)}
+  .learn{grid-template-columns:minmax(0,1fr)}
+  .flow .ar{transform:rotate(90deg);width:100%;height:24px}
+  .track{height:auto;display:grid;gap:12px}
+  .track .ln{display:none}
+  .dotp{position:static;transform:none;flex-direction:row;width:auto;text-align:left}
+  .dots{overflow-x:auto}
+  .woven{display:none}
+  .stack{min-height:0}
+  .stack > .ui:first-child{width:auto}
+  .stack .atto{position:relative;top:auto;width:auto;margin-top:12px}
+}
+@media (max-width: 640px){
+  .wrap{padding-top:92px}
+  .bookmark{left:14px;width:54px;height:66px;padding-bottom:16px;font-size:8.5px}
+  .bookmark:hover{height:72px}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .row .ar{transform:rotate(90deg);height:20px}
+  .runhead{padding-right:54px}
+  h1{font-size:40px}
+  h2{font-size:27px}
+}
+@media (prefers-reduced-motion: reduce){.page{animation:none}}
+.steam{transform-box:fill-box;transform-origin:50% 100%;animation:steam 2.4s ease-in-out infinite}
+.steam.s2{animation-delay:-1.2s}
+@keyframes steam{0%{opacity:0;transform:translateY(2px) scaleY(.7)}30%{opacity:1}70%{opacity:.8;transform:translateY(-1.5px) scaleY(1.1) skewX(-8deg)}100%{opacity:0;transform:translateY(-3.5px) scaleY(1.2) skewX(6deg)}}
+@media (prefers-reduced-motion: reduce){.steam{animation:none}}
+
+/* Crossbo additions */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.st{padding:16px 16px 18px;background:var(--card);border-radius:8px;box-shadow:0 2px 3px rgba(0,0,0,.05)}
+.st b{display:block;font:500 40px/1 "Newsreader",serif;color:var(--tomato)}
+.st span{display:block;margin-top:8px;font:500 13.5px/1.35 "Instrument Sans",sans-serif;color:var(--soft)}
+.people.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.person .q{margin:12px 0 0;font:italic 17px/1.4 "Newsreader",serif;color:var(--ink)}
+.glance.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.glance.four .g b{font-size:18px}
+.real.phone{max-width:260px;border-radius:22px}
+.ba .real.phone{justify-self:center;width:100%}
+.real.wide{margin-top:4px}
+.hscroll{overflow-x:auto;border-radius:12px;background:#fff}
+.hscroll img{display:block;height:300px;width:auto;max-width:none}
+.screen{display:grid;grid-template-columns:240px minmax(0,1fr);gap:34px;align-items:start;margin-top:44px}
+.screen .real.phone{max-width:240px}
+.screen .legend{margin-top:16px}
+.said.quotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width: 960px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.screen{grid-template-columns:minmax(0,1fr)}.people.two,.glance.four,.said.quotes{grid-template-columns:minmax(0,1fr)}}
+/* phone pictures: mock-ups with their own phone frame keep it, clipped to its curve; plain screens get a slim phone frame with matching rounded corners */
+.real.phone.bez{background:transparent;box-shadow:none;border-radius:13.5% / 6.4%;overflow:hidden;filter:drop-shadow(0 16px 26px rgba(60,40,10,.18))}
+.real.phone.raw{background:#1E1E20;border:7px solid #1E1E20;border-radius:30px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 36px rgba(60,40,10,.18)}
+.real.phone.raw img{border-radius:23px}
+</style>
+</helmet>
+
+<div class="pf {{ themeCls }}" ref="{{ rootRef }}">
+  <a class="bookmark" href="index.html#work" onClick="{{ toStops }}">All<br>stops</a>
+  <a class="woven" href="index.html"><b>JAANVI</b><i>product designer · made in India</i></a>
+  <button class="themebtn" type="button" onClick="{{ toggleNight }}" aria-pressed="{{ nightPressed }}" aria-label="{{ nightLabel }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path><path class="steam s1" d="M6.2 5.6c-.7-.9.7-1.6 0-2.6"></path><path class="steam s2" d="M9.2 5.6c-.7-.9.7-1.6 0-2.6"></path></svg></button>
+
+  <article class="page">
+    <div class="spine" aria-hidden="true">
+      <svg ref="{{ spineRef }}" preserveAspectRatio="none" viewBox="0 0 20 1000">
+        <path d="M10 0 V1000" stroke="rgba(110,90,60,.25)" stroke-width="1.5" stroke-dasharray="2 8" fill="none" vector-effect="non-scaling-stroke"></path>
+        <path ref="{{ threadRef }}" d="M10 0 V1000" stroke="#E24A2B" stroke-width="3" stroke-dasharray="14 9" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" style="clip-path: inset(0 0 100% 0)"></path>
+      </svg>
+    </div>
+
+    <div class="wrap">
+
+      <!-- ===================== OPENING: the whole story in one look ===================== -->
+      <header class="col">
+        <div class="runhead"><span>The Trail · Spa booking management system</span><span class="r">Stop 3 of 3</span></div>
+        <h1>From confusion to coordination</h1>
+        <p class="dek">Spa staff found out about changes through WhatsApp, calls and hallway talk. I designed the app that tells them what's next, and why.</p>
+        <div class="chips">
+          <span class="chip"><i>Role</i>Founding product designer, user researcher</span>
+          <span class="chip"><i>Team</i>1 PM, 1 PD, 2 engineers</span>
+          <span class="chip"><i>Timeline</i>2 months</span>
+          <span class="chip"><i>Status</i>Live</span>
+          <button class="listen" type="button" onClick="{{ listen }}" aria-pressed="{{ pressed }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ icon }}" fill="currentColor"></path></svg>{{ listenText }}</button>
+        </div>
+
+        <div class="ba">
+          <!-- BEFORE -->
+          <div class="side-l">
+            <span class="tag">Before · my first version</span>
+            <figure class="real phone bez"><img src="./assets/d7686195902ebe45bfb8966bb2ef140a.jpg" alt="My first version of the daily shift view: a big orange card for the ongoing aromatherapy massage with 10 minutes left, a check-in line, and the upcoming tasks below"></figure>
+            <div class="legend dark">
+              <div><span class="pin dark">✕</span>A big "now" card pulled all the attention</div>
+              <div><span class="pin dark">✕</span>Alerts arrived after the problem</div>
+              <div><span class="pin dark">✕</span>Staff could see what was wrong, not why</div>
+            </div>
+          </div>
+          <div class="mid" aria-hidden="true"><svg width="40" height="24" viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12 H36 M26 3 L36 12 L26 21"></path></svg></div>
+          <!-- AFTER -->
+          <div class="side-r">
+            <span class="tag after">After · the version that went live</span>
+            <figure class="real phone bez"><img src="./assets/a24ed4b6aac08b06c20c0c258aa3da07.jpg" alt="The live daily shift view: a calm line saying you have 9 tasks today, a delayed task card that explains the previous session is still going on and the supervisor is notified, then upcoming tasks"></figure>
+            <div class="legend">
+              <div><span class="pin">✓</span>The day at a glance: "You have 9 tasks today"</div>
+              <div><span class="pin">✓</span>Every delay comes with its reason</div>
+              <div><span class="pin">✓</span>Calm words, and the next task always in view</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="drawn">Real screens from the product. Guest names in them are sample data.</p>
+
+        <div class="glance">
+          <div class="g" style="--c: #2B2520"><i>Problem</i><b>Staff never knew what was next, so the day kept slipping.</b></div>
+          <div class="g" style="--c: #E24A2B"><i>What I did</i><b>One timeline that explains every change, with the reason.</b></div>
+          <div class="g" style="--c: #2F6B43"><i>Result</i><b>18% more spa revenue. 55% fewer WhatsApp calls.</b></div>
+        </div>
+        <nav class="toc" aria-label="Jump to a section"><b>Jump to</b>
+          <button type="button" data-to="0" onClick="{{ jump }}"><i>01</i>Problem</button>
+          <button type="button" data-to="1" onClick="{{ jump }}"><i>02</i>People</button>
+          <button type="button" data-to="2" onClick="{{ jump }}"><i>03</i>Research</button>
+          <button type="button" data-to="3" onClick="{{ jump }}"><i>04</i>Other tools</button>
+          <button type="button" data-to="4" onClick="{{ jump }}"><i>05</i>Iterations</button>
+          <button type="button" data-to="5" onClick="{{ jump }}"><i>06</i>Screens</button>
+          <button type="button" data-to="6" onClick="{{ jump }}"><i>07</i>Outcome</button>
+        </nav>
+      </header>
+
+      <!-- ===================== 01 PROBLEM ===================== -->
+      <section class="sec col" data-sec="0">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">01 · The problem</p>
+        <h2>One late massage could quietly ruin the whole afternoon.</h2>
+        <div class="flow">
+          <div class="f"><small>1</small><b>A booking changes</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>2</small><b>News travels by WhatsApp, calls, hallways</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f"><small>3</small><b>Staff find out late, or not at all</b></div>
+          <div class="ar" aria-hidden="true">→</div>
+          <div class="f bad"><small>4 · Risk</small><b>The delay rolls into the next 2–3 sessions</b></div>
+        </div>
+        <div class="stats">
+          <div class="st"><b>70%</b><span>of tasks confirmed by hand</span></div>
+          <div class="st"><b>12 min</b><span>average delay per session</span></div>
+          <div class="st"><b>45%</b><span>of a shift lost waiting for updates</span></div>
+          <div class="st"><b>6 of 7</b><span>staff unhappy or burnt out</span></div>
+        </div>
+        <p class="cap">Printed rosters, supervisor calls and WhatsApp were the whole system. The business wanted 5-star service every time, without leaning on supervisors, and more revenue from each guest.</p>
+        <details class="more"><summary>Read more</summary><div class="in">
+          <p>The brief: make a luxury spa run on consistent, predictable service. That meant less mental load for staff, fairer workloads, fewer calls to supervisors, and real-time task updates.</p>
+          <p>I was the founding designer for the staff app, the mobile side of the spa's booking system. I led its research, strategy and the MVP design.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 02 PEOPLE ===================== -->
+      <section class="sec col" data-sec="1">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">02 · Who it's for</p>
+        <h2>Two people, one need: know what's next without asking.</h2>
+        <div class="people two">
+          <div class="person" style="--c: #E24A2B"><div class="avatar">T</div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
+          <div class="person" style="--c: #2E7D86"><div class="avatar">C</div><div class="name">Cleaning staff</div><div class="role">Resets rooms between every session</div><p class="q">"I just want to know exactly when and where to go, instead of standing around waiting."</p><div class="need"><i>Needs</i>To know what to do next, and when, at a glance</div></div>
+        </div>
+        <span class="tagline">Quotes from my interviews with spa staff</span>
+        <details class="more"><summary>What they all wanted</summary><div class="in">
+          <p><b>"I don't know what to do next."</b> To know the next step without thinking.</p>
+          <p><b>"I want to do my job well."</b> To walk into a session prepared.</p>
+          <p><b>"I feel powerless, but I want to feel competent."</b> To not depend on a supervisor for clarity.</p>
+          <p><b>"I don't know if I'm doing the right thing, at the right time, in the right way."</b> Updates the moment they happen, and to end the day feeling secure, not anxious.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 03 RESEARCH ===================== -->
+      <section class="sec col" data-sec="2">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">03 · What I learned, and what it changed</p>
+        <h2>It wasn't just slow. It was unpredictable, and that made people anxious.</h2>
+        <p class="cap">What five therapists told me, and how the app answers each one.</p>
+        <div class="said">
+          <div class="row"><div class="bub key">Updates come from WhatsApp, calls, even the hallway. I can't keep track.<small>5 of 5 therapists</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">1</span><span>One timeline for the day. Every change lands there, nowhere else.</span></div></div>
+          <div class="row"><div class="bub">When I wake up, I don't know who my first guest is.<small>3 of 5 therapists</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">2</span><span>The day opens with one line: how many tasks, from when to when.</span></div></div>
+          <div class="row"><div class="bub">I want to know the guest's preferences before. Asking mid-massage is awkward.<small>3 of 5 therapists</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">3</span><span>Guest preferences on the task card: pressure, scents, what they love.</span></div></div>
+          <div class="row"><div class="bub">I often get only 5 minutes to prepare.<small>2 of 5 therapists</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">4</span><span>A timer that counts down to the start, so prep starts early.</span></div></div>
+          <div class="row"><div class="bub">I find out about cancellations after I've already prepared.<small>2 of 5 therapists</small></div><div class="ar" aria-hidden="true">→</div><div class="do"><span class="pin">5</span><span>A schedule change shows up the moment it happens, with what it means for you.</span></div></div>
+        </div>
+        <div class="statline"><b>45%</b><span>of treatments were rescheduled or delayed, against a 25% industry benchmark. Nearly twice as many. And one therapist had 7 sessions in a day while another had 2.</span></div>
+        <figure class="shipfig"><div class="hscroll"><img src="./assets/7093d8f8e7aee1d0877785fbb881a1c1.jpg" alt="My roster analysis: last-minute changes at 45% against a 25% benchmark; daily sessions per therapist ranging from 7 to 2; and a fragmented schedule with idle gaps next to a back-to-back stretch"></div><figcaption>From my roster simulation. Scroll sideways to see all three charts.</figcaption></figure>
+        <details class="more"><summary>Why it was also expensive</summary><div class="in">
+          <p>Industry reports showed what this costs. In Dubai hotel spas, therapists are busy only about 54% of their time. Missed upsells cost around 15% of spa revenue. In similar clinics, disconnected systems lead to up to 45% more no-shows and billing errors.</p>
+          <p>And it wears people down: hospitality has 70–80% staff turnover a year, and nearly half of its workers think burnout is just part of the job.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 04 OTHER TOOLS ===================== -->
+      <section class="sec col" data-sec="3">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">04 · How other tools do it</p>
+        <h2>They tell staff what changed. Never why.</h2>
+        <div class="glance four">
+          <div class="g" style="--c: #8A5A2B"><i>Zenoti, Vagaro</i><b>Guest info is there, but buried. No time to dig between sessions.</b></div>
+          <div class="g" style="--c: #8A5A2B"><i>Zenoti, Vagaro, Book4Time</i><b>Staff can see the schedule, but can't act on small changes.</b></div>
+          <div class="g" style="--c: #8A5A2B"><i>Zenoti</i><b>Workload is split by time, not effort. Some get 90-minute sessions back to back.</b></div>
+          <div class="g" style="--c: #8A5A2B"><i>Book4Time</i><b>Data is shared, but departments still aren't in sync.</b></div>
+        </div>
+        <div class="callout"><b>The gap:</b> efficient, but emotionally empty. Nothing makes a delay feel less like your fault.</div>
+        <details class="more"><summary>And one more thing I noticed</summary><div class="in">
+          <p>In small, independent spas, everyone talks face to face, so changes feel fair and expected. In big luxury spas, every change goes through the front desk or a supervisor. Staff can't adjust anything themselves, so one delay snowballs. Seeing the schedule isn't enough. They need context.</p>
+        </div></details>
+      </section>
+
+      <!-- ===================== 05 ITERATIONS ===================== -->
+      <section class="sec col" data-sec="4">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">05 · How it changed</p>
+        <h2>My first version was organised. It was still reactive.</h2>
+        <figure class="shipfig"><img src="./assets/f39a14ed668a56acbac94f8dba52447c.jpg" alt="My sketches and wireframes: daily shift, task details and shift summary screens for therapists and cleaners, in grey"><figcaption>Sketches and wireframes. They solved for speed and visibility, not for how the day felt.</figcaption></figure>
+        <div class="out">
+          <div class="ol no"><h4>First version</h4><ul>
+            <li><i>✕</i>A clear timeline, but the tone was alarming</li>
+            <li><i>✕</i>The big "now" card hid what was coming next</li>
+            <li><i>✕</i>Staff could see what was wrong, not why</li>
+          </ul></div>
+          <div class="ol yes"><h4>Final version</h4><ul>
+            <li><i>✓</i>Predictive alerts, before a delay hits you</li>
+            <li><i>✓</i>Calm, kind words when things go late</li>
+            <li><i>✓</i>Focus moved from "now" to "next"</li>
+          </ul></div>
+        </div>
+        <div class="lesson"><i>The reframe</i><p>The goal isn't to stop last-minute changes. It's to make them timely and clear, with enough context for the next step.</p></div>
+      </section>
+
+      <!-- ===================== 06 SCREENS ===================== -->
+      <section class="sec col" data-sec="5">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">06 · What I designed, and why</p>
+        <h2>Four screens, each answering one question.</h2>
+
+        <div class="screen">
+          <figure class="real phone bez"><img src="./assets/a24ed4b6aac08b06c20c0c258aa3da07.jpg" alt="Daily shift view for a therapist"></figure>
+          <div>
+            <h3 class="h3">"Where am I in my day?"</h3>
+            <p class="cap">The daily shift view, for therapists.</p>
+            <div class="legend">
+              <div><span class="pin">1</span>Tasks grouped in the order of the day: ongoing, delayed, upcoming</div>
+              <div><span class="pin">2</span>Each delay says why: "Previous session still going on. Supervisor notified."</div>
+              <div><span class="pin">3</span>Changes come with good news first: "You'll have 10 extra minutes to prep"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen">
+          <figure class="real phone raw"><img src="./assets/83b7779f6d298d82829daa9f2311280c.jpg" alt="Cleaner task view: room 202, a dial saying 20 minutes to start, and three steps: replace towels, clean the stones, change the bed sheet"></figure>
+          <div>
+            <h3 class="h3">"When do I start, and what do I do?"</h3>
+            <p class="cap">The task view, for cleaners.</p>
+            <div class="legend">
+              <div><span class="pin">1</span>One big timer: minutes until you start, or until you finish</div>
+              <div><span class="pin">2</span>The job in three small steps, each with its time</div>
+              <div><span class="pin">3</span>No guest details. Cleaners told me they don't need them.</div>
+            </div>
+            <details class="more"><summary>See the earlier version</summary><div class="in"><figure class="real wide"><img src="./assets/bb4e9ec4d07798ddaf10dc747b0eebd0.jpg" alt="Earlier cleaner screens: crowded with room number, task states, guest info and several progress indicators"></figure><p style="margin-top: 10px">It was packed with room, status, guest info and several timers. Cleaners needed less, not more.</p></div></details>
+          </div>
+        </div>
+
+        <div class="screen">
+          <figure class="real phone raw"><img src="./assets/9d2de75de3078b81528e0c31d725728d.jpg" alt="Therapist task view: deep tissue massage, a breakdown of the treatments, and guest details with preferences like no strong pressure on shoulders and prefers silence"></figure>
+          <div>
+            <h3 class="h3">"Who is this guest, and what will they love?"</h3>
+            <p class="cap">The task view, for therapists.</p>
+            <div class="legend">
+              <div><span class="pin">1</span>Guest preferences up front: pressure, scents, mood</div>
+              <div><span class="pin">2</span>Add-ons and upsells, with how much time each one adds</div>
+              <div><span class="pin">3</span>A gentle nudge when time runs out, so delays don't spread</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="screen">
+          <figure class="real phone raw"><img src="./assets/6378a6011a30aa867948ca86197f3866.jpg" alt="Shift summary: 34 hours, 10 treatments, 2 delayed or missed tasks this week, an on-time check-in, a tip about the longest day, and a 4.8 rating from guests"></figure>
+          <div>
+            <h3 class="h3">"How did I do today?"</h3>
+            <p class="cap">The shift summary.</p>
+            <div class="legend">
+              <div><span class="pin">1</span>Three numbers first: hours, treatments, delays</div>
+              <div><span class="pin">2</span>Guest ratings and feedback, so staff don't have to ask</div>
+              <div><span class="pin">3</span>Ends on encouragement, not a list of mistakes</div>
+            </div>
+            <details class="more"><summary>See the earlier versions</summary><div class="in"><figure class="real wide"><img src="./assets/f722271237ed905b4fdf223d1fe7ff51.jpg" alt="Earlier shift summary screens: data tables of hours, sessions and delays, a monthly calendar, and a shift tracker"></figure><p style="margin-top: 10px">They read like a report card. Staff saw what happened, but not why.</p></div></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== 07 OUTCOME ===================== -->
+      <section class="sec col" data-sec="6">
+        <span class="knot" aria-hidden="true"></span>
+        <p class="eyebrow">07 · What happened</p>
+        <h2>In two weeks of testing, the day got calmer, and more profitable.</h2>
+        <div class="stats">
+          <div class="st"><b>18%</b><span>more spa revenue</span></div>
+          <div class="st"><b>55%</b><span>fewer WhatsApp calls with supervisors</span></div>
+          <div class="st"><b>30%</b><span>less service delay</span></div>
+          <div class="st"><b>3.4 → 4.2</b><span>staff satisfaction, out of 5</span></div>
+        </div>
+        <div class="measure"><span>20% more active time per therapist</span><span>40% more tasks updated by staff themselves</span><span>12% more upsells used</span></div>
+        <div class="said quotes">
+          <div class="bub">Now I just open this and know what's next. No more guessing or calling the front desk.<small>Aliya, therapist</small></div>
+          <div class="bub">When it says "room will be ready in 20 mins", I relax. I don't have to keep asking.<small>Rizwaan, cleaning staff</small></div>
+          <div class="bub">I know when the room will be ready and when my next session begins, so I can pace myself.<small>Sasha, therapist</small></div>
+          <div class="bub">If two rooms are delayed, I can decide faster which one to do first.<small>Mohammad, cleaning staff</small></div>
+        </div>
+        <div class="out" style="margin-top: 34px">
+          <div class="ol yes"><h4>What worked</h4><ul>
+            <li><i>✓</i>The timeline: people knew where they were in the day</li>
+            <li><i>✓</i>Delays with a reason felt informing, not blaming</li>
+            <li><i>✓</i>A clean, calm screen felt trustworthy</li>
+          </ul></div>
+          <div class="ol nx"><h4>What's next</h4><ul>
+            <li><i>→</i>A "completed tasks" list to close the day</li>
+            <li><i>→</i>Let staff flag a delay before it happens</li>
+            <li><i>→</i>Quick swaps and "room ready" flags</li>
+          </ul></div>
+        </div>
+        <div class="lesson"><i>What I took away</i><p>Good design isn't noticed. It's felt. The best version was the one staff stopped thinking about.</p></div>
+
+        <nav class="next" aria-label="Chapter navigation">
+          <a href="index.html#work" onClick="{{ toStops }}"><span>← Back to</span>All stops</a>
+          <a href="analyser-agent.html" style="text-align: right"><span>Read next →</span>Analyser Agent</a>
+        </nav>
+      </section>
+
+    </div>
+  </article>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  initialNight() {
+    try { const v = localStorage.getItem('jaanvi-theme-v2'); if (v === 'night') return true; if (v === 'day') return false; } catch (e) {}
+    return typeof window !== 'undefined' && !!window.matchMedia && false;
+  }
+  constructor(props) { super(props); this.state = { speaking: false, night: this.initialNight() }; if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', this.state.night); }
+  componentWillUnmount() { if (this.onScroll) window.removeEventListener('scroll', this.onScroll, true); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+  // YOUR VOICE: paste the link of your recording here; while it is empty, the browser's voice reads the script.
+  voiceUrl() { return ''; }
+  toggleListen() {
+    const url = this.voiceUrl();
+    if (url) {
+      if (this.state.speaking && this.au) { this.au.pause(); this.au = null; this.setState({ speaking: false }); return; }
+      const au = new Audio(url); this.au = au; au.onended = au.onerror = () => this.setState({ speaking: false });
+      this.setState({ speaking: true }); const pr = au.play(); if (pr && pr.catch) pr.catch(() => this.setState({ speaking: false }));
+      return;
+    }
+    const sy = window.speechSynthesis; if (!sy) return;
+    if (this.state.speaking) { sy.cancel(); this.setState({ speaking: false }); return; }
+    sy.cancel();
+    const u = new SpeechSynthesisUtterance("Spa booking management system, at Crossbo. From confusion to coordination. At a luxury hotel spa, therapists and cleaners heard about changes through WhatsApp, phone calls and hallway talk. Seventy percent of tasks were confirmed by hand, and one late massage could push back the next two or three sessions. I was the founding designer of the staff app. I spoke with therapists and cleaners, and learned the real problem wasn't speed. It was not knowing what comes next. Every therapist I spoke to got updates from different places, and some didn't know their first guest when they woke up. My first version was organised, but it still reacted after things went wrong. So I reframed it: not removing last-minute changes, but making them timely and clear. The final app shows the day as one timeline, explains every delay with its reason, puts guest preferences on the task card, and ends the day with a kind summary. In two weeks of testing, WhatsApp calls dropped by fifty five percent, delays dropped by thirty percent, and spa revenue grew eighteen percent. What I took away: good design isn't noticed. It's felt."), vs = sy.getVoices();
+    u.lang = 'en-US';
+    u.voice = (() => { const us = vs.filter((v) => /^en[-_]US/i.test(v.lang)); const best = ['Ava', 'Samantha', 'Allison', 'Aria', 'Jenny', 'Michelle', 'Google US English', 'Zira']; for (const n of best) { const v = us.find((x) => x.name.indexOf(n) >= 0 && /natural|online|premium|enhanced/i.test(x.name)) || us.find((x) => x.name.indexOf(n) >= 0); if (v) return v; } return us[0] || null; })();
+    u.rate = 1; u.pitch = 1;
+    u.onend = u.onerror = () => this.setState({ speaking: false });
+    this.setState({ speaking: true }); sy.speak(u);
+  }
+  // the red thread sews down the spine as you read; each section's knot fills when you reach it
+  update() {
+    if (!this.thread || !this.root) return;
+    const page = this.root.querySelector('.page'); if (!page) return;
+    const r = page.getBoundingClientRect(), vh = window.innerHeight || 900;
+    // empty at the top of the page, full at the bottom: the thread grows only as the reader scrolls
+    const sc = Math.max(0, -r.top), max = Math.max(1, r.height - vh), p = Math.min(1, sc / max);
+    const f = Math.max(0, Math.min(1, (sc + p * vh) / r.height));
+    this.thread.style.clipPath = 'inset(0 0 ' + ((1 - f) * 100).toFixed(2) + '% 0)';
+    const tip = r.top + f * r.height;
+    this.root.querySelectorAll('.sec').forEach((s) => { const k = s.querySelector('.knot'); if (k) k.classList.toggle('on', k.getBoundingClientRect().top <= tip); });
+  }
+  // DAY ↔ NIGHT, poured like coffee: a dark pour (or a milky one) spreads out from the button, crema at its edge,
+  // the theme changes under it, then it settles away. Instant when the visitor asks for less motion.
+  coffeeSwitch(ev, toNight, done) {
+    const reduce = typeof window === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce || typeof document === 'undefined' || !document.body.animate) { done(); return; }
+    // one clean spill: a single liquid shape with a soft, uneven edge spreads out from the cup, the theme
+    // changes underneath it, and it fades away. Coffee going to night, milk going to day.
+    const btn = ev && ev.currentTarget && ev.currentTarget.getBoundingClientRect ? ev.currentTarget.getBoundingClientRect() : null;
+    const W = window.innerWidth, H = window.innerHeight, x = btn ? btn.left + btn.width / 2 : W - 50, y = btn ? btn.top + btn.height / 2 : 50;
+    const R = Math.ceil(Math.hypot(Math.max(x, W - x), Math.max(y, H - y))) * 1.25;
+    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true');
+    d.style.cssText = 'position:fixed;pointer-events:none;z-index:100000;left:' + (x - R) + 'px;top:' + (y - R) + 'px;width:' + (2 * R) + 'px;height:' + (2 * R) + 'px;border-radius:47% 53% 44% 56% / 55% 43% 57% 45%;transform:scale(0) rotate(-8deg);will-change:transform;background:' +
+      (toNight ? 'radial-gradient(circle at 50% 50%,#4A2A17 0%,#2E1A0E 35%,#1A1020 70%,#0B1530 100%)' : 'radial-gradient(circle at 50% 50%,#FFFDF8 0%,#F7ECDC 45%,#EFDDC2 80%,#F4ECDA 100%)');
+    document.body.appendChild(d);
+    const spill = d.animate([{ transform: 'scale(0) rotate(-8deg)' }, { transform: 'scale(1) rotate(0deg)' }], { duration: 900, easing: 'cubic-bezier(.3,.05,.15,1)', fill: 'forwards' });
+    spill.onfinish = () => {
+      done();
+      setTimeout(() => { const f = d.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: 'ease-out', fill: 'forwards' }); f.onfinish = () => d.remove(); }, 80);
+    };
+  }
+
+
+  renderVals() {
+    return {
+      themeCls: this.state.night ? 'night' : '',
+      nightPressed: this.state.night ? 'true' : 'false',
+      nightLabel: this.state.night ? 'Switch to day' : 'Switch to night',
+      themeIcon: this.state.night ? 'M3.5 7.5h9v3.2a4.2 4.2 0 0 1-4.2 4.2h-.6a4.2 4.2 0 0 1-4.2-4.2z M12.5 8.6h1.2a1.7 1.7 0 0 1 0 3.4h-1.4 M4.2 9.6h7.6' : 'M3.5 7.5h9v3.2a4.2 4.2 0 0 1-4.2 4.2h-.6a4.2 4.2 0 0 1-4.2-4.2z M12.5 8.6h1.2a1.7 1.7 0 0 1 0 3.4h-1.4',
+      toggleNight: (ev) => { const n = !this.state.night; this.coffeeSwitch(ev, n, () => { if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', n); try { localStorage.setItem('jaanvi-theme-v2', n ? 'night' : 'day'); } catch (e) {} this.setState({ night: n }); }); },
+      listen: () => this.toggleListen(),
+      toStops: () => { try { sessionStorage.setItem('jaanvi-goto', 'trail'); } catch (e) {} },
+      vidRef: (el) => { if (el && !el._m) { el._m = true; el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } },
+      jump: (ev) => { const n = ev && ev.currentTarget ? ev.currentTarget.getAttribute('data-to') : null; const t = this.root && n != null ? this.root.querySelector('.sec[data-sec="' + n + '"]') : null; if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+      pressed: this.state.speaking ? 'true' : 'false',
+      listenText: this.state.speaking ? 'Stop' : 'Listen · 1 min',
+      icon: this.state.speaking ? 'M2 2 H10 V10 H2 Z' : 'M2 1 L11 6 L2 11 Z',
+      rootRef: (el) => {
+        this.root = el;
+        if (el && !this.onScroll) { this.onScroll = () => this.update(); window.addEventListener('scroll', this.onScroll, { passive: true, capture: true }); requestAnimationFrame(() => this.update()); }
+      },
+      spineRef: (el) => { this.spine = el; },
+      threadRef: (el) => { this.thread = el; if (el) requestAnimationFrame(() => this.update()); }
+    };
+  }
+}
+</script>
+</body>
+</html>
