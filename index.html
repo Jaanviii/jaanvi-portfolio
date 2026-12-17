@@ -1876,6 +1876,43 @@ html.night-theme body .jn{color:#FFFBF2 !important}
 /* member card: clear frosted glass, no colour of its own */
 .mc-face{background-image:linear-gradient(135deg,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 50%,rgba(255,255,255,.06) 100%) !important;-webkit-backdrop-filter:blur(18px) saturate(1.35) !important;backdrop-filter:blur(18px) saturate(1.35) !important;border:1px solid rgba(255,255,255,.55) !important}
 .mc-club,.mc-sign{text-shadow:0 1px 3px rgba(10,20,40,.3) !important}
+/* the hover "View" bubble: clear glass */
+.viewcur{background:rgba(255,255,255,.10) !important;-webkit-backdrop-filter:blur(6px) saturate(1.5) !important;backdrop-filter:blur(6px) saturate(1.5) !important;border:1px solid rgba(255,255,255,.75) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 16px rgba(255,255,255,.08),0 6px 18px rgba(0,0,0,.12) !important}
+.viewcur span{color:#fff !important;text-shadow:0 1px 4px rgba(0,0,0,.45) !important}
+/* where I've been: each dot sits right on the dotted line */
+.tthread li::before{left:-26px !important}
+/* personal projects, desktop: what each project is shows on the page itself */
+@media (min-width: 641px){
+  .folder .doc p[style*="font-size: 14.5px"]{display:-webkit-box !important;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .folder .doc p[style*="margin: 16px 0 0"]{display:block !important}
+  .fstack > .flabel{display:none !important}
+}
+/* the hover bubble: frosted, but solid enough to read anywhere */
+.viewcur{background:rgba(38,34,30,.58) !important;-webkit-backdrop-filter:blur(10px) saturate(1.3) !important;backdrop-filter:blur(10px) saturate(1.3) !important;border:1px solid rgba(255,255,255,.55) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.2) !important}
+.viewcur span{text-shadow:none !important}
+.book .leaf.pj{cursor:pointer}
+.book .leaf.pj a,.book .leaf.pj button:not(.plate){cursor:pointer}
+/* personal projects folders, desktop: the paper holds the picture and title; the summary and link are written on the folder front */
+/* desktop: the open project's summary is written on the folder front, below the paper */
+@media (min-width: 641px){
+  .folder .doc p[style*="font-size: 14.5px"]{display:none !important}
+  .folder .front::after{content:"";position:absolute;inset:26px 16px 14px;border:1.5px dashed rgba(110,80,40,.28);border-radius:6px;pointer-events:none}
+  .folder .front .hint2{display:none}
+  .fstack > .flabel{display:block !important;top:auto !important;bottom:44px;left:56px;right:56px;max-height:none;padding:0;background:none !important;box-shadow:none !important;transform:none !important;border-radius:0;pointer-events:none}
+  .fstack > .flabel::before{display:none !important}
+  .fstack > .flabel a{display:none !important}
+  .fstack > .flabel .fl-k{margin:0 0 6px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8A6A38}
+  .fstack > .flabel .fl-s{margin:0;max-width:calc(100% - 140px);font:400 16px/1.55 "Newsreader",Georgia,serif;color:#4A3618}
+  .ff-no{position:absolute;right:0;top:0;padding:4px 10px;border:1.5px solid rgba(178,58,32,.55);border-radius:4px;transform:rotate(3deg);font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#B23A20}
+  .ff-stamp{display:inline-block;margin-top:12px;padding:5px 12px;border:2px solid #B23A20;border-radius:6px;transform:rotate(-3deg);font:700 11.5px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#B23A20;opacity:.85}
+}
+/* trail book: each picture is pasted into the journal, printed on photo paper */
+@media (min-width: 641px){
+  .book .plate{overflow:visible !important;border-radius:3px !important;background:#FFFDF8 !important;padding:9px !important;rotate:-.8deg;box-shadow:0 1px 2px rgba(60,40,10,.14),0 12px 22px rgba(60,40,10,.16) !important}
+  .book .leaf.r .plate,.book .toc .plate{rotate:.8deg}
+  .book .plate img,.book .plate video{border-radius:2px !important;transform:none !important}
+  .book .plate:hover{transform:translateY(-2px) !important}
+}
 </style>
 </helmet>
 
@@ -2043,15 +2080,15 @@ html.night-theme body .jn{color:#FFFBF2 !important}
           </div>
         </sc-if>
         <sc-if value="{{ showStop }}" hint-placeholder-val="{{ true }}">
-          <div class="leaf l">
+          <div class="leaf l pj {{ pjCls }}" onClick="{{ pjOpen }}">
             <div class="swap" key="{{ keyA }}">
               <div class="runhead"><span>The Trail</span><span>Stop {{ stopNum }}</span></div>
-              <button class="plate" type="button" style="--pc: {{ cur.color }}" onClick="{{ zoomOpen }}" aria-label="View the design larger"><sc-if value="{{ cur.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" autoplay="" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><span class="zoomhint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>View larger</span></button>
+              <button class="plate" type="button" style="--pc: {{ cur.color }}" aria-label="{{ pjAria }}"><sc-if value="{{ cur.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" autoplay="" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><span class="zoomhint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>View larger</span></button>
               <p class="serif" style="margin: 14px 0 0; font-style: italic; font-size: 14px; line-height: 1.45; color: var(--ink-soft)">{{ cur.caption }}</p>
             </div>
             <span class="folio" style="left: 32px">{{ pageL }}</span>
           </div>
-          <div class="leaf r">
+          <div class="leaf r pj {{ pjCls }}" onClick="{{ pjOpen }}">
             <div class="swap" key="{{ keyB }}">
               <div class="runhead"><span style="color: var(--tomato)">Stop {{ stopNum }} of 3</span><span>{{ cur.company }}</span></div>
               <h2 class="serif" style="margin: 14px 0 0; font-size: 36px; line-height: 1.02; font-weight: 500; letter-spacing: -.01em">{{ cur.title }}</h2>
@@ -2155,7 +2192,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
             <div class="front kraft"><span class="hint2">{{ f.hint }}</span></div>
           </div>
         </sc-for>
-        <div class="flabel" style="top: {{ flTop }}px"><p class="fl-k">{{ openF.label }} · what I did</p><p class="fl-s">{{ openF.summary }}</p><sc-if value="{{ openF.noSoon }}" hint-placeholder-val="{{ true }}"><a href="{{ openF.href }}" target="{{ openF.target }}" rel="noopener">{{ openF.cta }} →</a></sc-if></div>
+        <div class="flabel" style="top: {{ flTop }}px"><span class="ff-no">{{ openF.fno }}</span><p class="fl-k">{{ openF.label }} · what I did</p><p class="fl-s">{{ openF.summary }}</p><sc-if value="{{ openF.soon }}" hint-placeholder-val="{{ false }}"><span class="ff-stamp">Coming soon</span></sc-if><sc-if value="{{ openF.noSoon }}" hint-placeholder-val="{{ true }}"><a href="{{ openF.href }}" target="{{ openF.target }}" rel="noopener">{{ openF.cta }} →</a></sc-if></div>
       </div>
     </div>
   </section>
@@ -2181,7 +2218,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
           <sc-if value="{{ mfIsMe }}" hint-placeholder-val="{{ true }}">
             <div class="mfp-me">
               <figure class="mf-photo"><img src="{{ mePhoto }}" alt="Jaanvi"><figcaption>png. 00 · that's me</figcaption></figure>
-              <div class="mf-aboutcol"><p class="mf-about">I need to know why before I can work on what. That is how I design: I work out the system underneath first, then make it simple enough for someone to trust.</p><p class="mf-about">Away from screens, I make things by hand, the way I have since I was a kid cutting up coloured paper. I redo rooms and then buy plates to match, save far too many pins, and get walked every day by a stubborn beagle and a very small, very busy shih tzu.</p>
+              <div class="mf-aboutcol"><p class="mf-about">I need to know why before I can work on what. That is how I design: I work out the system underneath first, then make it simple enough for someone to trust.</p><p class="mf-about">Away from screens, I make things by hand, the way I have since I was a kid cutting up coloured paper. I redo rooms and then buy plates to match, save far too many pins, and get walked every day by a stubborn beagle and a small shih tzu who follows me everywhere.</p>
               <ul class="mf-notes"><li><small>png. 01</small>into fashion, writes about it too</li><li><small>png. 02</small>loves hills, can’t do cold, so beaches win</li><li><small>png. 03</small>a moodboard for everything</li></ul></div>
             </div>
           </sc-if>
@@ -2533,11 +2570,11 @@ class Component extends DCLogic {
         photos: [ph('', 'the ramen bib went on', 2, './assets/01bae11056e622000de0cdf1da48375c.jpg'), ph('', 'dosa, the long one', -3, './assets/725ca66c141a8e4e2e9e6b7240cd0e8f.jpg'), ph('', 'bao', -1.5, './assets/cbead45f8e4f995739733d2f169b2bb6.jpg'), ph('', 'dumplings', 2.5, './assets/125236017af6d7b376828d29d860b158.jpg'), ph('', 'dosa, again', 3, './assets/4802149fdec2005f8364847612c2b5b2.jpg'), ph('', 'pasta I made', -2, './assets/07917af921e6fa340d32f75dee6fa7fb.jpg'), ph('', 'something cold', 2, './assets/ec8b7844a978e384f8263d8cd17ca5b6.jpg')] },
       decor: { n: 4, name: 'a small vase', title: 'Rooms that feel like someone', lede: 'I notice how spaces are put together: light, texture, and the one odd object that makes it work.', isTaped: true,
         photos: [ph('', 'my desk at night', -2, './assets/1bb753390c7cb28ce8b4ade41cb74036.jpg'), ph('', 'that corner', 3, './assets/bc3de6dc305e4a255405f424c74d8051.jpg'), ph('', 'the other desk', 2, './assets/d0f959f30ae2af0d831aeb0f7bdf0d13.jpg'), ph('', 'up close', -2.5, './assets/188c24f9d9e6737fcb09d9408207acc8.jpg'), ph('', 'the whole corner', 2, './assets/6a18df4d958e8b83763a7737d2331120.jpg'), ph('', 'Diwali, at home', -2, './assets/294112f92b55331ca1017bec72dc0e2c.jpg')] },
-      dogs: { n: 5, name: 'leash and treats', title: 'Stella and Leo', lede: 'Stella is a stubborn beagle who comes to find me when she needs a rest. Leo is a very small, very busy shih tzu. Our walks are the best part of my day.', isDogs: true },
+      dogs: { n: 5, name: 'leash and treats', title: 'Stella and Leo', lede: 'Stella is a stubborn beagle who comes to find me when she needs a rest. Leo is a small shih tzu who follows me everywhere, is always hungry, is very naughty, always wants to play, and gives the best kisses. Our walks are the best part of my day.', isDogs: true },
       think: { n: 6, name: 'sketchbook', title: 'How I think', lede: 'Before I draw a single screen, I ask the same questions. Why it matters, what it is, how it could work. Then on the whiteboard: who it is for, the action they take, the burden it adds, and the risk if it goes wrong.', isSearch: true },
       music: { n: 8, name: 'record player', title: 'On repeat', lede: 'Sweet Disposition by The Temper Trap, the acoustic version, is a favourite. Everything else I listen to lives in a playlist called \u201cI cannot deny life is overwhelming\u201d, over 1,200 songs and counting.', isMusic: true },
       styling: { n: 7, name: 'polaroids', title: 'Styling, for fun', lede: 'I studied textiles at NIFT and never stopped putting outfits together. A few favourites.', isTaped: true,
-        photos: [ph('', 'look 01', -3, './assets/3e2dcea01dafe5bbe3068567563e6ebd.jpg'), ph('', 'look 02', 2, './assets/a106025bab6e6a080a106ce9239b97b6.jpg'), ph('', 'look 03', 2.5, './assets/17b44b578a627d7d100fcfa64df2862d.jpg'), ph('', 'look 04', 2, './assets/88b1a6b498636ee47c04b02ac8c5a3fe.jpg'), ph('', 'look 05', -2.5, './assets/9710bda36d0a9e7b8454c26ebf1ff58a.jpg'), ph('', 'look 06', 2, './assets/bbf73724e25543b2e72c2152c759565f.jpg'), ph('', 'look 07', -2, './assets/9bd86c68c5414ca751f10b3834fa256c.jpg'), ph('', 'look 08', 2.5, './assets/05afdd0fbf9894243b039679402282bf.jpg'), ph('', 'look 09', -2, './assets/01d2a0890c5672d0f4b32c93bd068d89.jpg'), ph('', 'look 10', 2, './assets/121a7b6d7d1e609a6f8effe57317b07a.jpg'), ph('', 'look 10, the tights', -2.5, './assets/47c3f6b0b1460c0c52037498909160b3.jpg'), ph('', 'look 10, later', 2, './assets/2573b8d1377aad9a8da49dfc922ca134.jpg')] }
+        photos: [ph('', 'look 01', 2, 'assets/a106025bab6e6a080a106ce9239b97b6.jpg'), ph('', 'look 02', -2.5, 'assets/17b44b578a627d7d100fcfa64df2862d.jpg'), ph('', 'look 03', 2, 'assets/88b1a6b498636ee47c04b02ac8c5a3fe.jpg'), ph('', 'look 04', -2, 'assets/bbf73724e25543b2e72c2152c759565f.jpg'), ph('', 'look 05', 2, 'assets/9bd86c68c5414ca751f10b3834fa256c.jpg'), ph('', 'look 06', -2.5, 'assets/05afdd0fbf9894243b039679402282bf.jpg'), ph('', 'look 07, the tights', 2, 'assets/47c3f6b0b1460c0c52037498909160b3.jpg'), ph('', 'look 07, later', -2, 'assets/2573b8d1377aad9a8da49dfc922ca134.jpg')] }
     };
   }
   carryWords() {
@@ -3084,7 +3121,7 @@ class Component extends DCLogic {
     if (this.stitchers || typeof document === 'undefined') return;
     this.stitchers = [];
     let sx = 0, sy = 0, sq = false;
-    const stitchHit = () => { sq = false; const e = { clientX: sx, clientY: sy }; if (!this.stitchers) return; for (const st of this.stitchers) { if (st.live && !st.live()) continue; const p = st.local(e.clientX, e.clientY); if (p && p[0] >= 0 && p[1] >= 0 && p[0] <= st.host.clientWidth && p[1] <= st.host.clientHeight) { this.dustAt(e.clientX, e.clientY); return; } } };
+    const stitchHit = () => { sq = false; const e = { clientX: sx, clientY: sy }; if (!this.stitchers) return; for (const st of this.stitchers) { if (st.live && !st.live()) continue; const p = st.local(e.clientX, e.clientY); if (p && p[0] >= 0 && p[1] >= 0 && p[0] <= st.host.clientWidth && p[1] <= st.host.clientHeight) { const over = document.elementFromPoint(e.clientX, e.clientY); if (over && over.closest && over.closest('.book, .folder, .fstack, .mw-card, .story, .tcard, .mfpanel, .mcard, .gcheck, .cn-machine, .topbar')) return; this.dustAt(e.clientX, e.clientY); return; } } };
     this.onStitchMove = (e) => { sx = e.clientX; sy = e.clientY; if (!sq) { sq = true; requestAnimationFrame(stitchHit); } };   // a fast mouse fires far more often than the screen draws
     window.addEventListener('pointermove', this.onStitchMove, { passive: true });
   }
@@ -3952,7 +3989,8 @@ class Component extends DCLogic {
           const sv = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); sv.setAttribute('class', 'in-pz'); sv.setAttribute('viewBox', '0 0 ' + W + ' ' + H); sv.setAttribute('preserveAspectRatio', 'none'); sv.innerHTML = paths;
           el.appendChild(sv); return sv; };
         const out = () => { if (el.classList.contains('zoom')) return; const sv = puzzle(); el.classList.add('zoom'); void sv.getBoundingClientRect(); requestAnimationFrame(() => requestAnimationFrame(() => sv.classList.add('go'))); setTimeout(finish, 1300); };
-        if (reduce) { finish(); return; }
+        let skipIntro = false; try { skipIntro = sessionStorage.getItem('jaanvi-intro') === '1' || sessionStorage.getItem('jaanvi-goto') === 'trail' || /#(work|trail)$/.test(location.hash); sessionStorage.setItem('jaanvi-intro', '1'); } catch (e) {}
+        if (reduce || skipIntro) { finish(); return; }   // the opening plays once per visit; coming back from a case study goes straight to the trail
         el.addEventListener('click', () => { if (!done) out(); });
         // steps run on the page's own clock, so nothing plays while the page is still loading or hidden
         const grow = () => { const b = el.querySelector('.in-book'); if (b) { const r = b.getBoundingClientRect(); const spineX = r.left + r.width * 0, cy = r.top + r.height / 2, W = window.innerWidth, H = window.innerHeight;
@@ -4048,8 +4086,9 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState({ menu: !s.menu }),
       mHome: (e) => { e.preventDefault(); this.setState({ menu: false }); this.stopAuto(); this.goP(0); window.scrollTo({ top: 0, behavior: this.reduce ? 'auto' : 'smooth' }); },
       noLink: (e) => { e.preventDefault(); },
+      stopProp: (e) => { e.stopPropagation(); },
       viewCurRef: (el) => { if (el && !this.viewWired && typeof window !== 'undefined') { this.viewWired = true; let raf = 0, x = 0, y = 0;
-          window.addEventListener('pointermove', (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; const t = e.target && e.target.closest ? e.target.closest('.book .plate, .folder .doc img, .chapter-cover') : null; const box = t && (t.closest('.plate') || t.closest('.fcov')), soon = !!(box && box.querySelector('.soonpill')); if (soon !== el._soon) { el._soon = soon; el.classList.toggle('soon', soon); const sp = el.querySelector('span'); if (sp) sp.textContent = soon ? 'Coming soon' : 'View'; } el.classList.toggle('on', !!t); document.documentElement.classList.toggle('view-on', !!t); if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }); }, { passive: true });
+          window.addEventListener('pointermove', (e) => { if (e.pointerType && e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY; const hit = e.target && e.target.closest ? e.target.closest('.book .leaf.pj, .folder .doc img, .chapter-cover') : null; const t = hit && !e.target.closest('a, input, button:not(.plate), .zoomhint') ? hit : null; const fc = t && t.closest('.fcov'), soon = !!(t && (t.classList.contains('soon') || (fc && fc.querySelector('.soonpill')))); if (soon !== el._soon) { el._soon = soon; el.classList.toggle('soon', soon); const sp = el.querySelector('span'); if (sp) sp.textContent = soon ? 'Coming soon' : 'View'; } el.classList.toggle('on', !!t); document.documentElement.classList.toggle('view-on', !!t); if (!raf) raf = requestAnimationFrame(() => { raf = 0; el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; }); }, { passive: true });
           window.addEventListener('scroll', () => { el.classList.remove('on'); document.documentElement.classList.remove('view-on'); }, { passive: true }); } },
       canteenRef: (el) => { return; /* cards now come out of the machine; no dragging */ if (!el || el._drag) return; el._drag = true;
         el.querySelectorAll('.mcard, .gcheck').forEach((card) => {
@@ -4203,11 +4242,17 @@ class Component extends DCLogic {
       // trail
       trailLayerRef: (el) => { this.trailLayer = el; },
       trailUiRef: (el) => { this.trailUi = el; },
-      terrainRef: (el) => { if (el && !this.terrainEl) { this.terrainEl = el; this.cam = el; this.paintTerrain(el); this.setState({ pins: this.STOP_FRAC.map(() => ({})) }); let go = false; try { go = sessionStorage.getItem('jaanvi-goto') === 'trail' || /#(work|trail)$/.test(location.hash); sessionStorage.removeItem('jaanvi-goto'); } catch (e) {} if (go) setTimeout(() => this.scrollToTrail(), 700); } },
+      terrainRef: (el) => { if (el && !this.terrainEl) { this.terrainEl = el; this.cam = el; this.paintTerrain(el); this.setState({ pins: this.STOP_FRAC.map(() => ({})) }); let go = false; try { go = sessionStorage.getItem('jaanvi-goto') === 'trail' || /#(work|trail)$/.test(location.hash); sessionStorage.removeItem('jaanvi-goto'); } catch (e) {} if (go) setTimeout(() => { this.scrollToTrail(); this.setState({ toc: true }); }, 700); } },
       pins: s.pins.map((pt, i) => ({ n: i + 1, fill: s.active === i ? '#E24A2B' : '#FBF7EF', num: s.active === i ? '#FFF8F0' : '#E24A2B', title: P[i].title, cls: s.active === i ? 'on' : '', current: s.active === i ? 'step' : 'false', aria: 'Stop ' + (i + 1) + ': ' + P[i].title, click: () => { this.stopAuto(); this.go(i); } })),
       cur,
       zoomShown: !!s.zoom,
       zoomOpen: () => this.setState({ zoom: true }),
+      pjCls: cur && cur.hasChapter ? 'done' : 'soon',
+      pjAria: cur && cur.hasChapter ? 'Open the case study' : 'Case study coming soon',
+      pjOpen: (e) => { const t = e.target;
+        if (t.closest && t.closest('.zoomhint')) { e.preventDefault(); this.setState({ zoom: true }); return; }
+        if (t.closest && t.closest('a, input, button:not(.plate)')) return;
+        if (cur && cur.hasChapter && cur.chapterHref) window.location.href = cur.chapterHref; },
       openBook: () => this.setBook(true),
       closeBook: () => this.setBook(false),
       peekCards: P.map((q, i) => ({ i, n: i + 1, on: (s.mwOn || 0) === i ? 'on' : '', focus: () => this.mwFocus(i, true), x: [26, 70, 30][i], stopName: q.title, pathD: (() => { const px = [50, 26, 70][i], x = [26, 70, 30][i]; return 'M ' + px + ' 0 C ' + px + ' 60, ' + x + ' 40, ' + x + ' 104'; })(), title: q.title, kicker: q.kicker, summary: q.summary, hasChapter: !!q.hasChapter, noChapter: !q.hasChapter, href: q.chapterHref, cta: q.chapterText, kick: 'Stop ' + (i + 1) + ' of 3 · ' + q.company, color: q.color, cover: q.cover, video: q.video, hasVideo: !!q.hasVideo, noVideo: !q.hasVideo, aria: 'Open ' + q.title,
@@ -4232,14 +4277,14 @@ class Component extends DCLogic {
       zoomClose: (e) => { if (e) e.stopPropagation(); this.setState({ zoom: false }); },
       stopNum: s.active + 1, pageL: 12 + s.active * 14, pageR: 13 + s.active * 14,
       keyA: 'a' + s.active, keyB: 'b' + s.active, keyC: 'c' + s.active + (s.toc || s.autoToc ? 't' : ''),
-      openF: this.personal()[s.open == null ? 0 : s.open] || this.personal()[0],
+      openF: ((k) => ({ ...(this.personal()[k] || this.personal()[0]), fno: 'File no. 0' + ((this.personal()[k] ? k : 0) + 1) }))(s.open == null ? 0 : s.open),
       flTop: (this.personal().length - 1) * 74 + 78 + 34,
-      folders: this.personal().map((f, i) => ({ ...f, k1: ['#E8CF9A','#E1C38A','#E6CB93','#DDBD80'][i % 4], k2: ['#DEC186','#D6B677','#DDBE80','#D3B271'][i % 4], k3: ['#D4B376','#CCA968','#D3B173','#C9A664'][i % 4], top: i * 74, z: i + 1, tx: this.narrow ? 10 + i * 116 : 24 + i * 170, cls: s.open === i ? 'open' : '', expanded: s.open === i ? 'true' : 'false', hint: s.open === i ? '' : 'pull out', click: () => { if (s.open === i) return; this.stitchSound(0.7); this.setState({ open: i }); } })),
+      folders: this.personal().map((f, i) => ({ ...f, fno: 'File no. 0' + (i + 1), k1: ['#E8CF9A','#E1C38A','#E6CB93','#DDBD80'][i % 4], k2: ['#DEC186','#D6B677','#DDBE80','#D3B271'][i % 4], k3: ['#D4B376','#CCA968','#D3B173','#C9A664'][i % 4], top: i * 74, z: i + 1, tx: this.narrow ? 10 + i * 116 : 24 + i * 170, cls: s.open === i ? 'open' : '', expanded: s.open === i ? 'true' : 'false', hint: s.open === i ? '' : 'pull out', click: () => { if (s.open === i) return; this.stitchSound(0.7); this.setState({ open: i }); } })),
       stackH: (this.personal().length - 1) * 74 + 350,
       showToc: s.toc || s.autoToc, showStop: !(s.toc || s.autoToc),
       tocTabCls: s.toc || s.autoToc ? 'on' : '',
       tocTabSmall: s.toc || s.autoToc ? 'you are here' : 'see all', tocTabAria: s.toc || s.autoToc ? 'Contents: all stops (open)' : 'Open the contents: all stops',
-      openToc: () => { this.stopAuto(); this.setState({ toc: !s.toc }); },
+      openToc: () => { this.stopAuto(); this.setState({ toc: true }); },
       tocItems: P.map((p, i) => ({ n: i + 1, title: p.title, kicker: p.kicker, pg: 12 + i * 14, click: () => { this.stopAuto(); this.setState({ toc: false }); this.go(i); } }))
         .concat([{ n: '·', title: 'Off the trail', kicker: 'Personal projects', pg: 54, click: () => this.scrollToId('personal') }, { n: '·', title: 'My trail so far', kicker: 'About me', pg: 58, click: () => this.scrollToId('log') }, { n: '·', title: 'What I carry', kicker: 'About me', pg: 63, click: () => this.scrollToId('about') }]),
       prevDisabled: s.active === 0, nextDisabled: s.active === 2,

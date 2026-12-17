@@ -12,7 +12,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Inter+Tight:wght@600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
 /* A chapter of the trail guide: picture first, one line each, the long story folded away. */
 :root{--paper:#F4ECDA;--ink:#2B2520;--soft:#6B625A;--faint:#857A6C;--tomato:#E24A2B;--tomato-ink:#B8361C;--cloth:#2F4A36;--foil:#E9D49B;--butter:#F2DE86;--card:#FBF6EA;--line:rgba(110,90,60,.22)}
@@ -384,12 +384,37 @@ html.night-theme body{background:#08112A}
 .real.phone.bez{background:transparent;box-shadow:none;border-radius:13.5% / 6.4%;overflow:hidden;filter:drop-shadow(0 16px 26px rgba(60,40,10,.18))}
 .real.phone.raw{background:#1E1E20;border:7px solid #1E1E20;border-radius:30px;box-shadow:0 1px 2px rgba(0,0,0,.1),0 18px 36px rgba(60,40,10,.18)}
 .real.phone.raw img{border-radius:23px}
+/* opening walkthrough video of the app, in its phone frame */
+.herovid{margin:34px auto 6px;display:flex;flex-direction:column;align-items:center}
+.herovid video{display:block;width:min(320px,78vw);height:auto;border-radius:13% / 6.1%;filter:drop-shadow(0 18px 30px rgba(60,40,10,.2))}
+.herovid figcaption{margin-top:14px;max-width:420px;text-align:center;font:italic 15px/1.45 "Newsreader",serif;color:var(--soft)}
+/* every phone picture the same height, whole screen showing, nothing cut */
+.screen{grid-template-columns:270px minmax(0,1fr) !important}
+.screen .real.phone,.ba .real.phone{max-width:none !important;width:max-content !important;justify-self:center}
+.screen .real.phone img,.ba .real.phone.bez img{height:540px;width:auto;max-width:none}
+.screen .real.phone.raw img{height:526px}
+@media (max-width: 760px){
+  .screen{grid-template-columns:minmax(0,1fr) !important}
+  .screen .real.phone img,.ba .real.phone.bez img{height:460px}
+  .screen .real.phone.raw img{height:446px}
+}
+/* persona portraits */
+.avatar.ill{width:84px;height:84px;border-radius:50%;background:none;overflow:hidden;box-shadow:0 2px 6px rgba(60,40,10,.12)}
+.avatar.ill svg{display:block;width:100%;height:100%}
+.avatar.ill{margin:14px 0 6px 12px}
+/* the case study page fills the screen; the reading column stays centred */
+.page{max-width:none !important}
+.wrap{max-width:1400px;margin:0 auto;box-sizing:border-box}
+/* the name looks the same as on the main page: jaanvi, lowercase */
+.woven{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;transform:none !important;font:600 30px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;color:#1E1E1C;text-decoration:none}
+.woven::before,.woven::after{display:none !important}
+.pf.night .woven{color:#FFFBF2}
 </style>
 </helmet>
 
 <div class="pf {{ themeCls }}" ref="{{ rootRef }}">
   <a class="bookmark" href="index.html#work" onClick="{{ toStops }}">All<br>stops</a>
-  <a class="woven" href="index.html"><b>JAANVI</b><i>product designer · made in India</i></a>
+  <a class="woven" aria-label="jaanvi, back to the portfolio" href="index.html">jaanvi</a>
   <button class="themebtn" type="button" onClick="{{ toggleNight }}" aria-pressed="{{ nightPressed }}" aria-label="{{ nightLabel }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path><path class="steam s1" d="M6.2 5.6c-.7-.9.7-1.6 0-2.6"></path><path class="steam s2" d="M9.2 5.6c-.7-.9.7-1.6 0-2.6"></path></svg></button>
 
   <article class="page">
@@ -415,6 +440,10 @@ html.night-theme body{background:#08112A}
           <button class="listen" type="button" onClick="{{ listen }}" aria-pressed="{{ pressed }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ icon }}" fill="currentColor"></path></svg>{{ listenText }}</button>
         </div>
 
+        <figure class="herovid">
+          <video src="assets/09a523ecedf9c9939c9187e125f8deb3.mp4" poster="assets/0a073e4863f8d86b1379556092c7e052.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="A screen recording of the spa staff app: the daily shift view, a task with add-ons, and the shift summary"></video>
+          <figcaption>The app in use: the daily shift, a treatment with add-ons, and the shift summary.</figcaption>
+        </figure>
         <div class="ba">
           <!-- BEFORE -->
           <div class="side-l">
@@ -490,8 +519,8 @@ html.night-theme body{background:#08112A}
         <p class="eyebrow">02 · Who it's for</p>
         <h2>Two people, one need: know what's next without asking.</h2>
         <div class="people two">
-          <div class="person" style="--c: #E24A2B"><div class="avatar">T</div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
-          <div class="person" style="--c: #2E7D86"><div class="avatar">C</div><div class="name">Cleaning staff</div><div class="role">Resets rooms between every session</div><p class="q">"I just want to know exactly when and where to go, instead of standing around waiting."</p><div class="need"><i>Needs</i>To know what to do next, and when, at a glance</div></div>
+          <div class="person" style="--c: #E24A2B"><div class="avatar ill"><svg aria-hidden="true" viewBox="0 0 120 120"><defs><clipPath id="ct"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#ct)"><rect width="120" height="120" fill="#F7DCD2"/><path d="M92 60c6-8 16-9 20-6-4 5-11 9-20 6z" fill="#8FB08A"/><path d="M90 74c7-6 17-5 20-1-5 4-12 6-20 1z" fill="#6F9A72"/><path d="M89 86c2-14 6-26 14-36" stroke="#6F9A72" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="52" y="62" width="16" height="20" rx="6" fill="#A86A4C"/><path d="M14 124c2-28 20-42 46-42s44 14 46 42z" fill="#E24A2B"/><path d="M48 81c4 6 20 6 24 0l3 4c-6 8-24 8-30 0z" fill="#C23C20"/><path d="M60 89v30" stroke="#C23C20" stroke-width="1.4"/><circle cx="60" cy="96" r="1.6" fill="#FBE3D6"/><circle cx="60" cy="105" r="1.6" fill="#FBE3D6"/><ellipse cx="60" cy="50" rx="17" ry="20" fill="#B97A5A"/><ellipse cx="43" cy="52" rx="3" ry="4" fill="#A86A4C"/><ellipse cx="77" cy="52" rx="3" ry="4" fill="#A86A4C"/><circle cx="60" cy="24" r="9.5" fill="#2B2520"/><path d="M42 52c-3-18 6-25 18-25s21 7 18 25c-2-9-8-14-18-14s-16 5-18 14z" fill="#2B2520"/><path d="M50 30c4-2 10-2 15 0" stroke="#E24A2B" stroke-width="2" stroke-linecap="round" fill="none"/></g></svg></div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
+          <div class="person" style="--c: #2E7D86"><div class="avatar ill"><svg aria-hidden="true" viewBox="0 0 120 120"><defs><clipPath id="cc"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#cc)"><rect width="120" height="120" fill="#D5ECEA"/><rect x="52" y="62" width="16" height="20" rx="6" fill="#C98B66"/><path d="M14 124c2-28 20-42 46-42s44 14 46 42z" fill="#2E7D86"/><path d="M50 82l10 10 10-10" fill="#F7F1E4"/><path d="M43 96h34v28H43z" fill="#F7F1E4"/><path d="M43 96l-5-12M77 96l5-12" stroke="#F7F1E4" stroke-width="3" stroke-linecap="round"/><rect x="52" y="104" width="16" height="8" rx="2" fill="none" stroke="#C9BFAE" stroke-width="1.2"/><ellipse cx="60" cy="50" rx="17" ry="20" fill="#D9A27E"/><ellipse cx="43" cy="53" rx="3" ry="4" fill="#C98B66"/><ellipse cx="77" cy="53" rx="3" ry="4" fill="#C98B66"/><path d="M41.5 50c-2-19 7-25 18.5-25s20.5 6 18.5 25c-3-8-9-12-18.5-12s-15.5 4-18.5 12z" fill="#245F66"/><path d="M42 44c-6-1-10 2-10 6 4 0 8-1 10-3zM41 46c-5 3-6 8-4 11 3-2 5-5 5-8z" fill="#245F66"/><circle cx="66" cy="32" r="1.5" fill="#F3D98B"/><circle cx="54" cy="31" r="1.5" fill="#F3D98B"/><g transform="translate(82 76)"><path d="M3 10h12l2 30H1z" fill="#F3D98B"/><rect x="5" y="4" width="8" height="7" rx="1" fill="#E5C66E"/><path d="M5 4h10l6 3-1 3-6-2H5z" fill="#2B2520"/><path d="M8 11v-1" stroke="#2B2520"/><path d="M5 22h10" stroke="#E5C66E" stroke-width="2"/></g></g></svg></div><div class="name">Cleaning staff</div><div class="role">Resets rooms between every session</div><p class="q">"I just want to know exactly when and where to go, instead of standing around waiting."</p><div class="need"><i>Needs</i>To know what to do next, and when, at a glance</div></div>
         </div>
         <span class="tagline">Quotes from my interviews with spa staff</span>
         <details class="more"><summary>What they all wanted</summary><div class="in">

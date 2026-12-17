@@ -12,7 +12,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Inter+Tight:wght@600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
 /* A chapter of the trail guide: picture first, one line each, the long story folded away. */
 :root{--paper:#F4ECDA;--ink:#2B2520;--soft:#6B625A;--faint:#857A6C;--tomato:#E24A2B;--tomato-ink:#B8361C;--cloth:#2F4A36;--foil:#E9D49B;--butter:#F2DE86;--card:#FBF6EA;--line:rgba(110,90,60,.22)}
@@ -360,12 +360,19 @@ html.night-theme body{background:#08112A}
 .steam.s2{animation-delay:-1.2s}
 @keyframes steam{0%{opacity:0;transform:translateY(2px) scaleY(.7)}30%{opacity:1}70%{opacity:.8;transform:translateY(-1.5px) scaleY(1.1) skewX(-8deg)}100%{opacity:0;transform:translateY(-3.5px) scaleY(1.2) skewX(6deg)}}
 @media (prefers-reduced-motion: reduce){.steam{animation:none}}
+/* the case study page fills the screen; the reading column stays centred */
+.page{max-width:none !important}
+.wrap{max-width:1400px;margin:0 auto;box-sizing:border-box}
+/* the name looks the same as on the main page: jaanvi, lowercase */
+.woven{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;transform:none !important;font:600 30px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;color:#1E1E1C;text-decoration:none}
+.woven::before,.woven::after{display:none !important}
+.pf.night .woven{color:#FFFBF2}
 </style>
 </helmet>
 
 <div class="pf {{ themeCls }}" ref="{{ rootRef }}">
   <a class="bookmark" href="index.html#work" onClick="{{ toStops }}">All<br>stops</a>
-  <a class="woven" href="index.html"><b>JAANVI</b><i>product designer · made in India</i></a>
+  <a class="woven" aria-label="jaanvi, back to the portfolio" href="index.html">jaanvi</a>
   <button class="themebtn" type="button" onClick="{{ toggleNight }}" aria-pressed="{{ nightPressed }}" aria-label="{{ nightLabel }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path><path class="steam s1" d="M6.2 5.6c-.7-.9.7-1.6 0-2.6"></path><path class="steam s2" d="M9.2 5.6c-.7-.9.7-1.6 0-2.6"></path></svg></button>
 
   <article class="page">
