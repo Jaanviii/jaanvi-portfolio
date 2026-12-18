@@ -418,6 +418,17 @@ html.night-theme body{background:#08112A}
 @media (max-width: 760px){ .screen .real.phone.raw{width:192px !important;height:446px} }
 .scrollcue{transition:opacity .25s}
 .real.phone.raw.end .scrollcue{opacity:0}
+/* long phone screens behave like the real app: the top bar and bottom bar stay put, only the middle scrolls */
+.screen .real.phone.raw.split{display:flex;flex-direction:column;overflow:hidden}
+.screen .real.phone.raw.split > img{flex:none;display:block}
+.ps-mid{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.ps-mid::-webkit-scrollbar{display:none}
+.ps-mid img{display:block}
+/* phones: the "stop 3 of 3" line sits above the trail name, clear of the coffee button */
+@media (max-width: 760px){
+  .runhead{flex-direction:column;align-items:flex-start;gap:6px;padding-right:72px;line-height:1.45;margin-bottom:18px}
+  .runhead .r{order:-1}
+}
 </style>
 </helmet>
 
@@ -633,7 +644,7 @@ html.night-theme body{background:#08112A}
         </div>
 
         <div class="screen">
-          <figure class="real phone raw tall"><img src="./assets/9d2de75de3078b81528e0c31d725728d.jpg" alt="Therapist task view: deep tissue massage, a breakdown of the treatments, and guest details with preferences like no strong pressure on shoulders and prefers silence"><span class="scrollcue" aria-hidden="true">scroll ↓</span></figure>
+          <figure class="real phone raw tall split"><img class="ps-top" src="./assets/74bc9558f18a577fa1b965dfde9dd033.jpg" alt="Therapist task view: deep tissue massage, a breakdown of the treatments, and guest details with preferences like no strong pressure on shoulders and prefers silence"><div class="ps-mid"><img src="./assets/6700ba5b4bd4de3a36874f585b926907.jpg" alt=""><span class="scrollcue" aria-hidden="true">scroll ↓</span></div><img class="ps-bot" src="./assets/1ff084d902ae137401fbed0d3df47a0f.jpg" alt=""></figure>
           <div>
             <h3 class="h3">"Who is this guest, and what will they love?"</h3>
             <p class="cap">The task view, for therapists.</p>
@@ -646,7 +657,7 @@ html.night-theme body{background:#08112A}
         </div>
 
         <div class="screen">
-          <figure class="real phone raw tall"><img src="./assets/6dd147840d2d04f00c3e3b28e531ebb7.jpg" alt="Shift summary: 34 hours, 10 treatments, 2 delayed or missed tasks this week, an on-time check-in, a tip about the longest day, and a 4.8 rating from guests"><span class="scrollcue" aria-hidden="true">scroll ↓</span></figure>
+          <figure class="real phone raw tall split"><img class="ps-top" src="./assets/f9612c878d262dbe78e41c86c170422c.jpg" alt="Shift summary: 34 hours, 10 treatments, 2 delayed or missed tasks this week, an on-time check-in, a tip about the longest day, and a 4.8 rating from guests"><div class="ps-mid"><img src="./assets/e45edc30d461c72abba0d1dcc3deb169.jpg" alt=""><span class="scrollcue" aria-hidden="true">scroll ↓</span></div><img class="ps-bot" src="./assets/89f98337e2aa3263895043f50af6f42e.jpg" alt=""></figure>
           <div>
             <h3 class="h3">"How did I do today?"</h3>
             <p class="cap">The shift summary.</p>
@@ -790,7 +801,7 @@ class Component extends DCLogic {
 </script>
 <script>
 /* the "scroll" label inside a long phone screen fades away once you reach the bottom */
-(function(){function wire(){document.querySelectorAll('.real.phone.raw.tall').forEach(function(f){if(f._cue)return;f._cue=1;var u=function(){f.classList.toggle('end',f.scrollTop+f.clientHeight>=f.scrollHeight-6)};f.addEventListener('scroll',u,{passive:true});u();});}
+(function(){function wire(){document.querySelectorAll('.real.phone.raw.tall').forEach(function(f){if(f._cue)return;f._cue=1;var sc=f.querySelector('.ps-mid')||f;var u=function(){f.classList.toggle('end',sc.scrollTop+sc.clientHeight>=sc.scrollHeight-6)};sc.addEventListener('scroll',u,{passive:true});u();});}
 if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);setTimeout(wire,1500);})();
 </script>
 </body>
