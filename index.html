@@ -2576,7 +2576,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
         <p class="cn-eye">End of the trail</p>
         <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
         <p class="cn-sub">Pull up a stool. Sign your member card, tick what you’re in the mood for, and I’ll take your order.</p>
-        <p class="cn-note">or just write to <a href="mailto:jaanvigulati3995@gmail.com">jaanvigulati3995@gmail.com</a></p>
+        <p class="cn-note">or just write to <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a></p>
       </div>
 
       <div class="cn-props cn-machine {{ mxCls }}" ref="{{ machineRef }}">
@@ -2606,7 +2606,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
             <div class="mx-brand"><p class="mx-name">Trail Canteen</p><p class="mx-sub">memberships &amp; orders</p></div>
             <div class="mx-screen" aria-live="polite"><span class="mx-led"></span><span class="mx-m0">ready when you are</span><span class="mx-m1">printing your card and order…</span><span class="mx-m2">done. tick what you’d like ↓</span></div>
             <button class="mx-btn" type="button" onClick="{{ reprint }}" aria-label="Print again"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Reprint</button>
-            <div class="mx-links"><span class="mx-lk">reach me</span><a href="mailto:jaanvigulati3995@gmail.com">Email</a><a href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a><a href="#" onClick="{{ noLink }}" title="link coming soon">Résumé</a></div>
+            <div class="mx-links"><span class="mx-lk">reach me</span><a href="mailto:jaanvi.gulati@outlook.com">Email</a><a href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a><a href="#" onClick="{{ noLink }}" title="link coming soon">Résumé</a></div>
           </div>
           <span class="mx-slot bottom" aria-hidden="true"></span>
         </div>
@@ -3814,7 +3814,7 @@ class Component extends DCLogic {
     const items = this.menuItems().filter((_, i) => order.includes(i)).map((m) => '1 x ' + m.label);
     const who = (this.guestName || '').trim();
     const body = 'Hi Jaanvi,\n\nHere is my order from the Trail Canteen:\n' + (items.length ? items.map((x) => '- ' + x).join('\n') : '- surprise me') + '\n\n' + (who ? 'Member: ' + who : '') + '\n';
-    return 'mailto:jaanvigulati3995@gmail.com?subject=' + encodeURIComponent('An order from the Trail Canteen') + '&body=' + encodeURIComponent(body);
+    return 'mailto:jaanvi.gulati@outlook.com?subject=' + encodeURIComponent('An order from the Trail Canteen') + '&body=' + encodeURIComponent(body);
   }
   hoopDown(e) {
     const el = this.hoop; if (!el || e.target.closest('a,button')) return;
@@ -4206,7 +4206,7 @@ class Component extends DCLogic {
       mailto: this.orderMailto(s.order || []),
       sendOrder: (e) => { e.preventDefault(); this.knotSound && this.knotSound(); const to = this.orderMailto(this.state.order || []); this.setState({ catOn: true }); clearTimeout(this.catT); this.catT = setTimeout(() => this.setState({ catOn: false }), 5000); setTimeout(() => { window.location.href = to; }, 900); },
       catCls: s.catOn ? 'on' : '',
-      sayHi: () => { this.stitchSound && this.stitchSound(0.8); window.location.href = 'mailto:jaanvigulati3995@gmail.com'; },
+      sayHi: () => { this.stitchSound && this.stitchSound(0.8); window.location.href = 'mailto:jaanvi.gulati@outlook.com'; },
       toContact: (e) => { e.preventDefault(); this.scrollToId('contact'); },
       menuOpen: s.menu ? 'true' : 'false', menuHidden: s.menu ? 'false' : 'true', menuCls: s.menu ? 'open' : '',
       menuIcon: s.menu ? 'M4 4 L14 14 M14 4 L4 14' : 'M3 5.5 H15 M3 9 H15 M3 12.5 H15',
