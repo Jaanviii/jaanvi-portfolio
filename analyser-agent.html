@@ -364,6 +364,8 @@ html.night-theme body{background:#08112A}
 /* the case study page fills the screen; the reading column stays centred */
 .page{max-width:none !important}
 .wrap{max-width:1400px;margin:0 auto;box-sizing:border-box}
+/* keep the All stops ribbon in the empty left margin, off the text */
+@media (min-width:961px){.bookmark{left:max(8px,calc(50% - 692px))}}
 /* the name looks the same as on the main page: jaanvi, lowercase */
 .woven{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;transform:none !important;font:600 30px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;color:#1E1E1C;text-decoration:none}
 .woven::before,.woven::after{display:none !important}

@@ -406,6 +406,8 @@ html.night-theme body{background:#08112A}
 /* the case study page fills the screen; the reading column stays centred */
 .page{max-width:none !important}
 .wrap{max-width:1400px;margin:0 auto;box-sizing:border-box}
+/* keep the All stops ribbon in the empty left margin, off the text */
+@media (min-width:961px){.bookmark{left:max(8px,calc(50% - 692px))}}
 /* the name looks the same as on the main page: jaanvi, lowercase */
 .woven{background:none !important;box-shadow:none !important;border:0 !important;padding:0 !important;transform:none !important;font:600 30px/1 "Inter Tight","Helvetica Neue",Arial,sans-serif;letter-spacing:-.05em;color:#1E1E1C;text-decoration:none}
 .woven::before,.woven::after{display:none !important}
@@ -418,6 +420,13 @@ html.night-theme body{background:#08112A}
 @media (max-width: 760px){ .screen .real.phone.raw{width:192px !important;height:446px} }
 .scrollcue{transition:opacity .25s}
 .real.phone.raw.end .scrollcue{opacity:0}
+/* click a phone screen to see it larger */
+.real.phone{cursor:zoom-in}
+.zoombox{position:fixed;inset:0;z-index:200;background:rgba(22,19,16,.88);overflow-y:auto;overscroll-behavior:contain;display:flex;justify-content:center;align-items:flex-start;padding:48px 16px;box-sizing:border-box;cursor:zoom-out;animation:zbIn .2s ease both}
+.zoombox .zb-col{width:min(430px,92vw);margin:auto 0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.zoombox img{display:block;width:100%;height:auto}
+.zoombox .zb-x{position:fixed;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#FFF4EC;color:#2A221C;font:400 24px/40px "Instrument Sans",sans-serif;cursor:pointer}
+@keyframes zbIn{from{opacity:0}to{opacity:1}}
 /* long phone screens behave like the real app: the top bar and bottom bar stay put, only the middle scrolls */
 .screen .real.phone.raw.split{display:flex;flex-direction:column;overflow:hidden}
 .screen .real.phone.raw.split > img{flex:none;display:block}
@@ -803,6 +812,31 @@ class Component extends DCLogic {
 /* the "scroll" label inside a long phone screen fades away once you reach the bottom */
 (function(){function wire(){document.querySelectorAll('.real.phone.raw.tall').forEach(function(f){if(f._cue)return;f._cue=1;var sc=f.querySelector('.ps-mid')||f;var u=function(){f.classList.toggle('end',sc.scrollTop+sc.clientHeight>=sc.scrollHeight-6)};sc.addEventListener('scroll',u,{passive:true});u();});}
 if(document.readyState!=='loading')wire();else document.addEventListener('DOMContentLoaded',wire);setTimeout(wire,1500);})();
+</script>
+<script>
+/* click a phone screen to see it larger; click anywhere, press Esc or tap x to close */
+(function(){
+  var box=null;
+  function close(){if(!box)return;box.remove();box=null;document.documentElement.style.overflow='';}
+  function open(fig){
+    close();
+    box=document.createElement('div');box.className='zoombox';box.setAttribute('role','dialog');box.setAttribute('aria-label','Larger screen');
+    var col=document.createElement('div');col.className='zb-col';
+    fig.querySelectorAll('img').forEach(function(im){var c=document.createElement('img');c.src=im.currentSrc||im.src;c.alt=im.alt||'';col.appendChild(c);});
+    var x=document.createElement('button');x.className='zb-x';x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
+    box.appendChild(col);box.appendChild(x);
+    box.addEventListener('click',close);
+    ['wheel','touchmove'].forEach(function(t){box.addEventListener(t,function(e){e.stopPropagation();},{passive:true});});
+    document.body.appendChild(box);document.documentElement.style.overflow='hidden';x.focus();
+  }
+  document.addEventListener('click',function(e){
+    var fig=e.target.closest&&e.target.closest('.real.phone');
+    if(fig&&!e.target.closest('a,button')){e.preventDefault();open(fig);}
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  function label(){document.querySelectorAll('.real.phone').forEach(function(f){if(!f.title)f.title='Click to see it larger';});}
+  if(document.readyState!=='loading')label();else document.addEventListener('DOMContentLoaded',label);setTimeout(label,1500);
+})();
 </script>
 </body>
 </html>
