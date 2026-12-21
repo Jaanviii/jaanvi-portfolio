@@ -2006,6 +2006,13 @@ html.night-theme body .jn{color:#FFFBF2 !important}
 /* the playlist folder: just Spotify's own player for the song */
 .sp-frame{margin:16px 0 0}
 .sp-frame iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#1E1E1C}
+
+/* SMOOTHNESS: animations nobody can see don't run */
+.torch:not(.lit) .flame,.torch:not(.lit) .flame2,.torch:not(.lit) .glow{animation-play-state:paused}
+.zz-idle *,.zz-idle *::before,.zz-idle *::after{animation-play-state:paused !important}
+.zz-idle{visibility:hidden !important}
+html.book-open .trail-ui.zz-idle{visibility:visible !important}
+.trail-covered .journey .stage *,.trail-covered .journey .stage *::before,.trail-covered .journey .stage *::after{animation-play-state:paused !important}
 </style>
 </helmet>
 
@@ -2032,7 +2039,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
   </div>
 
   <sc-if value="{{ zoomShown }}" hint-placeholder-val="{{ false }}">
-          <div class="lightbox" role="dialog" aria-label="{{ cur.title }}, larger" onClick="{{ zoomClose }}"><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" autoplay="" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><button type="button" onClick="{{ zoomClose }}">Close</button></div>
+          <div class="lightbox" role="dialog" aria-label="{{ cur.title }}, larger" onClick="{{ zoomClose }}"><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><button type="button" onClick="{{ zoomClose }}">Close</button></div>
         </sc-if>
 
       <!-- always-on chrome: fixed to the window, above every section -->
@@ -2176,7 +2183,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
           <div class="leaf l pj {{ pjCls }}" onClick="{{ pjOpen }}">
             <div class="swap" key="{{ keyA }}">
               <div class="runhead"><span>The Trail</span><span>Stop {{ stopNum }}</span></div>
-              <button class="plate" type="button" style="--pc: {{ cur.color }}" aria-label="{{ pjAria }}"><sc-if value="{{ cur.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" autoplay="" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><span class="zoomhint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>View larger</span></button>
+              <button class="plate" type="button" style="--pc: {{ cur.color }}" aria-label="{{ pjAria }}"><sc-if value="{{ cur.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ cur.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ cur.video }}" poster="{{ cur.cover }}" muted="" loop="" playsinline="" preload="auto" ref="{{ plateVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ cur.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.cover }}" alt=""></sc-if><span class="zoomhint"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg>View larger</span></button>
               <p class="serif" style="margin: 14px 0 0; font-style: italic; font-size: 14px; line-height: 1.45; color: var(--ink-soft)">{{ cur.caption }}</p>
             </div>
             <span class="folio" style="left: 32px">{{ pageL }}</span>
@@ -2207,7 +2214,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
       </div>
       <div class="peeks" ref="{{ peekRailRef }}" aria-label="Projects on the trail: swipe to choose">
         <sc-for list="{{ peekCards }}" as="k" hint-placeholder-count="3">
-          <button class="peek" type="button" data-i="{{ k.i }}" onClick="{{ k.open }}" aria-label="{{ k.aria }}"><span class="pk-thumb" style="--pc: {{ k.color }}"><sc-if value="{{ k.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ k.video }}" poster="{{ k.cover }}" autoplay="" muted="" loop="" playsinline="" preload="metadata" ref="{{ peekVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ k.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ k.cover }}" alt=""></sc-if></span><span class="pk-row"><span class="pk-txt"><i>{{ k.kick }}</i><b>{{ k.title }}</b></span><span class="pk-go">Open<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4-4 4 4"></path></svg></span></span></button>
+          <button class="peek" type="button" data-i="{{ k.i }}" onClick="{{ k.open }}" aria-label="{{ k.aria }}"><span class="pk-thumb" style="--pc: {{ k.color }}"><sc-if value="{{ k.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ k.video }}" poster="{{ k.cover }}" muted="" loop="" playsinline="" preload="none" ref="{{ peekVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ k.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ k.cover }}" alt=""></sc-if></span><span class="pk-row"><span class="pk-txt"><i>{{ k.kick }}</i><b>{{ k.title }}</b></span><span class="pk-go">Open<svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l4-4 4 4"></path></svg></span></span></button>
         </sc-for>
       </div>
       <button class="glass dark gbtn walk" type="button" onClick="{{ autoWalk }}">
@@ -2245,7 +2252,7 @@ html.night-theme body .jn{color:#FFFBF2 !important}
     <div class="mw-rail" ref="{{ mwRailRef }}" aria-label="Projects: swipe to see each one">
         <sc-for list="{{ peekCards }}" as="k" hint-placeholder-count="3">
           <article class="mw-card {{ k.on }}" data-i="{{ k.i }}">
-            <div class="mw-thumb" style="--pc: {{ k.color }}"><sc-if value="{{ k.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ k.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ k.video }}" poster="{{ k.cover }}" autoplay="" muted="" loop="" playsinline="" preload="metadata" ref="{{ peekVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ k.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ k.cover }}" alt=""></sc-if></div>
+            <div class="mw-thumb" style="--pc: {{ k.color }}"><sc-if value="{{ k.noChapter }}" hint-placeholder-val="{{ false }}"><span class="soonpill">Coming soon</span></sc-if><sc-if value="{{ k.hasVideo }}" hint-placeholder-val="{{ true }}"><video src="{{ k.video }}" poster="{{ k.cover }}" muted="" loop="" playsinline="" preload="none" ref="{{ peekVidRef }}" aria-hidden="true"></video></sc-if><sc-if value="{{ k.noVideo }}" hint-placeholder-val="{{ false }}"><img src="{{ k.cover }}" alt=""></sc-if></div>
             <div class="mw-body">
               <p class="mw-kick">{{ k.kick }}</p>
               <h3>{{ k.title }}</h3>
@@ -3025,8 +3032,8 @@ class Component extends DCLogic {
         const left = Math.max(12, Math.min(W - 272, b.sx - 30)), top = b.sy + b.size * k * 0.35 + 12;
         bub.style.transform = 'translate(' + left.toFixed(0) + 'px,' + top.toFixed(0) + 'px)';
         bub.style.setProperty('--tail', Math.max(16, Math.min(240, b.sx - left)).toFixed(0) + 'px');
-        bub.classList.add('on');
-      } else { bub.classList.remove('on'); bub.dataset.for = ''; }
+        if (!bub.classList.contains('on')) bub.classList.add('on');
+      } else { if (bub.classList.contains('on')) bub.classList.remove('on'); if (bub.dataset.for) bub.dataset.for = ''; }
       el.style.cursor = near ? 'pointer' : '';
       // butterflies: a lazy figure-of-eight around their bush, wings opening and closing
       for (const b of flies) {
@@ -3834,6 +3841,8 @@ class Component extends DCLogic {
       // phone: once the hilltop is buried under the next sections, stop painting it
       if (this.narrow && typeof window !== 'undefined' && window.scrollY > (window.innerHeight || 800) * 1.15) {
         last = t; this.sectionTransitions(); this.tickMusic(t, 0.016);
+        if (!this.heroIdle && this.heroLayer) { this.heroIdle = true; this.heroLayer.classList.add('zz-idle'); }
+        if (!this.trailIdle && this.trailLayer) { this.trailIdle = true; this.trailLayer.classList.add('zz-idle'); }
         if (!this.pillsDone && this.carryEl && this.carryEl.getBoundingClientRect().top < window.innerHeight * 0.45) { this.pillsDone = true; this.carryEl.classList.add('in'); this.popPills(true); }
         this.raf = requestAnimationFrame(frame); return;
       }
@@ -3852,7 +3861,8 @@ class Component extends DCLogic {
 
       // --- hilltop: wind, parallax, and the push forward as you leave ---
       if (this.heroLayer) {
-        this.heroLayer.style.opacity = (1 - this.ease((d - 0.72) / 0.28)).toFixed(3);
+        const hO = 1 - this.ease((d - 0.72) / 0.28); this.heroLayer.style.opacity = hO.toFixed(3);
+        if ((hO < 0.005) !== this.heroIdle) { this.heroIdle = hO < 0.005; this.heroLayer.classList.toggle('zz-idle', this.heroIdle); }
         this.heroLayer.style.pointerEvents = d > 0.4 ? 'none' : 'auto';
       }
       const fN = (this.frameN = (this.frameN || 0) + 1);
@@ -3890,8 +3900,8 @@ class Component extends DCLogic {
       if (this.needle) this.needle.tick();
       if (this.stitchers && (fN % 2 === 0 || this.reduce)) for (const st of this.stitchers) { if ((!busy || !st.key) && (!st.live || st.live())) st.tick(t); }
       // --- the trail: fades in at the summit, camera follows the walker down ---
-      if (this.trailLayer) this.trailLayer.style.opacity = this.ease((d - 0.35) / 0.65).toFixed(3);
-      if (this.trailUi) { const o = this.ease((d - 0.8) / 0.2); this.trailUi.style.opacity = o.toFixed(3); this.trailUi.classList.toggle('live', o > 0.5); if (o <= 0.5 && document.documentElement.classList.contains('book-open')) this.setBook(false); this.trailUi.style.transform = 'translateY(' + ((1 - o) * 24).toFixed(1) + 'px)';
+      if (this.trailLayer) { const tO = this.ease((d - 0.35) / 0.65); this.trailLayer.style.opacity = tO.toFixed(3); if ((tO < 0.005) !== this.trailIdle) { this.trailIdle = tO < 0.005; this.trailLayer.classList.toggle('zz-idle', this.trailIdle); } }
+      if (this.trailUi) { const o = this.ease((d - 0.8) / 0.2); this.trailUi.style.opacity = o.toFixed(3); if ((o < 0.005) !== this.uiIdle) { this.uiIdle = o < 0.005; this.trailUi.classList.toggle('zz-idle', this.uiIdle); } this.trailUi.classList.toggle('live', o > 0.5); if (o <= 0.5 && document.documentElement.classList.contains('book-open')) this.setBook(false); this.trailUi.style.transform = 'translateY(' + ((1 - o) * 24).toFixed(1) + 'px)';
         const fh = o > 0.05; if (fh !== this.fliesHidden) { this.fliesHidden = fh; document.querySelectorAll('.critters').forEach((c) => { c.style.transition = 'opacity 500ms ease'; c.style.opacity = fh ? '0' : '1'; }); } }
       // the marker marks on the letter draw in as you start to scroll, one after another
       if (this.kwEnds && this.kwEnds.length) {
@@ -4046,7 +4056,7 @@ class Component extends DCLogic {
       navRef: (el) => { this.nav = el; },
       // hilltop
       heroRef: (el) => { this.hero = el; this.heroLayer = el; if (el) this.loop(); },
-      plateVidRef: (el) => { if (!el) return; el.muted = true; el.defaultMuted = true; if (el._src !== el.getAttribute('src')) { el._src = el.getAttribute('src'); const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } },
+      plateVidRef: (el) => { if (!el) return; el.muted = true; el.defaultMuted = true; if (el._src !== el.getAttribute('src')) { el._src = el.getAttribute('src'); const p = el._vis !== false && el.getClientRects().length && el.play && el.play(); if (p && p.catch) p.catch(() => {}); } },
       crittersHeroRef: (el) => { if (el && (!this.critHero || this.critHero.el !== el)) this.critHero = this.buildCritters(el, 7, { birds: 0, birdTop: 0.1, birdBand: 0.42, card: () => this.card, say: [
         { t: 'Psst. Her work is down the trail.', cta: 'Take me there ↓', go: 'trail' },
         { t: 'She trained in textiles at NIFT, then swapped fabric for pixels.' },
@@ -4400,7 +4410,7 @@ class Component extends DCLogic {
           requestAnimationFrame(() => this.syncRail(this.state.active, true));
         }
       },
-      peekVidRef: (el) => { if (el && !el._pk) { el._pk = true; el.muted = true; const pr = el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } },
+      peekVidRef: (el) => { if (el && !el._pk) { el._pk = true; el.muted = true; const pr = el._vis !== false && el.getClientRects().length && el.play && el.play(); if (pr && pr.catch) pr.catch(() => {}); } },
       zoomClose: (e) => { if (e) e.stopPropagation(); this.setState({ zoom: false }); },
       stopNum: s.active + 1, pageL: 12 + s.active * 14, pageR: 13 + s.active * 14,
       keyA: 'a' + s.active, keyB: 'b' + s.active, keyC: 'c' + s.active + (s.toc || s.autoToc ? 't' : ''),
@@ -4456,6 +4466,17 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+/* SMOOTHNESS: looping videos play only while they're on screen, and download only once they are */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){var v=en.target;v._vis=en.isIntersecting&&v.getClientRects().length>0;
+    if(v._vis){if(v.paused){var p=v.play();if(p&&p.catch)p.catch(function(){});}}else if(!v.paused)v.pause();});},{rootMargin:'120px 0px'});
+  function scan(){document.querySelectorAll('video[loop]').forEach(function(v){if(!v._zzio){v._zzio=1;io.observe(v);}});}
+  if(document.readyState!=='loading')scan();else document.addEventListener('DOMContentLoaded',scan);
+  setInterval(scan,1000);
+})();
 </script>
 </body>
 </html>
