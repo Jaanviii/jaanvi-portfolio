@@ -375,6 +375,128 @@ html.night-theme body{background:#08112A}
   .runhead{flex-direction:column;align-items:flex-start;gap:6px;padding-right:72px;line-height:1.45;margin-bottom:18px}
   .runhead .r{order:-1}
 }
+
+/* ===================== CASE STUDY, EDITORIAL LAYOUT =====================
+   a contents list on the left, one calm reading column, serif headings, soft grey text,
+   screens sitting on soft colour tiles, one golden panel for the lesson */
+:root{--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.18  0 0 0 0 0.15  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.pf:not(.night){--ink:#3A3632;--soft:#76716B;--faint:#9C968E;--card:#FBFAF8;--line:rgba(60,50,40,.12);background:#F1F0EC}
+html:not(.night-theme) body{background:#F1F0EC}
+.pf:not(.night) .page{background:var(--grain),#F4F3F0;box-shadow:none}
+.page::before{display:none}
+.pf:not(.night) .page::after{opacity:.18}
+.pf.night .page::after{opacity:.05}
+.spine,.knot{display:none !important}
+
+/* type */
+.runhead{font:500 12px "Instrument Sans",sans-serif;letter-spacing:.12em;color:var(--faint);margin-bottom:26px}
+h1{font:400 60px/1.04 "Newsreader",serif;letter-spacing:-.018em;color:var(--ink)}
+h2{margin-top:12px;max-width:820px;font:400 44px/1.12 "Newsreader",serif;letter-spacing:-.012em;color:var(--ink)}
+.h3{margin-top:12px;font:400 32px/1.2 "Newsreader",serif;color:var(--ink)}
+.dec h3{font:400 23px/1.25 "Newsreader",serif}
+.dek{margin-top:22px;max-width:780px;font:400 21px/1.55 "Instrument Sans",sans-serif;font-style:normal;color:var(--soft)}
+.cap{margin-top:16px;max-width:790px;font:400 18px/1.65 "Instrument Sans",sans-serif;color:var(--soft)}
+.eyebrow{font:500 12.5px "Instrument Sans",sans-serif;letter-spacing:.12em;color:var(--faint)}
+.sec{margin-top:150px}
+details.more{margin-top:22px}
+details.more summary{font:500 14.5px "Instrument Sans",sans-serif;color:var(--tomato-ink)}
+details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:400 16.5px/1.7 "Instrument Sans",sans-serif;color:var(--soft)}
+.pf.night details.more .in{color:#C9C1B4}
+.drawn,.credit,.src,.para{font:400 14px/1.5 "Instrument Sans",sans-serif;font-style:normal;color:var(--faint)}
+
+/* flat, quiet cards instead of lifted ones */
+.g,.flow .f,.person,.dec,.ol,.row .do,.statline,.stat,.bub{box-shadow:none !important}
+.pf:not(.night) .g,.pf:not(.night) .flow .f:not(.bad):not(.gap),.pf:not(.night) .person,.pf:not(.night) .dec,.pf:not(.night) .ol,.pf:not(.night) .row .do,.pf:not(.night) .bub:not(.key){background:#FBFAF8;border:1px solid var(--line)}
+.g{border-radius:6px;border-top:3px solid var(--c,#E24A2B) !important}
+.flow .f,.person,.dec,.ol,.row .do{border-radius:6px}
+.flow .f b,.g b,.person .name{font-weight:400}
+.chip{background:transparent;border:1px solid var(--line);height:32px}
+.measure span{background:transparent}
+.legend div,.row .do,.ol li,.lad li,.person .need,.frame figcaption{color:var(--ink)}
+
+/* pictures: each screen sits on a soft tile, the caption underneath in plain grey */
+.vid{padding:44px 52px 22px;background:var(--grain),#E6E4DF;border-radius:4px}
+.vid video{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px rgba(40,30,20,.12);background:#EDEBE6}
+.vid figcaption,.shipfig figcaption,.panelfig figcaption{font:400 15px/1.5 "Instrument Sans",sans-serif;font-style:normal;color:var(--faint)}
+.vid figcaption{margin-top:16px}
+.ba .real{border-radius:4px;box-shadow:none;padding:26px;background:var(--grain),#E6E4DF}
+.ba .side-r .real{background:var(--grain),#F2DCC6}
+.ba .real img{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(40,30,20,.12)}
+.ba .tag{font:500 13px "Instrument Sans",sans-serif;letter-spacing:.04em;text-transform:none}
+.panelfig{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px rgba(40,30,20,.1)}
+.shipfig{padding:40px 48px 20px;background:var(--grain),#D9E7E4;border-radius:4px}
+.shipfig img{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px rgba(40,30,20,.12)}
+.shipfig figcaption{margin-top:16px;color:#5E6A67}
+.shotf{padding:16px;border-radius:4px;box-shadow:none;background:var(--grain),#F2DCC6}
+.frame:nth-child(2) .shotf{background:var(--grain),#CFE3DF}
+.frame:nth-child(3) .shotf{background:var(--grain),#E4DEEC}
+.frame:nth-child(4) .shotf{background:var(--grain),#F1E3B8}
+.frame:nth-child(5) .shotf{background:var(--grain),#DCE6D3}
+.shotf img{border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 18px rgba(40,30,20,.12)}
+.frame figcaption{margin-top:14px;font:400 15px/1.4 "Instrument Sans",sans-serif}
+.frame figcaption i{font:500 12px "Instrument Sans",sans-serif;letter-spacing:.06em;color:var(--faint)}
+.pf.night .vid,.pf.night .ba .real,.pf.night .shipfig,.pf.night .shotf{background:rgba(255,255,255,.06) !important}
+.pf.night .shipfig figcaption{color:var(--soft)}
+
+/* panels: a golden one for the lesson, soft ones for the numbers and the honest note */
+.statline{margin-top:70px;padding:26px 30px;border-radius:4px;background:var(--grain),#D9E7E4}
+.statline span{color:#3E4A48;font:400 16.5px/1.55 "Instrument Sans",sans-serif}
+.pf.night .statline{background:rgba(143,208,162,.1)}.pf.night .statline span{color:var(--ink)}
+.note{display:block;transform:none;box-shadow:none;margin-top:22px;padding:20px 24px;border-radius:4px;background:var(--grain),#F3DCD5;font:400 16.5px/1.6 "Instrument Sans",sans-serif;color:#4A3A36}
+.note b{display:block;margin:0 0 6px}
+.pf.night .note{background:rgba(240,122,92,.14);color:var(--ink)}
+.callout{border-radius:4px;background:var(--grain),#F3DCD5}
+.lesson{margin-top:56px;padding:30px 34px 34px;border-radius:4px;background:var(--grain),linear-gradient(160deg,#F1CF83,#E9BE66);color:#3A3020}
+.lesson i{font:500 19px "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;color:#3A3020}
+.lesson p{margin-top:20px;padding:30px 34px;border-radius:12px;background:#FBF8F1;font:400 30px/1.3 "Newsreader",serif;color:#3A3632;box-shadow:0 1px 2px rgba(80,60,20,.08)}
+.pf.night .lesson{background:linear-gradient(160deg,#3B3220,#2C2617);color:#F3E6C6}.pf.night .lesson i{color:#F3D58A}.pf.night .lesson p{background:#14224A;color:#ECE5D9}
+
+/* "All stops" becomes a quiet breadcrumb at the top: ← All stops / Analyser Agent */
+.bookmark{position:absolute !important;top:46px !important;left:max(24px,calc(50% - 580px)) !important;width:auto !important;height:auto !important;padding:0 !important;flex-direction:row !important;align-items:center;background:none !important;clip-path:none !important;filter:none !important;font-size:0 !important;letter-spacing:0 !important;text-transform:none !important;color:var(--faint) !important;z-index:60}
+.bookmark br{display:none}
+.bookmark::before{content:"\2190\00a0\00a0 All stops";font:400 16px "Instrument Sans",sans-serif;color:var(--faint);transition:color 150ms}
+.bookmark::after{content:"\00a0\00a0 /\00a0\00a0 Analyser Agent";font:400 16px "Instrument Sans",sans-serif;color:var(--ink)}
+.bookmark:hover::before{color:var(--tomato-ink)}
+.pf.night .bookmark::before{color:#9AA3BD}.pf.night .bookmark::after{color:#ECE5D9}
+
+/* the contents list on the left (laptops and wider) */
+.cs-toc{display:none}
+@media (min-width:1180px){
+  .wrap{display:block !important;max-width:1180px !important;padding:150px 20px 110px 320px !important}
+  .col{max-width:860px}
+  .toc{display:none !important}
+  .cs-toc{display:block;position:fixed;z-index:40;left:max(24px,calc(50% - 570px));top:50%;transform:translateY(-50%);width:230px;max-height:calc(100vh - 160px);overflow-y:auto;scrollbar-width:none;opacity:0;transition:opacity 400ms}
+  .cs-toc.in{opacity:1}
+  .cs-toc a{display:block;position:relative;padding:7px 0 7px 16px;font:400 15.5px/1.3 "Instrument Sans",sans-serif;color:#A8A39C;text-decoration:none;transition:color 200ms}
+  .cs-toc a.sub{padding-left:30px;font-size:14.5px}
+  .cs-toc a.top + a.top,.cs-toc a.sub + a.top{margin-top:8px}
+  .cs-toc a:hover{color:#5E5953}
+  .cs-toc a.on{color:var(--tomato,#E24A2B)}
+  .cs-toc a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;background:var(--tomato,#E24A2B);transform:scale(0);transition:transform 200ms}
+  .cs-toc a.sub::before{left:14px}
+  .cs-toc a.on::before{transform:scale(1)}
+  html.night-theme .cs-toc a{color:#7D88A6}
+  html.night-theme .cs-toc a:hover{color:#C9D0E4}
+  html.night-theme .cs-toc a.on{color:#F07A5C}
+}
+@media (min-width:961px) and (max-width:1179px){
+  .wrap{grid-template-columns:minmax(0,860px) !important;justify-content:center;padding:140px 40px 110px !important}
+  .col{grid-column:1}
+}
+@media (max-width:960px){
+  h1{font-size:44px}
+  h2{font-size:32px}
+  .sec{margin-top:110px}
+  .vid,.shipfig{padding:20px 20px 12px}
+  .ba .real{padding:16px}
+  .lesson p{font-size:24px;padding:22px}
+}
+@media (max-width:640px){
+  .bookmark{top:30px !important;left:16px !important}
+  .bookmark::before,.bookmark::after{font-size:14px}
+  h1{font-size:40px}
+  h2{font-size:29px}
+}
 </style>
 </helmet>
 
@@ -776,6 +898,41 @@ class Component extends DCLogic {
     };
   }
 }
+</script>
+<script>
+/* the contents list on the left: built from the page's own sections, it marks where you are and jumps on click */
+(function(){
+  var CONF=[
+    ['Overview','header.col'],
+    ['The problem','.sec[data-sec="0"]'],
+    ['Who it\u2019s for','.sec[data-sec="1"]'],
+    ['Research','.sec[data-sec="2"]',[['What the team told me','.sec[data-sec="2"] .said'],['A QA engineer\u2019s view','.sec[data-sec="2"] .h3']]],
+    ['How others do it','.sec[data-sec="3"]'],
+    ['Iterations','.sec[data-sec="4"]'],
+    ['Decisions','.sec[data-sec="5"]'],
+    ['Outcome','.sec[data-sec="6"]',[['What shipped','.sec[data-sec="6"] .out'],['What I\u2019d measure','.sec[data-sec="6"] .measure'],['What I learned','.sec[data-sec="6"] .lesson']]]
+  ];
+  var tries=0;
+  function build(){
+    if(!document.querySelector('header.col')||!document.querySelector('.sec[data-sec="6"]')){if(++tries<100)setTimeout(build,150);return;}
+    var nav=document.createElement('nav');nav.className='cs-toc';nav.setAttribute('aria-label','Contents');
+    var items=[];
+    function add(label,sel,sub){var el=document.querySelector(sel);if(!el)return;var a=document.createElement('a');a.href='#';a.textContent=label;a.className=sub?'sub':'top';
+      a.addEventListener('click',function(e){e.preventDefault();var y=el.getBoundingClientRect().top+window.pageYOffset-(sel==='header.col'?150:90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});});
+      nav.appendChild(a);items.push({a:a,el:el});}
+    CONF.forEach(function(c){add(c[0],c[1],false);(c[2]||[]).forEach(function(s){add(s[0],s[1],true);});});
+    document.body.appendChild(nav);
+    var cur=null,q=false;
+    function spy(){q=false;var line=150,best=items[0];
+      items.forEach(function(it){if(it.el.getBoundingClientRect().top<=line)best=it;});
+      if(window.innerHeight+window.pageYOffset>=document.documentElement.scrollHeight-4)best=items[items.length-1];
+      if(best!==cur){if(cur)cur.a.classList.remove('on');cur=best;cur.a.classList.add('on');}}
+    window.addEventListener('scroll',function(){if(!q){q=true;requestAnimationFrame(spy);}},{passive:true});
+    window.addEventListener('resize',spy);
+    spy();setTimeout(function(){nav.classList.add('in');},600);
+  }
+  if(document.readyState!=='loading')build();else document.addEventListener('DOMContentLoaded',build);
+})();
 </script>
 </body>
 </html>
