@@ -419,9 +419,9 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .vid video{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px rgba(40,30,20,.12);background:#EDEBE6}
 .vid figcaption,.shipfig figcaption,.panelfig figcaption{font:400 15px/1.5 "Instrument Sans",sans-serif;font-style:normal;color:var(--faint)}
 .vid figcaption{margin-top:16px}
-.ba .real{border-radius:4px;box-shadow:none;padding:26px;background:var(--grain),#E6E4DF}
-.ba .side-r .real{background:var(--grain),#F2DCC6}
-.ba .real img{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(40,30,20,.12)}
+.ba .real:not(.phone){border-radius:4px;box-shadow:none;padding:26px;background:var(--grain),#E6E4DF}
+.ba .side-r .real:not(.phone){background:var(--grain),#F2DCC6}
+.ba .real:not(.phone) img{border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 10px 24px rgba(40,30,20,.12)}
 .ba .tag{font:500 13px "Instrument Sans",sans-serif;letter-spacing:.04em;text-transform:none}
 .panelfig{border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 14px 34px rgba(40,30,20,.1)}
 .shipfig{padding:40px 48px 20px;background:var(--grain),#D9E7E4;border-radius:4px}
@@ -434,6 +434,10 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .frame:nth-child(5) .shotf{background:var(--grain),#DCE6D3}
 .shotf img{border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 18px rgba(40,30,20,.12)}
 .frame figcaption{margin-top:14px;font:400 15px/1.4 "Instrument Sans",sans-serif}
+.frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px;margin-top:30px}
+.shotf{padding:24px}
+.frame figcaption{font-size:16px}
+@media (max-width:640px){.frames{grid-template-columns:minmax(0,1fr)}.shotf{padding:14px}}
 .frame figcaption i{font:500 12px "Instrument Sans",sans-serif;letter-spacing:.06em;color:var(--faint)}
 .pf.night .vid,.pf.night .ba .real,.pf.night .shipfig,.pf.night .shotf{background:rgba(255,255,255,.06) !important}
 .pf.night .shipfig figcaption{color:var(--soft)}
@@ -450,14 +454,6 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .lesson i{font:500 19px "Instrument Sans",sans-serif;letter-spacing:0;text-transform:none;color:#3A3020}
 .lesson p{margin-top:20px;padding:30px 34px;border-radius:12px;background:#FBF8F1;font:400 30px/1.3 "Newsreader",serif;color:#3A3632;box-shadow:0 1px 2px rgba(80,60,20,.08)}
 .pf.night .lesson{background:linear-gradient(160deg,#3B3220,#2C2617);color:#F3E6C6}.pf.night .lesson i{color:#F3D58A}.pf.night .lesson p{background:#14224A;color:#ECE5D9}
-
-/* "All stops" becomes a quiet breadcrumb at the top: ← All stops / Analyser Agent */
-.bookmark{position:absolute !important;top:46px !important;left:max(24px,calc(50% - 580px)) !important;width:auto !important;height:auto !important;padding:0 !important;flex-direction:row !important;align-items:center;background:none !important;clip-path:none !important;filter:none !important;font-size:0 !important;letter-spacing:0 !important;text-transform:none !important;color:var(--faint) !important;z-index:60}
-.bookmark br{display:none}
-.bookmark::before{content:"\2190\00a0\00a0 All stops";font:400 16px "Instrument Sans",sans-serif;color:var(--faint);transition:color 150ms}
-.bookmark::after{content:"\00a0\00a0 /\00a0\00a0 Analyser Agent";font:400 16px "Instrument Sans",sans-serif;color:var(--ink)}
-.bookmark:hover::before{color:var(--tomato-ink)}
-.pf.night .bookmark::before{color:#9AA3BD}.pf.night .bookmark::after{color:#ECE5D9}
 
 /* the contents list on the left (laptops and wider) */
 .cs-toc{display:none}
@@ -492,8 +488,6 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .lesson p{font-size:24px;padding:22px}
 }
 @media (max-width:640px){
-  .bookmark{top:30px !important;left:16px !important}
-  .bookmark::before,.bookmark::after{font-size:14px}
   h1{font-size:40px}
   h2{font-size:29px}
 }
