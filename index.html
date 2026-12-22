@@ -2013,6 +2013,112 @@ html.night-theme body .jn{color:#FFFBF2 !important}
 .zz-idle{visibility:hidden !important}
 html.book-open .trail-ui.zz-idle{visibility:visible !important}
 .trail-covered .journey .stage *,.trail-covered .journey .stage *::before,.trail-covered .journey .stage *::after{animation-play-state:paused !important}
+
+/* ===================== ABOUT: open windows of my life (replaces the bag and the desk) ===================== */
+.carry{background:#E7E1D6 !important;color:#2B2520}
+.pf.night .carry{background:#151D38 !important}
+.carry::after{display:none !important}
+.carry .wall{position:absolute;inset:0;z-index:0;padding:14px 16px;column-count:7;column-gap:14px;overflow:hidden;pointer-events:none}
+.carry .wall figure{margin:0 0 12px;break-inside:avoid}
+.carry .wall img{display:block;width:100%;height:auto;border-radius:14px;background:#D6CEC1}
+.carry .wall figcaption{margin-top:5px;font:400 11px "Instrument Sans",sans-serif;color:#4E463E}
+.pf.night .carry .wall{filter:brightness(.5) saturate(.8)}
+.pf.night .carry .wall figcaption{color:#D9D1C4}
+.carry-head{z-index:5}
+.carry-head > div{display:inline-block;padding:22px 30px 20px;background:#FFFDF8;border-radius:16px;box-shadow:0 1px 2px rgba(20,15,10,.2),0 18px 44px rgba(20,15,10,.3);rotate:-1.5deg}
+.carry-head > div > p{color:#B8361C !important}
+.carry-head h2{color:#2B2520 !important}
+.carry-head h2 i{color:#E24A2B !important}
+.carry-head .clickone{display:none !important}
+.carry-head .clickone .arr{stroke:#E24A2B !important}
+.pf.night .carry-head > div{background:#14224A}.pf.night .carry-head h2{color:#ECE5D9 !important}
+.carry .hintline{position:relative;z-index:5;width:max-content;max-width:calc(100% - 32px);margin:18px auto 0;padding:8px 16px;border-radius:20px;background:rgba(255,253,248,.92);color:#4E463E !important;box-shadow:0 6px 18px rgba(20,15,10,.18)}
+.wstage{position:relative;z-index:3;width:min(1200px,calc(100% - 48px));margin:30px auto 0;aspect-ratio:1200 / 830;container-type:inline-size}
+.wscale{position:absolute;inset:0;font-size:calc(100cqw / 75)}
+.lights{position:absolute;left:-2%;top:-1.6em;width:104%;height:3em;overflow:visible;pointer-events:none}
+.lights path{fill:none;stroke:#5E564D;stroke-width:1.4;opacity:.7}
+.lights .b{fill:#FFD27A;filter:drop-shadow(0 0 4px rgba(255,190,90,.9));animation:twinkle 2.4s ease-in-out var(--d) infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+.win{position:absolute;left:calc(var(--x) * 100cqw / 1200);top:calc(var(--y) * 100cqw / 1200);width:calc(var(--w) * 100cqw / 1200);z-index:var(--z,2);rotate:calc(var(--r,0) * 1deg);background:#FFFDF8;color:#2B2520;border-radius:.8em;overflow:hidden;cursor:pointer;box-shadow:0 1px 2px rgba(20,15,10,.2),0 1.3em 3.2em rgba(20,15,10,.34);transition:translate 260ms cubic-bezier(.2,.8,.25,1),rotate 260ms cubic-bezier(.2,.8,.25,1),box-shadow 260ms}
+.win:hover,.win:focus-within{z-index:30;translate:0 -.4em;rotate:0deg;box-shadow:0 1px 2px rgba(20,15,10,.2),0 1.8em 4em rgba(20,15,10,.42)}
+.win img{display:block;width:100%;object-fit:cover}
+.wbar{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.5em;width:100%;height:2.2em;padding:0 .8em;background:#EDE7DC;border-bottom:1px solid rgba(40,30,20,.08);font:500 .76em/1 "Instrument Sans",sans-serif;color:#5E564D;cursor:pointer;white-space:nowrap}
+.wbar:focus-visible{outline:2px solid #E24A2B;outline-offset:-2px}
+.wd{display:inline-block;width:.85em;height:.85em;border-radius:50%;flex:none;background:#6DBB6A}.wd.r{background:#E9695A}.wd.y{background:#E8B530}
+.wfile{margin-left:.5em;overflow:hidden;text-overflow:ellipsis}
+.wgo{margin-left:auto;padding-left:.6em;font-weight:600;color:#B8361C;opacity:0;transition:opacity 200ms}
+.win:hover .wgo,.win:focus-within .wgo{opacity:1}
+.wcap{margin:0;padding:.55em .85em .7em;font:400 .92em/1.4 "Newsreader",serif;color:#4A423A}
+.w-music{background:#26221F;color:#F4EFE6}
+.w-music .wbar{background:transparent;border-bottom-color:rgba(255,255,255,.08);color:rgba(244,239,230,.62)}
+.w-music .wm-np{display:flex;gap:.85em;align-items:center;padding:.9em 1em .4em}
+.w-music .wm-disc{flex:none;width:3.4em;height:3.4em;border-radius:50%;background:repeating-radial-gradient(circle,#191716 0 2px,#2C2826 2px 4px);display:grid;place-items:center}
+.w-music .wm-disc i{width:1.1em;height:1.1em;border-radius:50%;background:#E24A2B}
+.win.w-music:hover .wm-disc{animation:spin 3s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.w-music b{display:block;font:600 .92em "Instrument Sans",sans-serif}
+.w-music em{display:block;margin-top:.2em;font:400 .8em "Instrument Sans",sans-serif;color:rgba(244,239,230,.62);font-style:normal}
+.w-music .wm-prog{height:.25em;margin:.5em 1em .2em;border-radius:1em;background:rgba(255,255,255,.16)}
+.w-music .wm-prog i{display:block;width:42%;height:100%;border-radius:1em;background:#F4EFE6}
+.w-music .wm-pl{margin:.7em 0 0;padding:.6em 1em .8em;border-top:1px solid rgba(255,255,255,.08);font:400 .78em/1.4 "Instrument Sans",sans-serif;color:rgba(244,239,230,.72)}
+.wbar.tabs{height:2.5em;align-items:flex-end;padding-bottom:0;background:#E6DFD2}
+.wbar.tabs .wd{align-self:center}
+.wbar.tabs .wtab{padding:.6em .9em .65em;color:#5E564D}
+.wbar.tabs .wtab.on{margin-left:.6em;background:#FFFDF8;border-radius:.6em .6em 0 0;color:#2B2520}
+.wbar.tabs .wgo{align-self:center}
+.w-essay .url{margin:0;padding:.5em .9em;border-bottom:1px solid rgba(40,30,20,.08);font:400 .74em "IBM Plex Mono",monospace;color:#6E665C}
+.w-essay .ess{display:grid;grid-template-columns:minmax(0,1fr) 8.6em;gap:1.1em;padding:1.1em 1.3em 1.3em;align-items:start}
+.w-essay .ek{margin:0 0 .45em;font:600 .68em "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B8361C}
+.w-essay h3{margin:0;font:400 1.7em/1.1 "Newsreader",serif;color:#2B2520}
+.w-essay .ess p:not(.ek){margin:.6em 0 0;font:400 .88em/1.5 "Instrument Sans",sans-serif;color:#5E564D}
+.w-essay .ess img{height:11.5em;border-radius:.5em}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35em;padding:.35em}.g3 img{height:11em;border-radius:.4em}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35em;padding:.35em}.g2 img{border-radius:.5em}
+.w-dogs .chat{display:flex;flex-direction:column;gap:.5em;padding:.7em}
+.w-dogs .chat img{height:8.6em;border-radius:.75em}
+.w-dogs .chat p{margin:0;max-width:88%;padding:.5em .75em;font:400 .8em/1.4 "Instrument Sans",sans-serif}
+.w-dogs .in{align-self:flex-start;background:#EDE7DC;border-radius:.9em .9em .9em .25em}
+.w-dogs .out{align-self:flex-end;background:#E24A2B;color:#FFFDF8;border-radius:.9em .9em .25em .9em}
+.w-notes{background:#FBE7A1}
+.w-notes .wbar{background:#F3D66F;border-bottom-color:rgba(90,70,10,.12);color:#5E4B12}
+.w-notes .nt{padding:.7em 1em 1em;font:400 1.25em/1.35 "Gochi Hand",cursive;color:#3D3420}
+.w-notes .nt p{margin:0}.w-notes .nt p + p{margin-top:.25em}.w-notes .nt .red{margin-top:.6em;color:#B8361C}
+.tape{position:absolute;left:calc(var(--x) * 100cqw / 1200);top:calc(var(--y) * 100cqw / 1200);width:calc(var(--w) * 100cqw / 1200);height:1.6em;z-index:35;rotate:calc(var(--r,0) * 1deg);background:rgba(243,214,111,.72);box-shadow:0 1px 2px rgba(0,0,0,.08);pointer-events:none}
+.tape.pink{background:rgba(242,169,184,.72)}
+.stk{position:absolute;left:calc(var(--x) * 100cqw / 1200);top:calc(var(--y) * 100cqw / 1200);width:calc(var(--w) * 100cqw / 1200);z-index:40;rotate:calc(var(--r,0) * 1deg);pointer-events:none;filter:drop-shadow(0 .45em .5em rgba(20,15,10,.25))}
+.stk svg{display:block;width:100%;height:auto}
+.stk.bub{width:auto;padding:.45em .8em;background:#FFFDF8;border-radius:1em 1em 1em .2em;font:400 1.15em "Gochi Hand",cursive;color:#E24A2B;white-space:nowrap}
+/* the big window */
+.storym .tapeb{display:none}
+.storym .wtitle{display:flex;align-items:center;gap:8px;margin:-40px -46px 26px;padding:0 16px;height:40px;background:#EDE7DC;border-bottom:1px solid rgba(40,30,20,.08);font:500 13px "Instrument Sans",sans-serif;color:#5E564D}
+.storym .wtitle .wd{width:12px;height:12px}
+.storym .wtitle .wd + span:not(.wd){margin-left:8px}
+.story.storym{background:#FFFDF8;border-radius:14px;box-shadow:0 2px 4px rgba(20,15,10,.2),0 30px 80px rgba(20,15,10,.4)}
+.storym .x{top:4px;right:10px;background:transparent}
+.storym .essay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.storym .essay img{display:block;width:100%;height:320px;object-fit:cover;border-radius:10px}
+.storym .essay p{margin:0;font-size:16px;line-height:1.65;color:#4A433D}
+.storym .ebtn{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;padding:0 20px;border-radius:22px;background:#2B2520;color:#FFFDF8;text-decoration:none;font:500 15px "Instrument Sans",sans-serif}
+.storym .ebtn:hover{background:#E24A2B}
+@media (prefers-reduced-motion: reduce){.lights .b,.win.w-music:hover .wm-disc{animation:none}.win{transition:none}}
+@media (max-width:640px){
+  .carry .wall{column-count:3;column-gap:8px;padding:8px}
+  .carry-head > div{padding:18px 20px 16px}
+  .wstage{aspect-ratio:auto;width:calc(100% - 28px);margin-top:22px;container-type:normal}
+  .wscale{position:relative;inset:auto;font-size:15px;display:flex;flex-direction:column}
+  .win{position:relative;left:auto;top:auto;width:100%;margin-top:-8px;rotate:calc(var(--r,0) * .5deg)}
+  .win:first-of-type{margin-top:0}
+  .win .wgo{opacity:1}
+  .lights,.tape,.stk{display:none}
+  .w-essay .ess{grid-template-columns:minmax(0,1fr) 6.5em}
+  .w-essay .ess img{height:8.5em}
+  .story-bd{display:block;position:fixed;inset:0;z-index:9990;background:rgba(30,25,20,.4)}
+  .story.storym{display:block;position:fixed;z-index:9991;left:8px;right:8px;top:56px;bottom:10px;width:auto;max-height:none;overflow-y:auto;padding:26px 20px 30px;translate:none;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+  .storym .wtitle{margin:-26px -20px 18px}
+  .storym .essay{grid-template-columns:1fr}
+  .storym .essay img{height:300px}
+  .storym .taped:not(.sketches){grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:14px 12px !important}
+}
 </style>
 </helmet>
 
@@ -2389,19 +2495,34 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
   <section class="carry sec" id="about" ref="{{ carryRef }}" style="margin-top: -300px">
     <svg class="seam" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 12" style="top: 22px"><path d="M0 6 H1000" style="stroke: #F3D98B"></path></svg>
     <div class="dim" aria-hidden="true"></div>
-    <svg class="cloth" aria-hidden="true">
-      <defs>
-        <pattern id="starcloth" width="132" height="132" patternUnits="userSpaceOnUse" patternTransform="rotate(8)">
-          <g stroke="#5E6529" stroke-width="2.2" stroke-linecap="round" opacity=".55">
-            <path d="M33 18 V48 M18 33 H48 M22 22 L44 44 M44 22 L22 44"></path>
-            <path d="M99 84 V114 M84 99 H114 M88 88 L110 110 M110 88 L88 110"></path>
-          </g>
-          <circle cx="99" cy="33" r="1.6" fill="#5E6529" opacity=".5"></circle><circle cx="33" cy="99" r="1.6" fill="#5E6529" opacity=".5"></circle>
-        </pattern>
-      </defs>
-      <rect width="100%" height="100%" fill="url(#starcloth)"></rect>
-    </svg>
-    <div class="shade" aria-hidden="true"></div>
+    <!-- a wall of my own photos, pinboard style -->
+    <div class="wall" aria-hidden="true">
+      <figure><img src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 511"><figcaption>a window in Majnu ka Tila</figcaption></figure>
+      <figure><img src="./assets/48f60c4544117229b45f77519109b174.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>boats at sunset</figcaption></figure>
+      <figure><img src="./assets/1ab1af608063f9a496b896c13a81ea33.jpg" alt="" loading="lazy" style="aspect-ratio: 292 / 520"><figcaption>look 04</figcaption></figure>
+      <figure><img src="./assets/e56676b27480c57f0c59e81db2a3bb93.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 178"><figcaption>from a bus window</figcaption></figure>
+      <figure><img src="./assets/f595009c016b717a50874495d06e5910.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 169"><figcaption>the other desk</figcaption></figure>
+      <figure><img src="./assets/656316ea6e5c0a174a1520e37a8ed221.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 345"><figcaption>a yellow backpack, passing</figcaption></figure>
+      <figure><img src="./assets/0fb05fbebcf8c70f93ca011235372019.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 511"><figcaption>a street of gold shops</figcaption></figure>
+      <figure><img src="./assets/62c291e8934c76ca4f052f71f12e15a2.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>pasta I made</figcaption></figure>
+      <figure><img src="./assets/d64c5ff12e113eb6f9b41274a38c920f.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 485"><figcaption>a reflection, in green</figcaption></figure>
+      <figure><img src="./assets/9c0aaed4fb830d734ad6e167170b732b.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>sunburnt and happy</figcaption></figure>
+      <figure><img src="./assets/76c37260b40cfd24c00945e1d7a84bda.jpg" alt="" loading="lazy" style="aspect-ratio: 290 / 520"><figcaption>a dinner, through the stairs</figcaption></figure>
+      <figure><img src="./assets/d8a054a2351f0252e209cf8e448b4ace.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 225"><figcaption>the whole corner</figcaption></figure>
+      <figure><img src="./assets/1cf2af17624a567fc4fce3e12b308d59.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>look 05</figcaption></figure>
+      <figure><img src="./assets/483e5a7857f8091d5646600205d0c7d1.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 313"><figcaption>a striped awning</figcaption></figure>
+      <figure><img src="./assets/af0fff1969c41c873a3224ad3781b12d.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>something cold</figcaption></figure>
+      <figure><img src="./assets/63fd718ff72c8c936120db134db740f7.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 372"><figcaption>under the walkway</figcaption></figure>
+      <figure><img src="./assets/e69a1aeaedb03608ff5e6850502e37a0.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>that corner</figcaption></figure>
+      <figure><img src="./assets/52cf977324c92d30e2bfc7eae21c8b73.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>look 06</figcaption></figure>
+      <figure><img src="./assets/9543b3ab305bfb6c308d9955df26d4f5.jpg" alt="" loading="lazy" style="aspect-ratio: 292 / 520"><figcaption>a street I walked past</figcaption></figure>
+      <figure><img src="./assets/e6fa8a05a74459c862a666b77be07a35.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>Diwali, at home</figcaption></figure>
+      <figure><img src="./assets/f007b1f8c6d5208e30aa25a6ec87b3cd.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 293"><figcaption>an anklet</figcaption></figure>
+      <figure><img src="./assets/e2f1c6b67ca7899df25a7790b62c61c6.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 400"><figcaption>dosa, again</figcaption></figure>
+      <figure><img src="./assets/632e7fe4b35fc8dd921102597b11a90b.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 225"><figcaption>a sunset I chased</figcaption></figure>
+      <figure><img src="./assets/d8af56b8a652a19ccfb3d46377045f61.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 169"><figcaption>up close</figcaption></figure>
+      <figure><img src="./assets/77b8a392c85d0a44e73ceba039f24ea0.jpg" alt="" loading="lazy" style="aspect-ratio: 300 / 344"><figcaption>the wave wall</figcaption></figure>
+    </div>
 
     <div class="carry-head">
       <div>
@@ -2414,106 +2535,88 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
       </div>
     </div>
 
-    <div class="desk" ref="{{ deskRef }}" onPointerMove="{{ deskMove }}" onPointerUp="{{ deskUp }}" onPointerCancel="{{ deskUp }}">
-      <sc-for list="{{ carryItems }}" as="o" hint-placeholder-count="8">
-        <div class="obj" role="button" tabindex="0" data-obj="{{ o.id }}" aria-label="{{ o.aria }}" onPointerDown="{{ o.down }}" onPointerEnter="{{ o.enter }}" onPointerLeave="{{ o.leave }}" onKeyDown="{{ o.key }}" style="width: {{ o.w }}px; z-index: {{ o.z }}">
-          <sc-if value="{{ o.img }}" hint-placeholder-val="{{ true }}"><img src="{{ o.img }}" alt=""></sc-if>
-          <sc-if value="{{ o.isBag }}" hint-placeholder-val="{{ false }}">
-            <sc-for list="{{ carryPills }}" as="p" hint-placeholder-count="9">
-              <span class="pill" data-pill="1" style="background: {{ p.bg }}; --px: {{ p.x }}px; --py: {{ p.y }}px; --pr: {{ p.r }}deg; --pd: {{ p.d }}ms; left: {{ p.left }}px; top: {{ p.top }}px">{{ p.t }}</span>
-            </sc-for>
-            <img class="bag-front" src="{{ o.img }}" alt="">
-          </sc-if>
-          <sc-if value="{{ o.isTurntable }}" hint-placeholder-val="{{ false }}">
-            <div class="tt {{ ttCls }}">
-              <span class="tt-platter"><span class="tt-vinyl" ref="{{ vinylRef }}"><span class="tt-label"><b>Sweet Disposition</b></span></span></span>
-              <span class="tt-arm-base"></span>
-              <span class="tt-arm"><span class="tt-head"></span></span>
-              <span class="tt-knob" style="left: 14px; bottom: 12px"></span><span class="tt-led"></span>
-            </div>
-          </sc-if>
-          <sc-if value="{{ o.isPassport }}" hint-placeholder-val="{{ false }}">
-            <div class="passport"><span class="pp-foil">Trail log</span><svg width="44" height="30" viewBox="0 0 44 30" aria-hidden="true"><path d="M2 28 L16 8 L24 18 L30 11 L42 28" fill="none" stroke="#E9D49B" stroke-width="1.6" stroke-linejoin="round"></path><circle cx="31" cy="5" r="3" fill="none" stroke="#E9D49B" stroke-width="1.4"></circle></svg><span class="pp-name">Jaanvi</span></div>
-          </sc-if>
-          <sc-if value="{{ o.isPolaroid }}" hint-placeholder-val="{{ false }}">
-            <div class="polaroid-pair"><span class="pl" style="left: 0; top: 14px; transform: rotate(-7deg)"><i><img src="./assets/05afdd0fbf9894243b039679402282bf.jpg" alt=""></i></span><span class="pl" style="left: 92px; top: 0; transform: rotate(5deg)"><i><img src="./assets/a337f231652954e3a88270bbb0d77932.jpg" alt=""></i></span></div>
-          </sc-if>
+    <div class="wstage">
+      <div class="wscale">
+        <svg class="lights" aria-hidden="true" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 14.0 L20 16.3 L40 18.5 L60 20.5 L80 22.2 L100 23.5 L120 24.5 L140 24.9 L160 30.9 L180 30.5 L200 29.5 L220 28.2 L240 26.5 L260 24.5 L280 22.3 L300 14.0 L320 11.7 L340 9.5 L360 7.5 L380 5.8 L400 4.5 L420 3.5 L440 3.1 L460 9.1 L480 9.5 L500 10.5 L520 11.8 L540 13.5 L560 15.5 L580 17.7 L600 14.0 L620 16.3 L640 18.5 L660 20.5 L680 22.2 L700 23.5 L720 24.5 L740 24.9 L760 30.9 L780 30.5 L800 29.5 L820 28.2 L840 26.5 L860 24.5 L880 22.3 L900 14.0 L920 11.7 L940 9.5 L960 7.5 L980 5.8 L1000 4.5 L1020 3.5 L1040 3.1 L1060 9.1 L1080 9.5 L1100 10.5 L1120 11.8 L1140 13.5 L1160 15.5 L1180 17.7 L1200 14.0"></path><circle class="b" cx="60" cy="25.5" r="4.2" style="--d: 1110ms"></circle><circle class="b" cx="120" cy="29.5" r="4.2" style="--d: 2220ms"></circle><circle class="b" cx="180" cy="35.5" r="4.2" style="--d: 930ms"></circle><circle class="b" cx="240" cy="31.5" r="4.2" style="--d: 2040ms"></circle><circle class="b" cx="300" cy="19.0" r="4.2" style="--d: 750ms"></circle><circle class="b" cx="360" cy="12.5" r="4.2" style="--d: 1860ms"></circle><circle class="b" cx="420" cy="8.5" r="4.2" style="--d: 570ms"></circle><circle class="b" cx="480" cy="14.5" r="4.2" style="--d: 1680ms"></circle><circle class="b" cx="540" cy="18.5" r="4.2" style="--d: 390ms"></circle><circle class="b" cx="600" cy="19.0" r="4.2" style="--d: 1500ms"></circle><circle class="b" cx="660" cy="25.5" r="4.2" style="--d: 210ms"></circle><circle class="b" cx="720" cy="29.5" r="4.2" style="--d: 1320ms"></circle><circle class="b" cx="780" cy="35.5" r="4.2" style="--d: 30ms"></circle><circle class="b" cx="840" cy="31.5" r="4.2" style="--d: 1140ms"></circle><circle class="b" cx="900" cy="19.0" r="4.2" style="--d: 2250ms"></circle><circle class="b" cx="960" cy="12.5" r="4.2" style="--d: 960ms"></circle><circle class="b" cx="1020" cy="8.5" r="4.2" style="--d: 2070ms"></circle><circle class="b" cx="1080" cy="14.5" r="4.2" style="--d: 780ms"></circle><circle class="b" cx="1140" cy="18.5" r="4.2" style="--d: 1890ms"></circle></svg>
+
+        <div class="win w-photo" style="--x: 20; --y: 46; --w: 420; --r: -1.5; --z: 4" onClick="{{ winOpen.varkala }}">
+          <button class="wbar" type="button" aria-label="Open: Varkala, on repeat"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">varkala_on_repeat.jpg</span><b class="wgo">open ↗</b></button>
+          <img src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" alt="Me at golden hour in Varkala" loading="lazy" style="height: 19.5em">
+          <p class="wcap">Cliffs, salt air, slow mornings. On repeat.</p>
         </div>
-      </sc-for>
-      <sc-for list="{{ carryNums }}" as="lbl" hint-placeholder-count="7">
-        <span class="num {{ lbl.cls }}" data-num="{{ lbl.id }}"><b>{{ lbl.tag }}</b><span>{{ lbl.name }}</span></span>
-      </sc-for>
 
-      <sc-if value="{{ storyOpen }}" hint-placeholder-val="{{ false }}">
-        <svg class="thread" aria-hidden="true"><path d="{{ threadD }}" style="--len: {{ threadLen }}"></path></svg>
-        <article class="story" key="{{ storyKey }}" style="left: {{ storyX }}px; top: {{ storyY }}px; scale: {{ storyZ }}; max-height: {{ storyMH }}px" aria-live="polite">
-          <span class="tapeb" aria-hidden="true"></span>
-          <button class="x" type="button" onClick="{{ closeStory }}" aria-label="Close">×</button>
-          <p class="kick">({{ story.n }}) {{ story.name }}</p>
-          <h3>{{ story.title }}</h3>
-          <p class="lede">{{ story.lede }}</p>
+        <div class="win w-music" style="--x: 330; --y: 400; --w: 300; --r: 0; --z: 7" onClick="{{ winOpen.music }}">
+          <button class="wbar" type="button" aria-label="Open: On repeat: my music"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">On repeat</span><b class="wgo">open ↗</b></button>
+          <div class="wm-np"><span class="wm-disc" aria-hidden="true"><i></i></span><span><b>Sweet Disposition (Acoustic)</b><em>The Temper Trap</em></span></div>
+          <div class="wm-prog" aria-hidden="true"><i></i></div>
+          <p class="wm-pl">From my playlist “I cannot deny life is overwhelming”, 1,200+ songs</p>
+        </div>
 
-          <sc-if value="{{ story.isShuffle }}" hint-placeholder-val="{{ false }}">
-            <div class="shuffle" onClick="{{ shuffleNext }}">
-              <sc-for list="{{ shuffleCards }}" as="c" hint-placeholder-count="5">
-                <div class="card" style="width: {{ c.w }}px; height: {{ c.h }}px; margin-left: {{ c.ml }}px; top: {{ c.mt }}px; opacity: {{ c.o }}; transform: translate({{ c.x }}px, {{ c.y }}px) rotate({{ c.r }}deg); z-index: {{ c.z }}"><div class="slot"><img class="sp" src="{{ c.img }}" alt="{{ c.label }}" loading="lazy"></div></div>
-              </sc-for>
-            </div>
-            <p class="shcount">{{ shufCount }} · tap the stack</p><p class="say"><span>i take</span><span class="st">★</span><span>a lot</span><span class="st">★</span><span>of pictures</span></p>
-          </sc-if>
+        <div class="win w-essay" style="--x: 545; --y: 74; --w: 480; --r: 0; --z: 3" onClick="{{ winOpen.essay }}">
+          <button class="wbar tabs" type="button" aria-label="Open: my essay on fashion"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wtab on">The clothes we want…</span><span class="wtab">Pinterest</span><b class="wgo">open ↗</b></button>
+          <p class="url">cherrywarrior.substack.com</p>
+          <div class="ess">
+            <div><p class="ek">An essay I wrote</p><h3>The clothes we want vs. the clothes we’re allowed to wear</h3><p>What happens when Pinterest fashion meets a smaller Indian city?</p></div>
+            <img src="./assets/5055ce0c938db33750c2fa6bbf595e37.jpg" alt="One of my styled looks" loading="lazy">
+          </div>
+        </div>
 
-          <sc-if value="{{ story.isTaped }}" hint-placeholder-val="{{ false }}">
-            <div class="taped">
-              <sc-for list="{{ story.photos }}" as="ph" hint-placeholder-count="4">
-                <figure class="ph" style="margin: 0; --r: {{ ph.r }}deg"><div class="slot"><sc-if value="{{ ph.hasImg }}" hint-placeholder-val="{{ true }}"><img class="sp" src="{{ ph.img }}" alt="{{ ph.cap }}" loading="lazy"></sc-if><sc-if value="{{ ph.noImg }}" hint-placeholder-val="{{ false }}"><span>{{ ph.slot }}</span></sc-if></div><figcaption>{{ ph.cap }}</figcaption></figure>
-              </sc-for>
-            </div>
-          </sc-if>
+        <div class="win w-style" style="--x: 650; --y: 4; --w: 430; --r: 2.5; --z: 2" onClick="{{ winOpen.styling }}">
+          <button class="wbar" type="button" aria-label="Open: Styling, for fun"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Styling, for fun</span><b class="wgo">open ↗</b></button>
+          <div class="g3"><img src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" alt="Look 01" loading="lazy"><img src="./assets/3ab91aeecf22834c12487a70dcdb0957.jpg" alt="Look 03" loading="lazy"><img src="./assets/5055ce0c938db33750c2fa6bbf595e37.jpg" alt="Look 02" loading="lazy"></div>
+        </div>
 
-          <sc-if value="{{ story.isMusic }}" hint-placeholder-val="{{ false }}">
-            <div class="music">
-              <iframe title="Sweet Disposition (acoustic) by The Temper Trap on Spotify" src="https://open.spotify.com/embed/track/6qmVnchBe8sUqCrxSjlgD6?utm_source=generator" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-              <iframe title="Playlist: I cannot deny life is overwhelming" src="https://open.spotify.com/embed/playlist/6Vx3GR84ppEk9ryF5GnS1o?utm_source=generator" height="232" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-              <div class="links">
-                <a href="https://open.spotify.com/track/6qmVnchBe8sUqCrxSjlgD6" target="_blank" rel="noopener">▶ Play Sweet Disposition</a>
-                <a class="alt" href="https://open.spotify.com/playlist/6Vx3GR84ppEk9ryF5GnS1o" target="_blank" rel="noopener">Open the playlist ↗</a>
-              </div>
-            </div>
-          </sc-if>
-          <sc-if value="{{ story.isDogs }}" hint-placeholder-val="{{ false }}">
-            <div class="dogs">
-              <div class="pl2" style="--r: -4deg"><div class="slot"><img class="sp" src="./assets/04b4dbee2f274b59a6bf8a4b35b9ca64.jpg" alt="Stella" loading="lazy"></div><p>Stella, beagle</p></div>
-              <div class="pl2" style="--r: 3deg"><div class="slot"><img class="sp" src="./assets/2493e2f6aae0aed35c99bdc4b6584fe4.jpg" alt="Leo" loading="lazy"></div><p>Leo, shih tzu</p></div>
-              <div class="pl2 wide" style="--r: -2deg"><div class="slot"><img class="sp" src="./assets/3ef08f7a7b913550a5ecae4f281b7471.jpg" alt="Leo and Stella together" loading="lazy"></div><p>the two of them</p></div>
-              <div class="pl2" style="--r: 2.5deg"><div class="slot"><img class="sp" src="./assets/647da5634dbbc493316b252e2371b73a.jpg" alt="Stella with her toy twin" loading="lazy"></div><p>Stella and her twin</p></div>
-            </div>
-          </sc-if>
+        <div class="win w-dogs" style="--x: 655; --y: 436; --w: 250; --r: 1.5; --z: 6" onClick="{{ winOpen.dogs }}">
+          <button class="wbar" type="button" aria-label="Open: Stella and Leo"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Stella and Leo</span><b class="wgo">open ↗</b></button>
+          <div class="chat"><img src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" alt="Leo and Stella together" loading="lazy"><p class="in">Stella is a stubborn beagle. Leo follows me everywhere.</p><p class="out">Our walks are the best part of my day.</p></div>
+        </div>
 
-          <sc-if value="{{ story.isSearch }}" hint-placeholder-val="{{ false }}">
-            <div class="search">
-              <div class="grid">
-                <sc-for list="{{ searchLetters }}" as="ch" hint-placeholder-count="100"><span>{{ ch }}</span></sc-for>
-              </div>
-<sc-for list="{{ searchBoxes }}" as="bx" hint-placeholder-count="5">
-                <span class="ring {{ bx.cls }}" style="left: {{ bx.x }}%; top: {{ bx.y }}%; width: {{ bx.w }}%; height: {{ bx.h }}%; --d: {{ bx.d }}ms"></span>
-              </sc-for>
-            </div>
-            <p class="kick" style="margin: 18px 0 6px">the order I ask them in</p>
-            <div class="found"><b>why</b><i>→</i><b>what</b><i>→</i><b>how</b><i>·</i><b>who</b><i>→</i><b>action</b><i>→</i><b>burden</b><i>→</i><b>risk</b></div>
-          </sc-if>
-          <sc-if value="{{ story.sketches }}" hint-placeholder-val="{{ false }}">
-            <p class="sk-h">and when I'm not designing, I draw</p>
-            <div class="taped sketches"><sc-for list="{{ story.sketches }}" as="sk" hint-placeholder-count="2"><figure class="ph" style="margin: 0; --r: {{ sk.r }}deg"><div class="slot"><img class="sp" src="{{ sk.img }}" alt="{{ sk.cap }}" loading="lazy"></div><figcaption>{{ sk.cap }}</figcaption></figure></sc-for></div>
-          </sc-if>
-        </article>
-      </sc-if>
+        <div class="win w-food" style="--x: 912; --y: 404; --w: 268; --r: -2; --z: 4" onClick="{{ winOpen.food }}">
+          <button class="wbar" type="button" aria-label="Open: I plan days around food"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Board · I plan days around food</span><b class="wgo">open ↗</b></button>
+          <div class="g2"><img src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" alt="Ramen" loading="lazy" style="height: 8.6em"><img src="./assets/729882cdbc91d83b8c6fad40f1d955f1.jpg" alt="Dosa" loading="lazy" style="height: 6.4em"><img src="./assets/76aca100ea3bb93a287830baff5cd6f4.jpg" alt="Dumplings" loading="lazy" style="height: 6.4em; margin-top: -2.2em"><img src="./assets/1f3c234ad0dd95513290026be063191a.jpg" alt="Bao" loading="lazy" style="height: 8.6em"></div>
+        </div>
+
+        <div class="win w-notes" style="--x: 30; --y: 480; --w: 290; --r: -3; --z: 5" onClick="{{ winOpen.think }}">
+          <button class="wbar" type="button" aria-label="Open: How I think"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Notes · How I think</span><b class="wgo">open ↗</b></button>
+          <div class="nt"><p>Before a single screen:</p><p>why it matters → what it is → how it could work</p><p class="red">who · action · burden · risk</p></div>
+        </div>
+
+        <div class="win w-cam" style="--x: 1012; --y: 150; --w: 180; --r: 4; --z: 5" onClick="{{ winOpen.camera }}">
+          <button class="wbar" type="button" aria-label="Open: I take a lot of pictures"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">camera_roll</span><b class="wgo">open ↗</b></button>
+          <img src="./assets/0e22a78525486aaecf1691981291a278.jpg" alt="A sunset I chased" loading="lazy" style="height: 12.5em">
+          <p class="wcap">1 of 12 · tap to flip</p>
+        </div>
+
+        <div class="win w-corner" style="--x: 298; --y: 628; --w: 260; --r: 2; --z: 3" onClick="{{ winOpen.decor }}">
+          <button class="wbar" type="button" aria-label="Open: Rooms that feel like someone"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">my_corner.jpg</span><b class="wgo">open ↗</b></button>
+          <img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="My desk at night" loading="lazy" style="height: 8.6em">
+          <p class="wcap">Rooms that feel like someone.</p>
+        </div>
+
+        <!-- cute bits: my own cutouts, a few stickers, a speech bubble and some tape -->
+        <span class="tape" aria-hidden="true" style="--x: 168; --y: 34; --w: 110; --r: -5"></span>
+        <span class="tape pink" aria-hidden="true" style="--x: 990; --y: 396; --w: 92; --r: -6"></span>
+        <span class="tape" aria-hidden="true" style="--x: 120; --y: 470; --w: 92; --r: 3"></span>
+        <img class="stk" src="./assets/8ca02cadd53484c892e3a0a399b811e4.png" alt="" aria-hidden="true" style="--x: 356; --y: 20; --w: 150; --r: 12">
+        <img class="stk" src="./assets/aff3bb76c1f7406e858400e50f400a2b.png" alt="" aria-hidden="true" style="--x: 6; --y: 426; --w: 54; --r: -14">
+        <img class="stk" src="./assets/ded4bf03904df9c40de4fd190c429fc3.png" alt="" aria-hidden="true" style="--x: 1122; --y: 640; --w: 80; --r: 8">
+        <img class="stk" src="./assets/27e9ae21b3605973c8da48849b6bb747.png" alt="" aria-hidden="true" style="--x: 568; --y: 690; --w: 170; --r: -6">
+        <span class="stk" aria-hidden="true" style="--x: 596; --y: 372; --w: 46; --r: -12"><svg viewBox="0 0 40 36"><path d="M20 33 C 7 24, 2 17, 3.5 10 C 5 3, 14 1, 20 8.5 C 26 1, 35 3, 36.5 10 C 38 17, 33 24, 20 33 Z" fill="#E24A2B" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
+        <span class="stk" aria-hidden="true" style="--x: 514; --y: 30; --w: 36; --r: 10"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F3C643" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
+        <span class="stk" aria-hidden="true" style="--x: 1150; --y: 150; --w: 30; --r: -8"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F2A9B8" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
+        <span class="stk" aria-hidden="true" style="--x: 252; --y: 764; --w: 32; --r: 6"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F3C643" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
+        <span class="stk" aria-hidden="true" style="--x: 1036; --y: 34; --w: 40; --r: 0"><svg viewBox="0 0 40 40"><path d="M20 2 C 21.5 14, 26 18.5, 38 20 C 26 21.5, 21.5 26, 20 38 C 18.5 26, 14 21.5, 2 20 C 14 18.5, 18.5 14, 20 2 Z" fill="#E24A2B"></path><path d="M33 4 C 33.6 8, 35 9.4, 39 10 C 35 10.6, 33.6 12, 33 16 C 32.4 12, 31 10.6, 27 10 C 31 9.4, 32.4 8, 33 4 Z" fill="#F3C643"></path></svg></span>
+        <span class="stk" aria-hidden="true" style="--x: 872; --y: 424; --w: 42; --r: 10"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#FFFDF8"></circle><g fill="#2B2520"><ellipse cx="22" cy="27" rx="7.5" ry="6"></ellipse><ellipse cx="13" cy="19" rx="3" ry="3.8"></ellipse><ellipse cx="19" cy="13.5" rx="3" ry="3.8"></ellipse><ellipse cx="25.5" cy="13.5" rx="3" ry="3.8"></ellipse><ellipse cx="31.5" cy="19" rx="3" ry="3.8"></ellipse></g></svg></span>
+        <span class="stk bub" aria-hidden="true" style="--x: 300; --y: 308; --w: 120; --r: -4">hi, it’s me!</span>
+      </div>
     </div>
-    <p class="hintline"><span class="mouse-only">drag anything · click to open · the bag holds the words</span><span class="touch-only">tap anything to open it · the bag holds the words</span></p>
+    <p class="hintline"><span class="mouse-only">open tabs of my life · click any window to open it</span><span class="touch-only">open tabs of my life · tap any window to open it</span></p>
   </section>
   <!-- desktop: the open bag story shows as a big window over the page, so photos are easy to see -->
       <sc-if value="{{ storyOpen }}" hint-placeholder-val="{{ false }}">
         <div class="story-bd" onClick="{{ closeStory }}" aria-hidden="true"></div>
         <article class="story storym" key="{{ storyKey }}" aria-live="polite">
+          <div class="wtitle" aria-hidden="true"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span>{{ storyFile }}</span></div>
           <span class="tapeb" aria-hidden="true"></span>
           <button class="x" type="button" onClick="{{ closeStory }}" aria-label="Close">×</button>
           <p class="kick">({{ story.n }}) {{ story.name }}</p>
@@ -2571,6 +2674,9 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
           <sc-if value="{{ story.sketches }}" hint-placeholder-val="{{ false }}">
             <p class="sk-h">and when I'm not designing, I draw</p>
             <div class="taped sketches"><sc-for list="{{ story.sketches }}" as="sk" hint-placeholder-count="2"><figure class="ph" style="margin: 0; --r: {{ sk.r }}deg"><div class="slot"><img class="sp" src="{{ sk.img }}" alt="{{ sk.cap }}" loading="lazy"></div><figcaption>{{ sk.cap }}</figcaption></figure></sc-for></div>
+          </sc-if>
+          <sc-if value="{{ story.isEssay }}" hint-placeholder-val="{{ false }}">
+            <div class="essay"><img src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" alt="One of my styled looks" loading="lazy"><div><p>An essay on modest dressing, personal style, and how much real choice women get over what they wear, written from a smaller Indian city with a Pinterest feed full of something else.</p><a class="ebtn" href="https://cherrywarrior.substack.com/p/the-clothes-we-want-vs-the-clothes" target="_blank" rel="noopener">Read the essay on Substack ↗</a></div></div>
           </sc-if>
         </article>
       </sc-if>
@@ -2697,6 +2803,7 @@ class Component extends DCLogic {
         photos: [ph('', 'my desk at night', -2, './assets/1bb753390c7cb28ce8b4ade41cb74036.jpg'), ph('', 'that corner', 3, './assets/bc3de6dc305e4a255405f424c74d8051.jpg'), ph('', 'the other desk', 2, './assets/d0f959f30ae2af0d831aeb0f7bdf0d13.jpg'), ph('', 'up close', -2.5, './assets/188c24f9d9e6737fcb09d9408207acc8.jpg'), ph('', 'the whole corner', 2, './assets/6a18df4d958e8b83763a7737d2331120.jpg'), ph('', 'Diwali, at home', -2, './assets/294112f92b55331ca1017bec72dc0e2c.jpg')] },
       dogs: { n: 5, name: 'leash and treats', title: 'Stella and Leo', lede: 'Stella is a stubborn beagle who comes to find me when she needs a rest. Leo is a small shih tzu who follows me everywhere, is always hungry, is very naughty, always wants to play, and gives the best kisses. Our walks are the best part of my day.', isDogs: true },
       think: { n: 6, name: 'sketchbook', title: 'How I think', lede: 'Before I draw a single screen, I ask the same questions. Why it matters, what it is, how it could work. Then on the whiteboard: who it is for, the action they take, the burden it adds, and the risk if it goes wrong.', isSearch: true },
+      essay: { n: 9, name: 'an essay', title: 'The clothes we want vs. the clothes we\u2019re allowed to wear', lede: 'What happens when Pinterest fashion meets a smaller Indian city?', isEssay: true },
       music: { n: 8, name: 'record player', title: 'On repeat', lede: 'Sweet Disposition by The Temper Trap, the acoustic version, is a favourite. Everything else I listen to lives in a playlist called \u201cI cannot deny life is overwhelming\u201d, over 1,200 songs and counting.', isMusic: true },
       styling: { n: 7, name: 'polaroids', title: 'Styling, for fun', lede: 'I studied textiles at NIFT and never stopped putting outfits together. A few favourites.', isTaped: true,
         photos: [ph('', 'look 01', 2, 'assets/a106025bab6e6a080a106ce9239b97b6.jpg'), ph('', 'look 02', -2.5, 'assets/17b44b578a627d7d100fcfa64df2862d.jpg'), ph('', 'look 03', 2, 'assets/88b1a6b498636ee47c04b02ac8c5a3fe.jpg'), ph('', 'look 04', -2, 'assets/bbf73724e25543b2e72c2152c759565f.jpg'), ph('', 'look 05', 2, 'assets/9bd86c68c5414ca751f10b3834fa256c.jpg'), ph('', 'look 06', -2.5, 'assets/05afdd0fbf9894243b039679402282bf.jpg'), ph('', 'look 07, the tights', 2, 'assets/47c3f6b0b1460c0c52037498909160b3.jpg'), ph('', 'look 07, later', -2, 'assets/2573b8d1377aad9a8da49dfc922ca134.jpg')] }
@@ -2764,6 +2871,17 @@ class Component extends DCLogic {
     this.desk.classList.remove('pills-on', 'pills-pop'); void this.desk.offsetWidth;
     this.desk.classList.add(first ? 'pills-on' : 'pills-pop');
     if (!this.reduce) [0, 1, 2, 3].forEach((k) => setTimeout(() => this.dropSound(0.35), (first ? 600 : 400) + k * 180));
+  }
+  // ABOUT: the big window grows out of the small one you clicked
+  growWin() {
+    const el = document.querySelector('.story.storym'), f = this.winFrom; this.winFrom = null;
+    if (!el || !f || this.reduce || !el.animate) return;
+    const t = el.getBoundingClientRect(); if (!t.width || !t.height) return;
+    el.style.animation = 'none';
+    el.animate([
+      { transformOrigin: '0 0', transform: 'translate(' + (f.left - t.left).toFixed(1) + 'px,' + (f.top - t.top).toFixed(1) + 'px) scale(' + (f.width / t.width).toFixed(4) + ',' + Math.min(1, f.height / t.height).toFixed(4) + ')', opacity: 0.4 },
+      { transformOrigin: '0 0', transform: 'none', opacity: 1 }
+    ], { duration: 440, easing: 'cubic-bezier(.2,.8,.25,1)' });
   }
   openStory(id) {
     const it = this.carry().find((o) => o.id === id); if (!it) return;
@@ -4337,6 +4455,12 @@ class Component extends DCLogic {
       story: s.story ? { photos: [], ...this.stories()[s.story] } : { photos: [] },
       storyKey: 'st-' + s.story,
       closeStory: () => this.setState({ story: null }),
+      storyFile: ({ camera: 'camera_roll', varkala: 'varkala_on_repeat.jpg', food: 'Board \u00b7 I plan days around food', decor: 'my_corner.jpg', dogs: 'Stella and Leo', think: 'Notes \u00b7 How I think', music: 'On repeat', styling: 'Styling, for fun', essay: 'cherrywarrior.substack.com' })[s.story] || '',
+      winOpen: (() => {
+        const M = { varkala: 'sunglasses', music: 'turntable', styling: 'polaroids', essay: 'bag', camera: 'camera', food: 'matcha', dogs: 'dogkit', think: 'sketchbook', decor: 'vase' }, o = {};
+        Object.keys(M).forEach((k) => { o[k] = (e) => { this.winFrom = e && e.currentTarget && e.currentTarget.getBoundingClientRect ? e.currentTarget.getBoundingClientRect() : null; if (this.stitchSound) this.stitchSound(0.7); this.setState({ story: k, storyFrom: M[k], shuf: 0 }); setTimeout(() => this.growWin(), 20); }; });
+        return o;
+      })(),
       ...(() => {
         if (!s.story || !this.carryPos) return { storyX: 0, storyY: 40, storyZ: 1, storyMH: 680, threadD: '', threadLen: 1 };
         if (this.narrow) { const it0 = this.carry().find((o) => o.id === s.storyFrom), p0 = this.carryPos[s.storyFrom]; return { storyX: 24, storyY: Math.round(Math.max(20, Math.min(1290 - 700, p0.y + it0.h * 0.55))), storyZ: 1, storyMH: 680, threadD: '', threadLen: 1 }; }
