@@ -571,6 +571,28 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .scene.has-vis .lines .big{font-size:26px}
   .svis.phones img{max-height:300px}
 }
+
+/* ===== IMPACT: big number cards under the project details ===== */
+.impact{margin:30px 0 8px}
+.impact > p{margin:0 0 12px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.impact > p span{letter-spacing:.04em;text-transform:none;font-weight:500}
+.impact ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.impact li{padding:20px 20px 18px;border-radius:12px;background:var(--grain),#EDE5D8;box-shadow:inset 0 0 0 1px rgba(80,60,30,.08)}
+.impact li::before{content:"";display:block;width:30px;height:3px;margin-bottom:16px;border-radius:2px;background:var(--c,#2F6B43)}
+.impact b{display:block;font:400 clamp(36px,4vw,50px)/1 "Newsreader",serif;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.impact b.sm{font-size:clamp(30px,2.9vw,38px);line-height:1.32}
+.impact b small{font-size:.55em;letter-spacing:0}
+.impact i{display:block;margin-top:12px;font:600 11px/1.45 "Instrument Sans",sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.impact .imp-note{margin:10px 0 0;font:500 12.5px/1.45 "Instrument Sans",sans-serif;color:var(--faint)}
+.impact .imp-note{letter-spacing:0;text-transform:none}
+.pf.night .impact li::before{filter:brightness(1.7) saturate(.9)}
+.pf.night .impact li{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+@media (max-width:760px){
+  .impact ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .impact li{padding:16px 14px 14px}
+  .impact b{font-size:32px}
+  .impact i{font-size:10px;letter-spacing:.1em}
+}
 </style>
 </helmet>
 
@@ -601,6 +623,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <span class="chip"><i>Status</i>Shipped</span>
           <button class="listen" type="button" onClick="{{ listen }}" aria-pressed="{{ pressed }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ icon }}" fill="currentColor"></path></svg>{{ listenText }}</button>
         </div>
+
+        <section class="impact" aria-label="By the numbers"><p>By the numbers</p><ul><li style="--c: #E24A2B"><b>42%</b><i>of failures were "element not found"</i></li><li style="--c: #E24A2B"><b>8</b><i>versions in 4 weeks</i></li><li style="--c: #E24A2B"><b>3</b><i>people it had to work for</i></li><li style="--c: #2F6B43"><b>V9</b><i>shipped, with the approval step</i></li></ul><p class="imp-note">No results measured yet. What I'd measure is in Chapter 7.</p></section>
 
         <figure class="vid"><video ref="{{ vidRef }}" src="./assets/92029714a2a70d4ab46a67ad373abe69.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="A 27-second walkthrough of my V8 redesign: a failed step with a plain reason, the heal waiting for approval, the saved locator next to the one working now, the recording next to this run, and the locator being replaced."></video><figcaption>27 seconds: my V8 in Figma, from a failed step to a replaced locator. Sample test data.</figcaption></figure>
 
