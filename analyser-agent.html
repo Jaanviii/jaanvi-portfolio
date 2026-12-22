@@ -491,6 +491,53 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   h1{font-size:40px}
   h2{font-size:29px}
 }
+
+/* ===== STORY: chapters, scenes, and + / − picks ===== */
+.eyebrow .ch{display:inline-block;margin-right:8px;padding:3px 8px 2px;border-radius:4px;background:var(--tomato);color:#fff;font-weight:700;letter-spacing:.1em}
+.scene{position:relative;max-width:760px;margin:6px 0 46px;padding:26px 30px 22px;border-radius:14px;background:var(--grain),#F4E6D2;box-shadow:0 1px 2px rgba(60,40,10,.06)}
+.scene::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:2px;background:var(--tomato)}
+.scene .slate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A5A3E}
+.scene .slate b{padding:3px 8px 2px;border-radius:4px;background:#2E2419;color:#F4E6D2;font-weight:700}
+.scene .lines{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font:400 24px/1.32 "Newsreader",serif;color:#33281D}
+.scene .lines .big{margin-top:4px;font-size:34px;line-height:1.15;font-style:italic;color:#B8391E}
+.scene .cast{margin:16px 0 0;font:500 12.5px/1.45 "Instrument Sans",sans-serif;color:#7A6A57}
+.scene.wait .lines li{opacity:0;transform:translateY(8px)}
+.scene .lines li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0) * .35s)}
+.pf.night .scene{background:rgba(255,255,255,.05);box-shadow:none}
+.pf.night .scene .lines{color:var(--ink)}
+.pf.night .scene .lines .big{color:var(--tomato-ink)}
+.pf.night .scene .slate{color:var(--soft)}
+.pf.night .scene .slate b{background:var(--ink);color:#0E1934}
+.pf.night .scene .cast{color:var(--faint)}
+.picks{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.picks > p{margin:0;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.picks.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;padding-top:0;border-top:0}
+.picks.wide > p{grid-column:1 / -1}
+.opt{position:relative;padding:13px 15px 14px;border-radius:10px;background:rgba(110,90,60,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.picks.wide .opt{padding:18px 20px 20px;background:var(--card);box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.opt h5{margin:0 0 8px;padding-right:76px;font:600 14px/1.3 "Instrument Sans",sans-serif;color:var(--ink)}
+.picks.wide .opt h5{font:500 22px/1.2 "Newsreader",serif}
+.opt h5 small{display:block;margin-bottom:3px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.opt ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:400 14px/1.4 "Instrument Sans",sans-serif;color:var(--ink)}
+.picks.wide .opt ul{font-size:15px}
+.opt li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.opt li::before{content:"+";display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:rgba(47,107,67,.15);color:#2F6B43;font:700 13px/1 "Instrument Sans",sans-serif}
+.opt li.m::before{content:"\2212";background:rgba(226,74,43,.13);color:#B8391E}
+.opt.pick{background:rgba(47,107,67,.07);box-shadow:inset 0 0 0 1.5px #2F6B43}
+.picks.wide .opt.pick{background:var(--card);box-shadow:inset 0 0 0 2px #2F6B43,0 10px 20px rgba(60,40,10,.08)}
+.opt .tag{position:absolute;top:-10px;right:12px;padding:4px 9px 3px;border-radius:4px;background:var(--tomato);color:#fff;font:700 10.5px "Instrument Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(3deg);box-shadow:0 2px 6px rgba(120,40,10,.2)}
+.opt .why{margin:10px 0 0;font:500 13px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+.pf.night .opt{background:rgba(255,255,255,.04)}
+.pf.night .opt.pick{background:rgba(143,208,162,.08);box-shadow:inset 0 0 0 1.5px #8FD0A2}
+.pf.night .opt li::before{background:rgba(143,208,162,.18);color:#8FD0A2}
+.pf.night .opt li.m::before{background:rgba(240,122,92,.18);color:var(--tomato-ink)}
+@media (max-width:760px){
+  .scene{padding:22px 20px 18px;margin-bottom:36px}
+  .scene .lines{font-size:20px}
+  .scene .lines .big{font-size:27px}
+  .picks.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.scene .lines li{transition:none}.scene.wait .lines li{opacity:1;transform:none}}
 </style>
 </helmet>
 
@@ -569,7 +616,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 01 PROBLEM ===================== -->
       <section class="sec col" data-sec="0">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">01 · The problem</p>
+        <div class="scene" role="group" aria-label="Scene 1"><div class="slate"><b>Scene 1</b><span>Where it started</span></div><ol class="lines"><li>A request reaches design, from pre-sales, through support.</li><li>Pre-sales can't demo the analyser. Support engineers ignore it.</li><li>The product spec puts it in one line:</li><li class="big">A wrong heal is worse than no heal.</li></ol><p class="cast">From the change request and the product spec.</p></div>
+        <p class="eyebrow"><span class="ch">Chapter 1</span>How it started</p>
         <h2>One wrong click could quietly break a dozen tests.</h2>
         <div class="flow">
           <div class="f"><small>1</small><b>A test step fails</b></div>
@@ -591,7 +639,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 02 PEOPLE ===================== -->
       <section class="sec col" data-sec="1">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">02 · Who it's for</p>
+        <p class="eyebrow"><span class="ch">Chapter 2</span>Who I designed for</p>
         <h2>Three people, one need: check it, then decide.</h2>
         <div class="people">
           <div class="person" style="--c: #E24A2B"><div class="ill" style="--bg: #FBE3DA"><img class="pix" src="./assets/cd4b62e056fa5d75c2d39fcfe091dda5.png" alt="Pixel portrait of Ravi, a support engineer with a headset and a beard"></div><div class="name">Ravi</div><div class="role">Support engineer</div><div class="need"><i>Needs</i>Proof, so he can overrule a wrong answer fast</div></div>
@@ -599,6 +647,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <div class="person" style="--c: #6A4A7A"><div class="ill" style="--bg: #ECE0EE"><img class="pix" src="./assets/e66d203d787495085ffba6807650192d.png" alt="Pixel portrait of Sana, a pre-sales engineer with her hair in a bun and gold hoops"></div><div class="name">Sana</div><div class="role">Pre-sales engineer</div><div class="need"><i>Needs</i>An answer she can explain in a demo</div></div>
         </div>
         <span class="tagline">Proto-personas built from the roles I worked with · illustrations are not real people</span>
+        <div class="scene" role="group" aria-label="Scene 2"><div class="slate"><b>Scene 2</b><span>Arjun's Monday</span></div><ol class="lines"><li>Monday morning.</li><li>40 failed tests are waiting.</li><li>Every one means opening a second panel, to read an answer that repeats the error.</li><li class="big">Where does the morning go?</li></ol><p class="cast">Arjun is a proto-persona, built from the QA leads I worked with. Not a real person.</p></div>
         <details class="more"><summary>Their stories, before and after</summary><div class="in">
           
           <p><b>Ravi.</b> <i>Before:</i> a test fails at "Click on Setup". The step's screenshot is there, but the AI's answer sits in a separate panel and only repeats the error. So he can't check one against the other, and digs through logs himself. <i>After:</i> the AI's reason sits right above the screenshot. It says "update the Setup element"; the screenshot shows the login page with "wrong username or password". They don't match, so he sees the AI is wrong in one glance and leaves the fix alone.</p>
@@ -610,7 +659,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 03 RESEARCH ===================== -->
       <section class="sec col" data-sec="2">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">03 · What I learned, and what it changed</p>
+        <p class="eyebrow"><span class="ch">Chapter 3</span>What I heard</p>
         <h2>Checking the AI took longer than fixing it. So checking had to get faster.</h2>
         <p class="cap">What the QA and support team told me, and how the panel answers each point.</p>
         <div class="said">
@@ -674,7 +723,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 04 OTHER TOOLS ===================== -->
       <section class="sec col" data-sec="3">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">04 · How others do it</p>
+        <p class="eyebrow"><span class="ch">Chapter 4</span>Looking around</p>
         <h2>Most tools let the AI act first. The safer ones ask.</h2>
         <div class="scale">
           <div class="ends"><span>AI acts alone</span><span>Person decides</span></div>
@@ -694,7 +743,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 05 ITERATIONS ===================== -->
       <section class="sec col" data-sec="4">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">05 · Iterations</p>
+        <p class="eyebrow"><span class="ch">Chapter 5</span>Trying, again and again</p>
         <h2>Eight versions in four weeks. Then the team shipped a ninth.</h2>
         <div class="dots" role="img" aria-label="Nine versions. V1 is the original. V2 to V4 and V8 are mine. V4, V7 and V8 were reviewed with QA. V9 is the live product, finished later by the team.">
           <div class="d key"><i></i>V1<u></u></div><div class="rail"></div>
@@ -720,8 +769,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 06 DECISIONS ===================== -->
       <section class="sec col" data-sec="5">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">06 · How each call grew</p>
-        <h2>Four calls, from the first version to the live one.</h2>
+        <p class="eyebrow"><span class="ch">Chapter 6</span>The calls I made</p>
+        <h2>Every call had two sides. Here's what I weighed, and what I picked.</h2>
         <div class="lad-key"><span class="k mine">Mine</span><span class="k">Original or team</span><span class="k now">Live today</span></div>
         <div class="decs">
           <div class="dec">
@@ -732,6 +781,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
               <li class="mine"><small>Mine · V8</small>A "Healed this step" card: Approve as Primary or Ignore, and how many tests use that element.<em>A lead needs to see how far a fix spreads before saying yes.</em></li>
               <li class="now"><small>Now · V9, live</small>The same card shipped: Approve as Primary or Ignore, the old and new locator, the locators tried, and the linked count.</li>
             </ol>
+            <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>Apply the heal straight away</h5><ul><li>No extra click</li><li class="m">A wrong heal on a shared element quietly breaks many tests</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>Wait for a person to approve</h5><ul><li>The person decides, not the AI</li><li>Shows how many tests use that element</li><li class="m">One extra click, even for heals that were already right</li></ul><p class="why">Shipped: Approve as Primary or Ignore.</p></div></div>
           </div>
           <div class="dec">
             <h3>Verdict first, reasoning one click away</h3>
@@ -742,6 +792,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
               <li class="mine"><small>Mine · V8</small>One plain sentence on top, the error code shrunk to a small tag, "read more" for the rest.<em>The QA team said error codes meant nothing to them.</em></li>
               <li class="now"><small>Now · V9, live</small>Heals explain themselves in one line. For failed steps, the diagnosis waits behind a button, to save cost.</li>
             </ol>
+            <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>Repeat the error, then add tips</h5><ul><li class="m">Testers still didn't know what to do</li><li class="m">The QA team said error codes meant nothing to them</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>One plain sentence, reasoning one click away</h5><ul><li>The answer first, the reasoning only when they doubt it</li><li class="m">People who always want the reasoning have to click</li></ul></div></div>
           </div>
           <div class="dec">
             <h3>The comparison gets its own place</h3>
@@ -751,6 +802,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
               <li class="mine"><small>Mine · V8</small>The recording and this run side by side, each marked passed or failed.</li>
               <li class="now"><small>Now · V9, live</small>This run's screenshot sits in the panel. The side-by-side opens from "Compare Steps", one click away.</li>
             </ol>
+            <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>One screenshot from this run</h5><ul><li>Keeps the panel short</li><li class="m">Nothing to compare it with</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The recording and this run, side by side</h5><ul><li>How a tester checks the AI in seconds</li><li class="m">Makes the panel longer</li></ul><p class="why">Live today one click away, behind "Compare Steps".</p></div></div>
           </div>
           <div class="dec">
             <h3>The decision always in the same place</h3>
@@ -761,17 +813,15 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
               <li class="mine"><small>Mine · V8</small>Apply fix, Edit and Reject inside the fix card.</li>
               <li class="now"><small>Now · V9, live</small>Approve as Primary or Ignore inside the heal card. Edit and Reject didn't ship.</li>
             </ol>
+            <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>One fixed footer for every decision (my V2–V4)</h5><ul><li>The choice never moves as sections open</li><li class="m">Less room for content on small screens</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>Actions inside the card they act on (the team's idea)</h5><ul><li>Clearer which fix a button belongs to</li></ul><p class="why">I switched to this in V8.</p></div></div>
           </div>
         </div>
-        <details class="more"><summary>Tradeoffs</summary><div class="in">
-          <p>The approval step adds one click for heals that were already right. The root cause behind a link means people who always want the reasoning have to click. The split sections make the panel longer. The fixed footer leaves less room for content on small screens.</p>
-        </div></details>
       </section>
 
       <!-- ===================== 07 OUTCOME ===================== -->
       <section class="sec col" data-sec="6">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">07 · Outcome</p>
+        <p class="eyebrow"><span class="ch">Chapter 7</span>How it ended</p>
         <h2>The approval step shipped. The rest is still a gap.</h2>
         <div class="out">
           <div class="ol yes"><h4>Shipped</h4><ul>
@@ -926,6 +976,23 @@ class Component extends DCLogic {
     spy();setTimeout(function(){nav.classList.add('in');},600);
   }
   if(document.readyState!=='loading')build();else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<script>
+(function(){
+  var go=function(){
+    var sc=[].slice.call(document.querySelectorAll('.scene'));
+    if(!sc.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.forEach(function(s){
+      [].forEach.call(s.querySelectorAll('.lines li'),function(li,i){li.style.setProperty('--i',i)});
+      var r=s.getBoundingClientRect(); if(r.top<innerHeight*.9)return;
+      s.classList.add('wait');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.classList.remove('wait');io.disconnect()}})},{threshold:.35});
+      io.observe(s);
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60)});else setTimeout(go,60);
 })();
 </script>
 </body>

@@ -578,6 +578,53 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .screen > .real.phone{margin-left:0}
   .ba .side-l,.ba .side-r{padding:18px}
 }
+
+/* ===== STORY: chapters, scenes, and + / − picks ===== */
+.eyebrow .ch{display:inline-block;margin-right:8px;padding:3px 8px 2px;border-radius:4px;background:var(--tomato);color:#fff;font-weight:700;letter-spacing:.1em}
+.scene{position:relative;max-width:760px;margin:6px 0 46px;padding:26px 30px 22px;border-radius:14px;background:var(--grain),#F4E6D2;box-shadow:0 1px 2px rgba(60,40,10,.06)}
+.scene::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:3px;border-radius:2px;background:var(--tomato)}
+.scene .slate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8A5A3E}
+.scene .slate b{padding:3px 8px 2px;border-radius:4px;background:#2E2419;color:#F4E6D2;font-weight:700}
+.scene .lines{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font:400 24px/1.32 "Newsreader",serif;color:#33281D}
+.scene .lines .big{margin-top:4px;font-size:34px;line-height:1.15;font-style:italic;color:#B8391E}
+.scene .cast{margin:16px 0 0;font:500 12.5px/1.45 "Instrument Sans",sans-serif;color:#7A6A57}
+.scene.wait .lines li{opacity:0;transform:translateY(8px)}
+.scene .lines li{transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--i,0) * .35s)}
+.pf.night .scene{background:rgba(255,255,255,.05);box-shadow:none}
+.pf.night .scene .lines{color:var(--ink)}
+.pf.night .scene .lines .big{color:var(--tomato-ink)}
+.pf.night .scene .slate{color:var(--soft)}
+.pf.night .scene .slate b{background:var(--ink);color:#0E1934}
+.pf.night .scene .cast{color:var(--faint)}
+.picks{display:grid;gap:12px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.picks > p{margin:0;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.picks.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:26px;padding-top:0;border-top:0}
+.picks.wide > p{grid-column:1 / -1}
+.opt{position:relative;padding:13px 15px 14px;border-radius:10px;background:rgba(110,90,60,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.picks.wide .opt{padding:18px 20px 20px;background:var(--card);box-shadow:0 2px 3px rgba(0,0,0,.05),0 10px 20px rgba(60,40,10,.08)}
+.opt h5{margin:0 0 8px;padding-right:76px;font:600 14px/1.3 "Instrument Sans",sans-serif;color:var(--ink)}
+.picks.wide .opt h5{font:500 22px/1.2 "Newsreader",serif}
+.opt h5 small{display:block;margin-bottom:3px;font:600 10.5px "Instrument Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+.opt ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:400 14px/1.4 "Instrument Sans",sans-serif;color:var(--ink)}
+.picks.wide .opt ul{font-size:15px}
+.opt li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+.opt li::before{content:"+";display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:rgba(47,107,67,.15);color:#2F6B43;font:700 13px/1 "Instrument Sans",sans-serif}
+.opt li.m::before{content:"\2212";background:rgba(226,74,43,.13);color:#B8391E}
+.opt.pick{background:rgba(47,107,67,.07);box-shadow:inset 0 0 0 1.5px #2F6B43}
+.picks.wide .opt.pick{background:var(--card);box-shadow:inset 0 0 0 2px #2F6B43,0 10px 20px rgba(60,40,10,.08)}
+.opt .tag{position:absolute;top:-10px;right:12px;padding:4px 9px 3px;border-radius:4px;background:var(--tomato);color:#fff;font:700 10.5px "Instrument Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;transform:rotate(3deg);box-shadow:0 2px 6px rgba(120,40,10,.2)}
+.opt .why{margin:10px 0 0;font:500 13px/1.45 "Instrument Sans",sans-serif;color:var(--soft)}
+.pf.night .opt{background:rgba(255,255,255,.04)}
+.pf.night .opt.pick{background:rgba(143,208,162,.08);box-shadow:inset 0 0 0 1.5px #8FD0A2}
+.pf.night .opt li::before{background:rgba(143,208,162,.18);color:#8FD0A2}
+.pf.night .opt li.m::before{background:rgba(240,122,92,.18);color:var(--tomato-ink)}
+@media (max-width:760px){
+  .scene{padding:22px 20px 18px;margin-bottom:36px}
+  .scene .lines{font-size:20px}
+  .scene .lines .big{font-size:27px}
+  .picks.wide{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.scene .lines li{transition:none}.scene.wait .lines li{opacity:1;transform:none}}
 </style>
 </helmet>
 
@@ -658,7 +705,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 01 PROBLEM ===================== -->
       <section class="sec col" data-sec="0">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">01 · The problem</p>
+        <div class="scene" role="group" aria-label="Scene 1"><div class="slate"><b>Scene 1</b><span>A morning, before the app</span></div><ol class="lines"><li>A therapist wakes up. She doesn't know who her first guest is.</li><li>A booking changes. The news comes by WhatsApp, a call, the hallway.</li><li>She gets five minutes to prepare.</li><li class="big">Then she finds out the guest cancelled, after she's already prepared.</li></ol><p class="cast">Pieced together from what five therapists told me in interviews.</p></div>
+        <p class="eyebrow"><span class="ch">Chapter 1</span>How it started</p>
         <h2>One late massage could quietly ruin the whole afternoon.</h2>
         <div class="flow">
           <div class="f"><small>1</small><b>A booking changes</b></div>
@@ -685,7 +733,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 02 PEOPLE ===================== -->
       <section class="sec col" data-sec="1">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">02 · Who it's for</p>
+        <p class="eyebrow"><span class="ch">Chapter 2</span>Who I designed for</p>
         <h2>Two people, one need: know what's next without asking.</h2>
         <div class="people two">
           <div class="person" style="--c: #E24A2B"><div class="ill" style="--bg: #F7DCD2"><img class="pix" src="./assets/538115ed466ffbc212fe1795d0cfd40e.png" alt="Pixel portrait of a spa therapist with her hair in a bun and a terracotta tunic"></div><div class="name">Spa therapist</div><div class="role">Back-to-back treatments, minutes to prepare</div><p class="q">"I just want to start my day knowing exactly what's ahead, without chasing for updates all the time."</p><div class="need"><i>Needs</i>To walk into each session prepared and confident</div></div>
@@ -703,7 +751,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 03 RESEARCH ===================== -->
       <section class="sec col" data-sec="2">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">03 · What I learned, and what it changed</p>
+        <p class="eyebrow"><span class="ch">Chapter 3</span>What I heard</p>
         <h2>It wasn't just slow. It was unpredictable, and that made people anxious.</h2>
         <p class="cap">What five therapists told me, and how the app answers each one.</p>
         <div class="said">
@@ -724,7 +772,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 04 OTHER TOOLS ===================== -->
       <section class="sec col" data-sec="3">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">04 · How other tools do it</p>
+        <p class="eyebrow"><span class="ch">Chapter 4</span>Looking around</p>
         <h2>They tell staff what changed. Never why.</h2>
         <div class="glance four">
           <div class="g" style="--c: #8A5A2B"><i>Zenoti, Vagaro</i><b>Guest info is there, but buried. No time to dig between sessions.</b></div>
@@ -741,28 +789,17 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 05 ITERATIONS ===================== -->
       <section class="sec col" data-sec="4">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">05 · How it changed</p>
+        <p class="eyebrow"><span class="ch">Chapter 5</span>My first try, and the rethink</p>
         <h2>My first version was organised. It was still reactive.</h2>
         <figure class="shipfig"><img src="./assets/f39a14ed668a56acbac94f8dba52447c.jpg" alt="My sketches and wireframes: daily shift, task details and shift summary screens for therapists and cleaners, in grey"><figcaption>Sketches and wireframes. They solved for speed and visibility, not for how the day felt.</figcaption></figure>
-        <div class="out">
-          <div class="ol no"><h4>First version</h4><ul>
-            <li><i>✕</i>A clear timeline, but the tone was alarming</li>
-            <li><i>✕</i>The big "now" card hid what was coming next</li>
-            <li><i>✕</i>Staff could see what was wrong, not why</li>
-          </ul></div>
-          <div class="ol yes"><h4>Final version</h4><ul>
-            <li><i>✓</i>Predictive alerts, before a delay hits you</li>
-            <li><i>✓</i>Calm, kind words when things go late</li>
-            <li><i>✓</i>Focus moved from "now" to "next"</li>
-          </ul></div>
-        </div>
+        <div class="picks wide"><p>First version vs the one that went live</p><div class="opt"><h5><small>Option A</small>My first version</h5><ul><li>A clear timeline for the day</li><li>Built for speed and visibility</li><li class="m">The tone was alarming</li><li class="m">The big "now" card hid what was coming next</li><li class="m">Staff could see what was wrong, not why</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The version that went live</h5><ul><li>Predictive alerts, before a delay hits you</li><li>Calm, kind words when things go late</li><li>Focus moved from "now" to "next"</li><li class="m">No list of completed tasks to close the day, yet</li><li class="m">Staff can't flag a delay before it happens, yet</li></ul></div></div>
         <div class="lesson"><i>The reframe</i><p>The goal isn't to stop last-minute changes. It's to make them timely and clear, with enough context for the next step.</p></div>
       </section>
 
       <!-- ===================== 06 SCREENS ===================== -->
       <section class="sec col" data-sec="5">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">06 · What I designed, and why</p>
+        <p class="eyebrow"><span class="ch">Chapter 6</span>What I designed</p>
         <h2>Four screens, each answering one question.</h2>
 
         <div class="screen">
@@ -823,7 +860,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 07 OUTCOME ===================== -->
       <section class="sec col" data-sec="6">
         <span class="knot" aria-hidden="true"></span>
-        <p class="eyebrow">07 · What happened</p>
+        <div class="scene" role="group" aria-label="Scene 2"><div class="slate"><b>Scene 2</b><span>Two weeks later, with the app</span></div><ol class="lines"><li>She opens the app and knows what's next.</li><li>A room is running late. The app says why, and when it will be ready.</li><li class="big">No guessing. No calling the front desk.</li></ol><p class="cast">From what therapists and cleaning staff said during the two weeks of testing.</p></div>
+        <p class="eyebrow"><span class="ch">Chapter 7</span>How it ended</p>
         <h2>In two weeks of testing, the day got calmer, and more profitable.</h2>
         <div class="stats">
           <div class="st"><b>18%</b><span>more spa revenue</span></div>
@@ -1011,6 +1049,23 @@ if(document.readyState!=='loading')wire();else document.addEventListener('DOMCon
     spy();setTimeout(function(){nav.classList.add('in');},600);
   }
   if(document.readyState!=='loading')build();else document.addEventListener('DOMContentLoaded',build);
+})();
+</script>
+
+<script>
+(function(){
+  var go=function(){
+    var sc=[].slice.call(document.querySelectorAll('.scene'));
+    if(!sc.length||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    sc.forEach(function(s){
+      [].forEach.call(s.querySelectorAll('.lines li'),function(li,i){li.style.setProperty('--i',i)});
+      var r=s.getBoundingClientRect(); if(r.top<innerHeight*.9)return;
+      s.classList.add('wait');
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){s.classList.remove('wait');io.disconnect()}})},{threshold:.35});
+      io.observe(s);
+    });
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60)});else setTimeout(go,60);
 })();
 </script>
 </body>
