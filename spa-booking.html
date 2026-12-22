@@ -625,6 +625,40 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .picks.wide{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.scene .lines li{transition:none}.scene.wait .lines li{opacity:1;transform:none}}
+
+/* ===== STORY visuals: real screens beside scenes and options ===== */
+.scene.has-vis{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center}
+.scene.has-vis .lines{font-size:21px}
+.scene.has-vis .lines .big{font-size:29px}
+.svis{margin:0}
+.svis img{display:block;width:100%;height:auto;border-radius:8px;background:#fff;box-shadow:0 2px 4px rgba(60,40,10,.08),0 14px 28px rgba(60,40,10,.12);cursor:zoom-in}
+.svis.phones{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.svis.phones img{width:auto;max-width:46%;max-height:360px;border-radius:16px}
+.svis figcaption{flex-basis:100%;margin-top:10px;font:500 12.5px/1.45 "Instrument Sans",sans-serif;color:#7A6A57}
+.pf.night .svis figcaption{color:var(--faint)}
+.oshot{margin:2px 0 12px}
+.oshot img{display:block;width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.oshot figcaption{margin-top:6px;font:500 12px/1.4 "Instrument Sans",sans-serif;color:var(--faint)}
+.oshot.type{display:grid;place-items:center;gap:8px;padding:22px 12px 14px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line);text-align:center}
+.oshot.type .chip{padding:6px 12px;border-radius:99px;background:rgba(47,107,67,.12);color:#2F6B43;font:600 14px "Instrument Sans",sans-serif}
+.oshot.type figcaption{margin:0}
+.pf.night .oshot.type{background:rgba(255,255,255,.06)}
+.oshot.phone{display:grid;place-items:center;padding:18px 12px;border-radius:8px;background:var(--grain),#F2DCC6}
+.oshot.phone img{width:auto;max-width:100%;max-height:420px;border-radius:16px;box-shadow:0 10px 24px rgba(60,40,10,.18)}
+.oshot.phone figcaption{color:#7A6A57}
+.pf.night .oshot.phone{background:rgba(255,255,255,.05)}
+.pf.night .oshot.phone figcaption{color:var(--faint)}
+.sz-box{position:fixed;inset:0;z-index:210;display:flex;align-items:center;justify-content:center;padding:44px 16px;box-sizing:border-box;background:rgba(22,19,16,.9);cursor:zoom-out}
+.sz-box img{max-width:min(1200px,96vw);max-height:88vh;border-radius:10px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.sz-box button{position:fixed;top:14px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#FFF4EC;color:#2A221C;font:400 24px/40px "Instrument Sans",sans-serif;cursor:pointer}
+@media (max-width:960px){
+  .scene.has-vis{grid-template-columns:minmax(0,1fr);gap:20px}
+}
+@media (max-width:760px){
+  .scene.has-vis .lines{font-size:20px}
+  .scene.has-vis .lines .big{font-size:26px}
+  .svis.phones img{max-height:300px}
+}
 </style>
 </helmet>
 
@@ -705,7 +739,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 01 PROBLEM ===================== -->
       <section class="sec col" data-sec="0">
         <span class="knot" aria-hidden="true"></span>
-        <div class="scene" role="group" aria-label="Scene 1"><div class="slate"><b>Scene 1</b><span>A morning, before the app</span></div><ol class="lines"><li>A therapist wakes up. She doesn't know who her first guest is.</li><li>A booking changes. The news comes by WhatsApp, a call, the hallway.</li><li>She gets five minutes to prepare.</li><li class="big">Then she finds out the guest cancelled, after she's already prepared.</li></ol><p class="cast">Pieced together from what five therapists told me in interviews.</p></div>
+        <div class="scene has-vis" role="group" aria-label="Scene 1"><div class="stext"><div class="slate"><b>Scene 1</b><span>A morning, before the app</span></div><ol class="lines"><li>A therapist wakes up. She doesn't know who her first guest is.</li><li>A booking changes. The news comes by WhatsApp, a call, the hallway.</li><li>She gets five minutes to prepare.</li><li class="big">Then she finds out the guest cancelled, after she's already prepared.</li></ol><p class="cast">Pieced together from what five therapists told me in interviews.</p></div><figure class="svis"><img src="./assets/70579bb8c2c26537c24ebbf27d6aa6b7.jpg" alt="My roster analysis: 45% of treatments rescheduled or delayed at the spa, against a 25% industry benchmark" loading="lazy" data-zoom title="Click to see it larger"><figcaption>From my roster simulation: 45% of treatments were rescheduled or delayed. The benchmark is 25%.</figcaption></figure></div>
         <p class="eyebrow"><span class="ch">Chapter 1</span>How it started</p>
         <h2>One late massage could quietly ruin the whole afternoon.</h2>
         <div class="flow">
@@ -792,7 +826,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
         <p class="eyebrow"><span class="ch">Chapter 5</span>My first try, and the rethink</p>
         <h2>My first version was organised. It was still reactive.</h2>
         <figure class="shipfig"><img src="./assets/f39a14ed668a56acbac94f8dba52447c.jpg" alt="My sketches and wireframes: daily shift, task details and shift summary screens for therapists and cleaners, in grey"><figcaption>Sketches and wireframes. They solved for speed and visibility, not for how the day felt.</figcaption></figure>
-        <div class="picks wide"><p>First version vs the one that went live</p><div class="opt"><h5><small>Option A</small>My first version</h5><ul><li>A clear timeline for the day</li><li>Built for speed and visibility</li><li class="m">The tone was alarming</li><li class="m">The big "now" card hid what was coming next</li><li class="m">Staff could see what was wrong, not why</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The version that went live</h5><ul><li>Predictive alerts, before a delay hits you</li><li>Calm, kind words when things go late</li><li>Focus moved from "now" to "next"</li><li class="m">No list of completed tasks to close the day, yet</li><li class="m">Staff can't flag a delay before it happens, yet</li></ul></div></div>
+        <div class="picks wide"><p>First version vs the one that went live</p><div class="opt"><h5><small>Option A</small>My first version</h5><figure class="oshot phone"><img src="./assets/d7686195902ebe45bfb8966bb2ef140a.jpg" alt="My first version of the daily shift view: a big orange card for the ongoing massage" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The daily shift, first version</figcaption></figure><ul><li>A clear timeline for the day</li><li>Built for speed and visibility</li><li class="m">The tone was alarming</li><li class="m">The big "now" card hid what was coming next</li><li class="m">Staff could see what was wrong, not why</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The version that went live</h5><figure class="oshot phone"><img src="./assets/a24ed4b6aac08b06c20c0c258aa3da07.jpg" alt="The live daily shift view: you have 9 tasks today, and a delayed task card that explains why" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The daily shift, live</figcaption></figure><ul><li>Predictive alerts, before a delay hits you</li><li>Calm, kind words when things go late</li><li>Focus moved from "now" to "next"</li><li class="m">No list of completed tasks to close the day, yet</li><li class="m">Staff can't flag a delay before it happens, yet</li></ul></div></div>
         <div class="lesson"><i>The reframe</i><p>The goal isn't to stop last-minute changes. It's to make them timely and clear, with enough context for the next step.</p></div>
       </section>
 
@@ -860,7 +894,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 07 OUTCOME ===================== -->
       <section class="sec col" data-sec="6">
         <span class="knot" aria-hidden="true"></span>
-        <div class="scene" role="group" aria-label="Scene 2"><div class="slate"><b>Scene 2</b><span>Two weeks later, with the app</span></div><ol class="lines"><li>She opens the app and knows what's next.</li><li>A room is running late. The app says why, and when it will be ready.</li><li class="big">No guessing. No calling the front desk.</li></ol><p class="cast">From what therapists and cleaning staff said during the two weeks of testing.</p></div>
+        <div class="scene has-vis" role="group" aria-label="Scene 2"><div class="stext"><div class="slate"><b>Scene 2</b><span>Two weeks later, with the app</span></div><ol class="lines"><li>She opens the app and knows what's next.</li><li>A room is running late. The app says why, and when it will be ready.</li><li class="big">No guessing. No calling the front desk.</li></ol><p class="cast">From what therapists and cleaning staff said during the two weeks of testing.</p></div><figure class="svis phones"><img src="./assets/a24ed4b6aac08b06c20c0c258aa3da07.jpg" alt="The live daily shift view: you have 9 tasks today, and a delayed task card that explains why" loading="lazy" data-zoom title="Click to see it larger"><img src="./assets/19f0b4e375001f9061fcbfa4d6e32ee3.jpg" alt="The live cleaner task view: room 202, 20 minutes to start, and three steps" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The live app: a therapist's day, and a cleaner's next room.</figcaption></figure></div>
         <p class="eyebrow"><span class="ch">Chapter 7</span>How it ended</p>
         <h2>In two weeks of testing, the day got calmer, and more profitable.</h2>
         <div class="stats">
@@ -899,6 +933,25 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
     </div>
   </article>
 </div>
+
+<script>
+/* click a screen in a scene or an option to see it larger */
+(function(){
+  var box=null;
+  function close(){if(!box)return;box.remove();box=null;document.documentElement.style.overflow='';}
+  document.addEventListener('click',function(e){
+    var im=e.target.closest&&e.target.closest('img[data-zoom]'); if(!im)return;
+    e.preventDefault(); close();
+    box=document.createElement('div');box.className='sz-box';box.setAttribute('role','dialog');box.setAttribute('aria-label','Larger screen');
+    var c=document.createElement('img');c.src=im.currentSrc||im.src;c.alt=im.alt||'';
+    var x=document.createElement('button');x.type='button';x.setAttribute('aria-label','Close');x.textContent='\u00d7';
+    box.appendChild(c);box.appendChild(x);box.addEventListener('click',close);
+    ['wheel','touchmove'].forEach(function(t){box.addEventListener(t,function(ev){ev.stopPropagation();},{passive:true});});
+    document.body.appendChild(box);document.documentElement.style.overflow='hidden';x.focus();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+})();
+</script>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
