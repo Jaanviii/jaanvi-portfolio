@@ -2188,6 +2188,7 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
         <a class="gbtn" href="#personal" onClick="{{ toPersonal }}">Side quests</a>
         <a class="gbtn" href="#log" onClick="{{ toAbout }}">About</a>
         <a class="gbtn" href="#contact" onClick="{{ toContact }}">Contact</a>
+        <a class="gbtn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
       <button class="glass gbtn round" type="button" onClick="{{ toggleNight }}" aria-pressed="{{ nightPressed }}" aria-label="{{ nightLabel }}">
         <svg style="position: relative; z-index: 1" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ themeIcon }}"></path><path class="steam s1" d="M6.2 5.6c-.7-.9.7-1.6 0-2.6"></path><path class="steam s2" d="M9.2 5.6c-.7-.9.7-1.6 0-2.6"></path></svg>
@@ -2293,7 +2294,6 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
               <div class="runhead"><span>A field guide</span><span>Contents</span></div>
               <h2 class="serif" style="margin: 22px 0 0; font-size: 38px; line-height: 1; font-weight: 500">The Trail</h2>
               <p class="serif" style="margin: 8px 0 0; font-style: italic; font-size: 15px; color: var(--ink-soft)">Three stops down one hill, and a few things found off the path.</p>
-              <div class="plate" style="margin-top: 18px"><img src="{{ trailImg }}" alt=""></div>
             </div>
             <span class="folio" style="left: 32px">ii</span>
           </div>
@@ -2744,7 +2744,7 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
             <div class="mx-brand"><p class="mx-name">Trail Canteen</p><p class="mx-sub">memberships &amp; orders</p></div>
             <div class="mx-screen" aria-live="polite"><span class="mx-led"></span><span class="mx-m0">ready when you are</span><span class="mx-m1">printing your card and order…</span><span class="mx-m2">done. tick what you’d like ↓</span></div>
             <button class="mx-btn" type="button" onClick="{{ reprint }}" aria-label="Print again"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Reprint</button>
-            <div class="mx-links"><span class="mx-lk">reach me</span><a href="mailto:jaanvi.gulati@outlook.com">Email</a><a href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a><a href="#" onClick="{{ noLink }}" title="link coming soon">Résumé</a></div>
+            <div class="mx-links"><span class="mx-lk">reach me</span><a href="mailto:jaanvi.gulati@outlook.com">Email</a><a href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a><a href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
           </div>
           <span class="mx-slot bottom" aria-hidden="true"></span>
         </div>
@@ -2951,7 +2951,7 @@ class Component extends DCLogic {
     this.phone = false;   // phones get the real hill too; the separate phone page is kept only as a backup
     this.night = this.initialNight();
     if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', this.night);
-    this.state = { night: this.night, speaking: null, typed: true, active: 0, pins: [], sound: true, walking: false, toc: false, autoToc: true, open: 0, playing: false, listen: false, story: null, storyFrom: null, shuf: 0, order: [0], flipped: false };
+    this.state = { night: this.night, speaking: null, typed: true, active: 0, pins: [], sound: true, walking: false, toc: false, autoToc: false, open: 0, playing: false, listen: false, story: null, storyFrom: null, shuf: 0, order: [0], flipped: false };
     this.narrow = typeof window !== 'undefined' && !!window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
     this.carryPos = {}; this.carry().forEach((o) => { const q = (this.narrow && this.phoneDesk()[o.id]) || o; this.carryPos[o.id] = { x: q.x, y: q.y, r: q.r }; }); this.zTop = 10;
     this.reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4071,7 +4071,7 @@ class Component extends DCLogic {
       this.sectionTransitions();
       this.tickMusic(t, dt);
       if (!this.pillsDone && this.carryEl && this.carryEl.getBoundingClientRect().top < window.innerHeight * 0.45) { this.pillsDone = true; this.carryEl.classList.add('in'); this.popPills(true); }
-      const autoToc = q < 0.07;                                        // the guide opens on its contents at the summit
+      const autoToc = false;                                           // the guide opens straight on stop 1
       if (autoToc !== this.state.autoToc) this.setState(autoToc ? { autoToc } : { autoToc, toc: false });
       this.raf = requestAnimationFrame(frame);
     };
