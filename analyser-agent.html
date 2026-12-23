@@ -1152,7 +1152,7 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { speaking: false, night: this.initialNight() }; if (typeof document !== 'undefined') document.documentElement.classList.toggle('night-theme', this.state.night); }
   componentWillUnmount() { if (this.onScroll) window.removeEventListener('scroll', this.onScroll, true); if (window.speechSynthesis) window.speechSynthesis.cancel(); }
   // YOUR VOICE: paste the link of your recording here; while it is empty, the browser's voice reads the script.
-  voiceUrl() { return ''; }
+  voiceUrl() { return './assets/cbb6255e2ad0ec2e34e40156ebc5a7e1.mp4'; }
   toggleListen() {
     const url = this.voiceUrl();
     if (url) {
@@ -1217,7 +1217,7 @@ class Component extends DCLogic {
       vidRef: (el) => { if (el && !el._m) { el._m = true; el.muted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } },
       jump: (ev) => { const n = ev && ev.currentTarget ? ev.currentTarget.getAttribute('data-to') : null; const t = this.root && n != null ? this.root.querySelector('.sec[data-sec="' + n + '"]') : null; if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
       pressed: this.state.speaking ? 'true' : 'false',
-      listenText: this.state.speaking ? 'Stop' : 'Listen · 1 min',
+      listenText: this.state.speaking ? 'Stop' : 'Listen · 35 sec',
       icon: this.state.speaking ? 'M2 2 H10 V10 H2 Z' : 'M2 1 L11 6 L2 11 Z',
       rootRef: (el) => {
         this.root = el;
