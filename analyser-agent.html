@@ -820,6 +820,11 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .pf.night .cs-foot .cf-fade{background:linear-gradient(90deg,rgba(14,22,54,.92) 0%,rgba(14,22,54,.72) 34%,rgba(14,22,54,0) 60%)}
 .cs-foot .cf-in{z-index:2}
 .cs-foot .cf-credit{z-index:2}
+
+/* the one-line "why" for each decision */
+.why1{margin:6px 0 16px;padding-left:14px;border-left:3px solid #E24A2B;font:400 19px/1.45 "Newsreader",serif;color:var(--ink)}
+.why1 b{font-weight:500;background:linear-gradient(transparent 58%,rgba(242,161,121,.45) 58%)}
+.pf.night .why1 b{background:linear-gradient(transparent 58%,rgba(240,122,92,.35) 58%)}
 </style>
 </helmet>
 
@@ -842,7 +847,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <header class="col">
         <div class="runhead"><span>The Trail · Testsigma</span><span class="r">Stop 1 of 3</span></div>
         <h1>Analyser Agent</h1>
-        <p class="dek">The AI already explained why a test failed. Testers still couldn't trust it or act on it quickly. I redesigned the failed step so they can.</p>
+        <p class="dek">I worked on the Analyser Agent at Testsigma for QA testers, because when a test failed, they couldn't trust the AI's fix or act on it quickly.</p>
         <div class="chips">
           <span class="chip"><i>Role</i>Product designer</span>
           <span class="chip"><i>Timeline</i>4 weeks</span>
@@ -1052,7 +1057,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
         <div class="lad-key"><span class="k mine">Mine</span><span class="k">Original or team</span><span class="k now">Live today</span></div>
         <div class="decs">
           <div class="dec">
-            <h3>"Fixed" isn't fixed until someone approves it</h3>
+            <h3>"Fixed" isn't fixed until someone approves it</h3><p class="why1">I chose <b>an approval step</b> because <b>one wrong heal on a shared element can break many tests</b>. It helped <b>QA leads</b> <b>see how far a fix spreads before saying yes</b>.</p>
             <ol class="lad">
               <li class=""><small>Earlier auto-heal design</small>Heals were marked "Fixed automatically ✓" and applied straight away.<em>A wrong heal on a shared element quietly breaks many tests.</em></li>
               <li class="mine"><small>Mine · V2–V4</small>"Healed · needs your review", with an Approve button.<em>The person decides, not the AI.</em></li>
@@ -1062,7 +1067,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
             <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>Apply the heal straight away</h5><figure class="oshot type"><span class="chip">Fixed automatically ✓</span><figcaption>What the earlier design said, right after applying the heal</figcaption></figure><ul><li>No extra click</li><li class="m">A wrong heal on a shared element quietly breaks many tests</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>Wait for a person to approve</h5><figure class="oshot"><img src="./assets/ddd703c9ba51bab65b4526500401dd1a.jpg" alt="My V8: a Healed this step card with Approve as Primary and Ignore, and 12 linked test cases use this element" loading="lazy" data-zoom title="Click to see it larger"><figcaption>My V8: the heal waits, and shows how many tests use the element</figcaption></figure><ul><li>The person decides, not the AI</li><li>Shows how many tests use that element</li><li class="m">One extra click, even for heals that were already right</li></ul><p class="why">Shipped: Approve as Primary or Ignore.</p></div></div>
           </div>
           <div class="dec">
-            <h3>Verdict first, reasoning one click away</h3>
+            <h3>Verdict first, reasoning one click away</h3><p class="why1">I put <b>a plain verdict first</b> because <b>the QA team said error codes meant nothing to them</b>. It helped <b>testers</b> <b>understand a failure in one line</b>.</p>
             <ol class="lad">
               <li class=""><small>V1 · Original</small>The "root cause" repeated the error, then three generic tips.<em>Testers still didn't know what to do.</em></li>
               <li class="mine"><small>Mine · V2–V4</small>A one-line verdict, with the full reasoning behind "View root cause".<em>The answer first, the reasoning only when they doubt it.</em></li>
@@ -1073,7 +1078,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
             <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>Repeat the error, then add tips</h5><figure class="oshot"><img src="./assets/0b9c72267118c85982a67025b0744f9b.jpg" alt="Original panel: Error Type ELEMENT_NOT_FOUND and a root cause that says the element could not be found" loading="lazy" data-zoom title="Click to see it larger"><figcaption>Original: the root cause says the same thing as the error</figcaption></figure><ul><li class="m">Testers still didn't know what to do</li><li class="m">The QA team said error codes meant nothing to them</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>One plain sentence, reasoning one click away</h5><figure class="oshot"><img src="./assets/63e4d87ea9662d3dd0aa3e0a6a0f3014.jpg" alt="My V8: Failed, then one plain sentence about what stopped working, with read more" loading="lazy" data-zoom title="Click to see it larger"><figcaption>My V8: one plain sentence first, "read more" for the rest</figcaption></figure><ul><li>The answer first, the reasoning only when they doubt it</li><li class="m">People who always want the reasoning have to click</li></ul></div></div>
           </div>
           <div class="dec">
-            <h3>The comparison gets its own place</h3>
+            <h3>The comparison gets its own place</h3><p class="why1">I put <b>the recording next to this run</b> because <b>the QA engineer said comparing with the recording matters most</b>. It helped <b>testers</b> <b>check the AI in seconds</b>.</p>
             <ol class="lad">
               <li class=""><small>V1 · Original</small>One small, dark screenshot from this run.<em>Nothing to compare it with.</em></li>
               <li class="mine"><small>Mine · V2–V4</small>"Recording vs this run" as its own section, above the other evidence.<em>That comparison is how a tester checks the AI in seconds.</em></li>
@@ -1083,7 +1088,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
             <div class="picks"><p>What I weighed</p><div class="opt"><h5><small>Option A</small>One screenshot from this run</h5><figure class="oshot"><img src="./assets/635234dab3198841b5795c0c5f5415ac.jpg" alt="Original panel: one small, dark screenshot from the time of execution" loading="lazy" data-zoom title="Click to see it larger"><figcaption>Original: one small, dark screenshot</figcaption></figure><ul><li>Keeps the panel short</li><li class="m">Nothing to compare it with</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The recording and this run, side by side</h5><figure class="oshot"><img src="./assets/a3cade3be98d98d8d5d5ff856e71a37d.jpg" alt="My V8: the screenshot from the recording, marked Passed, next to this run, marked Healed" loading="lazy" data-zoom title="Click to see it larger"><figcaption>My V8: the recording (passed) next to this run (healed)</figcaption></figure><ul><li>How a tester checks the AI in seconds</li><li class="m">Makes the panel longer</li></ul><p class="why">Live today one click away, behind "Compare Steps".</p></div></div>
           </div>
           <div class="dec">
-            <h3>The decision always in the same place</h3>
+            <h3>The decision always in the same place</h3><p class="why1">We moved <b>actions into the card they change</b> because <b>it was clearer which fix a button belonged to</b>. It helped <b>testers</b> <b>act without hunting</b>.</p>
             <ol class="lad">
               <li class=""><small>V1 · Original</small>Deep Analysis, Report Bug and Fix using Live Editor, under the tips.<em>Three actions, and none of them was "say no".</em></li>
               <li class="mine"><small>Mine · V2–V4</small>Every decision in one fixed footer: Apply, Edit, Reject.<em>The choice never moves as sections open.</em></li>

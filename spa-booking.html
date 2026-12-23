@@ -871,6 +871,11 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .pf.night .cs-foot .cf-fade{background:linear-gradient(90deg,rgba(14,22,54,.92) 0%,rgba(14,22,54,.72) 34%,rgba(14,22,54,0) 60%)}
 .cs-foot .cf-in{z-index:2}
 .cs-foot .cf-credit{z-index:2}
+
+/* the one-line "why" for each decision */
+.why1{margin:6px 0 16px;padding-left:14px;border-left:3px solid #E24A2B;font:400 19px/1.45 "Newsreader",serif;color:var(--ink)}
+.why1 b{font-weight:500;background:linear-gradient(transparent 58%,rgba(242,161,121,.45) 58%)}
+.pf.night .why1 b{background:linear-gradient(transparent 58%,rgba(240,122,92,.35) 58%)}
 </style>
 </helmet>
 
@@ -893,7 +898,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <header class="col">
         <div class="runhead"><span>The Trail · Spa booking management system</span><span class="r">Stop 3 of 3</span></div>
         <h1>From confusion to coordination</h1>
-        <p class="dek">Spa staff found out about changes through WhatsApp, calls and hallway talk. I designed the app that tells them what's next, and why.</p>
+        <p class="dek">I worked on a spa booking app at Crossbo for therapists and cleaners, because they found out about schedule changes through WhatsApp, calls and hallway talk.</p>
         <div class="chips">
           <span class="chip"><i>Role</i>Founding product designer, user researcher</span>
           <span class="chip"><i>Team</i>1 PM, 1 PD, 2 engineers</span>
@@ -1038,6 +1043,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
         <h2>My first version was organised. It was still reactive.</h2>
         <figure class="shipfig"><img src="./assets/f39a14ed668a56acbac94f8dba52447c.jpg" alt="My sketches and wireframes: daily shift, task details and shift summary screens for therapists and cleaners, in grey"><figcaption>Sketches and wireframes. They solved for speed and visibility, not for how the day felt.</figcaption></figure>
         <div class="picks wide"><p>First version vs the one that went live</p><div class="opt"><h5><small>Option A</small>My first version</h5><figure class="oshot phone"><img src="./assets/d7686195902ebe45bfb8966bb2ef140a.jpg" alt="My first version of the daily shift view: a big orange card for the ongoing massage" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The daily shift, first version</figcaption></figure><ul><li>A clear timeline for the day</li><li>Built for speed and visibility</li><li class="m">The tone was alarming</li><li class="m">The big "now" card hid what was coming next</li><li class="m">Staff could see what was wrong, not why</li></ul></div><div class="opt pick"><span class="tag">Final pick</span><h5><small>Option B</small>The version that went live</h5><figure class="oshot phone"><img src="./assets/a24ed4b6aac08b06c20c0c258aa3da07.jpg" alt="The live daily shift view: you have 9 tasks today, and a delayed task card that explains why" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The daily shift, live</figcaption></figure><ul><li>Predictive alerts, before a delay hits you</li><li>Calm, kind words when things go late</li><li>Focus moved from "now" to "next"</li><li class="m">No list of completed tasks to close the day, yet</li><li class="m">Staff can't flag a delay before it happens, yet</li></ul></div></div>
+        <p class="why1" style="margin-top:26px">I chose <b>a timeline that explains every change</b> because <b>therapists told me they didn't even know who their first guest was</b>. It helped <b>them</b> <b>start each session prepared</b>.</p>
         <div class="lesson"><i>The reframe</i><p>The goal isn't to stop last-minute changes. It's to make them timely and clear, with enough context for the next step.</p></div>
       </section>
 
