@@ -13,7 +13,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Inter+Tight:wght@600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Inter+Tight:wght@600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
 /* A chapter of the trail guide: picture first, one line each, the long story folded away. */
 :root{--paper:#F4ECDA;--ink:#2B2520;--soft:#6B625A;--faint:#857A6C;--tomato:#E24A2B;--tomato-ink:#B8361C;--cloth:#2F4A36;--foil:#E9D49B;--butter:#F2DE86;--card:#FBF6EA;--line:rgba(110,90,60,.22)}
@@ -611,6 +611,144 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .pf.night .needs li{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
 .pf.night .needs small{color:var(--tomato-ink)}
 @media (max-width:760px){.needs ol{grid-template-columns:minmax(0,1fr)}.needs b{font-size:19px}}
+
+/* ===================== MEGAN-STYLE LAYER =====================
+   gradient wallpapers behind screens, mono labels, dark flowchart nodes,
+   warm callouts, a table-of-contents panel, next-up card and footer */
+:root{
+  --wp-warm:radial-gradient(70% 60% at 88% 6%,rgba(255,228,205,.95),transparent 60%),radial-gradient(85% 70% at 4% 100%,rgba(170,30,52,.9),transparent 62%),radial-gradient(60% 55% at 35% 30%,rgba(247,168,118,.85),transparent 66%),linear-gradient(155deg,#F6B48E 0%,#EC7F55 40%,#D3482F 72%,#A9283C 100%);
+  --wp-dusk:radial-gradient(70% 55% at 86% 4%,rgba(124,146,255,.8),transparent 60%),radial-gradient(75% 65% at 8% 98%,rgba(152,58,176,.62),transparent 62%),linear-gradient(160deg,#2335AE 0%,#25207E 55%,#120F4A 100%);
+  --wp-rose:radial-gradient(70% 60% at 86% 8%,rgba(255,238,242,.95),transparent 60%),radial-gradient(70% 60% at 8% 100%,rgba(140,50,90,.7),transparent 62%),linear-gradient(160deg,#F3C2CD 0%,#DA819C 52%,#9E4563 100%);
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+/* mono labels */
+.eyebrow,.impact > p,.needs > p,.picks > p,.opt h5 small,.scene .slate{font-family:var(--mono) !important;font-weight:500 !important;letter-spacing:.12em !important}
+.eyebrow{font-size:12.5px !important}
+.eyebrow .ch{background:none !important;color:#C2411F !important;padding:0 !important;margin-right:6px !important}
+.eyebrow .ch::after{content:" ·";color:var(--faint)}
+/* wallpapers behind screens */
+.vid,.herovid,.shipfig{background:var(--wp-dusk) !important;border-radius:16px !important}
+.ba .real:not(.phone){background:var(--wp-dusk) !important;border-radius:16px !important;padding:30px !important}
+.ba .side-r .real:not(.phone){background:var(--wp-warm) !important}
+.shotf{background:var(--wp-warm) !important;border-radius:14px !important;padding:22px !important}
+.frame:nth-child(3n+2) .shotf{background:var(--wp-dusk) !important}
+.frame:nth-child(3n) .shotf{background:var(--wp-rose) !important}
+.vid figcaption,.herovid figcaption,.shipfig figcaption{color:rgba(255,255,255,.86) !important}
+.vid video,.shipfig img,.shotf img,.ba .real:not(.phone) img{border-radius:8px;box-shadow:0 18px 40px rgba(20,8,40,.32)}
+/* scenes: screen on a gradient card, story beside it */
+.scene.has-vis{background:none !important;box-shadow:none !important;padding:0 !important;margin:14px 0 64px !important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) !important;gap:44px !important}
+.scene.has-vis::before{display:none}
+.scene.has-vis .svis{order:-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:40px 36px 18px;border-radius:16px;background:var(--wp-warm)}
+.scene.has-vis[aria-label="Scene 2"] .svis{background:var(--wp-dusk)}
+.scene.has-vis .svis img{width:auto;max-width:100%;max-height:430px;border-radius:8px;box-shadow:0 18px 40px rgba(20,8,40,.32)}
+.scene.has-vis .svis.phones img{max-width:44%;max-height:400px;border-radius:18px}
+.scene.has-vis .svis figcaption{flex-basis:100%;margin:6px 0 0;text-align:center;color:rgba(255,255,255,.88) !important;font-size:12.5px}
+.scene .slate{gap:0 !important;color:var(--faint) !important;font-size:12px !important}
+.scene .slate b{background:none !important;color:#C2411F !important;padding:0 !important}
+.scene .slate b::after{content:" ·";color:var(--faint)}
+.scene.has-vis .lines{margin-top:14px;font-size:20px !important;line-height:1.38 !important}
+.scene.has-vis .lines .big{font-size:27px !important}
+/* flowcharts: dark nodes, dashed connectors */
+.flow{align-items:center !important}
+@media (min-width:761px){.flow{flex-wrap:nowrap !important}.flow .f{flex:1 1 0 !important;min-width:0}}
+.flow .f{background:#1F1C22 !important;border-radius:6px !important;box-shadow:none !important;padding:14px 16px 15px !important}
+.flow .f small{font-family:var(--mono) !important;color:#F39A7E !important;letter-spacing:.08em !important}
+.flow .f small::before{content:"\2726  "}
+.flow .f b{font:600 15px/1.38 "Instrument Sans",sans-serif !important;color:#F7F2EA !important}
+.flow .f.bad{background:#E24A2B !important}
+.flow .f.bad small{color:#FFE1D6 !important}
+.flow .f.bad b{color:#fff !important}
+.flow .ar{position:relative;width:38px !important;font-size:0 !important;align-self:stretch}
+.flow .ar::before{content:"";position:absolute;left:5px;right:5px;top:50%;border-top:2px dashed #4A4350}
+.pf.night .flow .f{background:#E9E2D6 !important}
+.pf.night .lesson{background:#B36E42 !important}
+.cs-toc.foot-on{opacity:0 !important;pointer-events:none}
+.pf.night .flow .f b{color:#14224A !important}
+.pf.night .flow .f small{color:#B8391E !important}
+.pf.night .flow .ar::before{border-color:#7D88A6}
+/* callouts: warm terracotta, centred */
+.lesson{background:#C07B4B !important;color:#FFF8EE !important;text-align:center;padding:40px 48px 44px !important;border-radius:16px !important}
+.lesson i{font-family:var(--mono) !important;font-weight:500 !important;color:#FBE3CF !important;letter-spacing:.14em !important}
+.lesson p{background:none !important;box-shadow:none !important;padding:0 !important;margin:14px auto 0 !important;max-width:760px;font:400 28px/1.36 "Newsreader",serif !important;color:#FFF8EE !important}
+.lesson.goal{margin-top:54px !important}
+/* + / − picks: screen on a gradient, words beside it */
+.decs{grid-template-columns:minmax(0,1fr) !important;gap:34px !important}
+.picks{gap:26px !important}
+.opt{display:grid !important;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"shot title" "shot list" "shot why";grid-template-rows:auto auto 1fr;column-gap:32px;align-items:start;padding:0 !important;background:none !important;box-shadow:none !important}
+.opt h5{grid-area:title;align-self:end;padding-right:0 !important;margin:0 0 10px !important;font:400 22px/1.25 "Newsreader",serif !important}
+.opt ul{grid-area:list}
+.opt .why{grid-area:why}
+.opt .oshot{grid-area:shot;margin:0 !important;padding:30px 26px 14px;border-radius:16px;background:var(--wp-dusk);box-shadow:none !important;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:210px}
+.opt.pick .oshot{background:var(--wp-warm)}
+.opt .oshot img{box-shadow:0 14px 32px rgba(20,8,40,.32) !important;border-radius:8px}
+.opt .oshot figcaption{margin-top:12px;text-align:center;color:rgba(255,255,255,.88) !important}
+.opt .oshot.type{background:var(--wp-dusk) !important;padding:44px 20px 18px}
+.opt .oshot.type .chip{background:#E8F4EC;color:#2F6B43}
+.opt .oshot.phone img{max-height:380px;border-radius:18px}
+.opt .tag{top:-11px !important;right:auto !important;left:14px;z-index:2}
+.opt li::before{background:none !important;width:auto !important;height:auto !important;font:500 17px/1.2 var(--mono) !important;color:#2F8F4E !important}
+.opt li.m::before{color:#E0782F !important}
+.opt ul{font-size:15.5px !important;gap:9px !important}
+.picks.wide{grid-template-columns:minmax(0,1fr) !important}
+.picks.wide .opt{background:none !important;box-shadow:none !important}
+.picks.wide .opt h5{font-size:24px !important}
+.needs li{background:none !important;box-shadow:none !important;padding:0 !important}
+.needs img{height:150px !important;padding:16px 16px 0;box-sizing:border-box;background:var(--wp-warm) !important;box-shadow:none !important;border-radius:12px !important;object-fit:cover}
+/* table of contents panel */
+@media (min-width:1180px){
+  .cs-toc{box-sizing:border-box;width:240px !important;padding:18px 12px 12px !important;border-radius:14px;background:#E4DCCC}
+  .cs-toc .toc-h{margin:0 10px 10px;font:500 12.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#3A342C}
+  .cs-toc a{padding:8px 10px !important;border-radius:8px;color:#857D72 !important;font-size:15px !important}
+  .cs-toc a.sub{padding-left:24px !important;font-size:13.5px !important}
+  .cs-toc a.top + a.top,.cs-toc a.sub + a.top{margin-top:2px !important}
+  .cs-toc a::before{display:none !important}
+  .cs-toc a.on{background:rgba(70,50,25,.1);color:#2B2520 !important}
+  .cs-toc a:hover{color:#2B2520 !important}
+  .cs-toc .toc-top{display:block;width:100%;margin-top:10px;padding:8px 10px;border:0;border-top:1px solid rgba(70,50,25,.12);background:none;text-align:left;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#857D72;cursor:pointer}
+  .cs-toc .toc-top:hover{color:#2B2520}
+  html.night-theme .cs-toc{background:rgba(255,255,255,.06)}
+  html.night-theme .cs-toc .toc-h{color:#C9D0E4}
+  html.night-theme .cs-toc a.on{background:rgba(255,255,255,.08);color:#F4EFE6 !important}
+  html.night-theme .cs-toc .toc-top{color:#7D88A6;border-color:rgba(255,255,255,.1)}
+}
+/* next up */
+.nextup{margin-top:96px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center;padding:30px 34px 32px;border-radius:16px;background:#ECE5D8;box-shadow:inset 0 0 0 1px rgba(80,60,30,.12)}
+.nextup .k{grid-column:1;margin:0;font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.nextup h3{grid-column:1;margin:4px 0 0;font:400 30px/1.2 "Newsreader",serif;color:var(--ink)}
+.nextup .d{grid-column:1;margin:4px 0 0;font:400 15.5px/1.5 "Instrument Sans",sans-serif;color:var(--soft)}
+.nextup .go{grid-column:2;grid-row:1 / span 3;padding:14px 22px;border-radius:99px;background:#1F1C22;color:#F7F2EA;text-decoration:none;font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.nextup .go:hover{background:#E24A2B}
+.pf.night .nextup{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pf.night .nextup .go{background:#F4EFE6;color:#14224A}
+/* footer */
+.cs-foot{position:relative;overflow:hidden;margin-top:110px;margin-bottom:-80px;padding:72px 0 96px;background:#9E4A63;color:#FFF4F1}
+.cs-foot::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.28) 1.3px,transparent 1.7px);background-size:13px 13px;-webkit-mask-image:radial-gradient(55% 75% at 32% 85%,#000,transparent 70%);mask-image:radial-gradient(55% 75% at 32% 85%,#000,transparent 70%);pointer-events:none}
+.cs-foot .cf-in{position:relative;max-width:1120px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:minmax(0,1.3fr) auto auto;gap:40px 80px}
+.cs-foot .cf-line{margin:0;font:400 38px/1.25 "Newsreader",serif;color:#FFF4F1}
+.cs-foot .cf-col{display:flex;flex-direction:column;gap:14px}
+.cs-foot a,.cs-foot button{padding:0;border:0;background:none;text-align:left;font:500 15px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:rgba(255,244,241,.82);text-decoration:none;cursor:pointer}
+.cs-foot a:hover,.cs-foot button:hover{color:#fff}
+@media (max-width:960px){
+  .scene.has-vis{grid-template-columns:minmax(0,1fr) !important;gap:22px !important}
+  .opt{grid-template-columns:minmax(0,1fr);grid-template-areas:"shot" "title" "list" "why";row-gap:0}
+  .opt h5{margin-top:18px !important}
+  .cs-foot .cf-in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .cs-foot .cf-line{grid-column:1 / -1}
+}
+@media (max-width:760px){
+  .flow .ar{width:100% !important;height:26px !important;transform:none !important}
+  .flow .ar::before{left:50%;right:auto;top:3px;bottom:3px;border-top:0;border-left:2px dashed #4A4350}
+  .scene.has-vis .svis{padding:26px 18px 14px}
+  .scene.has-vis .svis img{max-height:340px}
+  .lesson{padding:30px 22px 32px !important}
+  .lesson p{font-size:22px !important}
+  .nextup{grid-template-columns:minmax(0,1fr)}
+  .nextup .go{grid-column:1;grid-row:auto;justify-self:start;margin-top:14px}
+  .nextup h3{font-size:25px}
+  .cs-foot{padding:56px 0 72px}
+  .cs-foot .cf-in{padding:0 22px}
+  .cs-foot .cf-line{font-size:29px}
+}
 </style>
 </helmet>
 
@@ -644,7 +782,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 
         <section class="impact six" aria-label="Impact"><p>Impact</p><ul><li style="--c: #6B4E8A"><b>10,000+</b><i>QA teams on the platform</i></li><li style="--c: #6B4E8A"><b>Minutes</b><i>to triage a failure</i></li><li style="--c: #2F6B43"><b>0</b><i>unapproved heals</i></li><li style="--c: #2F6B43"><b>1 <small>click</small></b><i>to the reasoning</i></li><li style="--c: #2F6B43"><b>3 <small>of</small> 5</b><i>checks on one screen</i></li><li style="--c: #E24A2B"><b>42%</b><i>of failures were "element not found"</i></li></ul></section>
 
-        <figure class="vid"><video ref="{{ vidRef }}" src="./assets/92029714a2a70d4ab46a67ad373abe69.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="A 27-second walkthrough of my V8 redesign: a failed step with a plain reason, the heal waiting for approval, the saved locator next to the one working now, the recording next to this run, and the locator being replaced."></video><figcaption>27 seconds: my V8 in Figma, from a failed step to a replaced locator. Sample test data.</figcaption></figure>
+        <figure class="vid"><video ref="{{ vidRef }}" src="./assets/92029714a2a70d4ab46a67ad373abe69.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="A 27-second walkthrough of my V8 redesign: a failed step with a plain reason, the heal waiting for approval, the saved locator next to the one working now, the recording next to this run, and the locator being replaced."></video><figcaption>27 seconds: my V8 in Figma, from a failed step to a replaced locator.</figcaption></figure>
 
         <div class="ba">
           <!-- BEFORE -->
@@ -670,8 +808,6 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           </div>
         </div>
 
-        <p class="drawn">Real screens: the original product, and my V8 in Figma (its test data is made up).</p>
-
         <div class="glance">
           <div class="g" style="--c: #2B2520"><i>Problem</i><b>The AI had an answer. Nobody could trust it or use it fast.</b></div>
           <div class="g" style="--c: #E24A2B"><i>What I did</i><b>A plain verdict, proof on the same page, and a clear yes or no.</b></div>
@@ -691,7 +827,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 01 PROBLEM ===================== -->
       <section class="sec col" data-sec="0">
         <span class="knot" aria-hidden="true"></span>
-        <div class="scene has-vis" role="group" aria-label="Scene 1"><div class="stext"><div class="slate"><b>Scene 1</b><span>Where it started</span></div><ol class="lines"><li>A test fails. The tester opens the AI's analysis.</li><li>A separate panel. Its "root cause" repeats the error.</li><li>One small screenshot. Three generic tips.</li><li>To check the last run: 10+ clicks, across two tabs.</li><li class="big">So nobody trusted it.</li></ol><p class="cast">From the original product and the product spec.</p></div><figure class="svis"><img src="./assets/d20b2e607cd2c5a43c2568e984dfd038.jpg" alt="The original Analyzer Agent panel: an error type, a root cause that repeats the error, one screenshot and three generic tips" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The analyser as it was. The "root cause" repeats the error, then three generic tips.</figcaption></figure></div>
+        <div class="scene has-vis" role="group" aria-label="Scene 1"><div class="stext"><div class="slate"><b>Scene 1</b><span>Where it started</span></div><ol class="lines"><li>A test fails. The tester opens the AI's analysis.</li><li>A separate panel. Its "root cause" repeats the error.</li><li>One small screenshot. Three generic tips.</li><li>To check the last run: 10+ clicks, across two tabs.</li><li class="big">So nobody trusted it.</li></ol></div><figure class="svis"><img src="./assets/d20b2e607cd2c5a43c2568e984dfd038.jpg" alt="The original Analyzer Agent panel: an error type, a root cause that repeats the error, one screenshot and three generic tips" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The analyser as it was. The "root cause" repeats the error, then three generic tips.</figcaption></figure></div>
         <p class="eyebrow"><span class="ch">Chapter 1</span>How it started</p>
         <h2>The AI had an answer. Nobody could trust it, or use it fast.</h2>
         <div class="flow">
@@ -710,6 +846,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <p>And guessing was risky. One click could apply a fix to an element many tests share. The spec put it plainly: a wrong heal is worse than no heal.</p>
         </div></details>
         <div class="needs"><p>So the fix had to do four things</p><ol><li><small>1</small><b>Explain a failure in seconds</b><img src="./assets/63e4d87ea9662d3dd0aa3e0a6a0f3014.jpg" alt="My V8: the failed step with one plain reason on top" loading="lazy" data-zoom title="Click to see it larger"><i>A plain verdict first. The reasoning one click away.</i></li><li><small>2</small><b>Show the last run on the same page</b><img src="./assets/a3cade3be98d98d8d5d5ff856e71a37d.jpg" alt="My V8: the recording next to this run" loading="lazy" data-zoom title="Click to see it larger"><i>The recording and this run, side by side.</i></li><li><small>3</small><b>Make the next step obvious</b><img src="./assets/9df953729c0f4dc3dd96a37d99adc7e1.jpg" alt="My V4: the decision set apart at the bottom of the panel" loading="lazy" style="object-position: 100% 100%" data-zoom title="Click to see it larger"><i>Actions set apart from information.</i></li><li><small>4</small><b>Never heal without a yes</b><img src="./assets/ddd703c9ba51bab65b4526500401dd1a.jpg" alt="My V8: a healed-step card with Approve as Primary and Ignore" loading="lazy" data-zoom title="Click to see it larger"><i>The heal waits: Approve as Primary, or Ignore.</i></li></ol></div>
+        <div class="lesson goal"><i>My goal</i><p>Give testers an answer they can check and act on in seconds, and never let a heal through without their yes.</p></div>
       </section>
 
       <!-- ===================== 02 PEOPLE ===================== -->
@@ -722,8 +859,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <div class="person" style="--c: #8A5A2B"><div class="ill" style="--bg: #F1E2CC"><img class="pix" src="./assets/0ba89bba4b80a6514884792e157b7079.png" alt="Pixel portrait of Arjun, a QA lead with glasses and an ID lanyard"></div><div class="name">Arjun</div><div class="role">QA lead</div><div class="need"><i>Needs</i>To see how many tests each fix touches</div></div>
           <div class="person" style="--c: #6A4A7A"><div class="ill" style="--bg: #ECE0EE"><img class="pix" src="./assets/e66d203d787495085ffba6807650192d.png" alt="Pixel portrait of Sana, a pre-sales engineer with her hair in a bun and gold hoops"></div><div class="name">Sana</div><div class="role">Pre-sales engineer</div><div class="need"><i>Needs</i>An answer she can explain in a demo</div></div>
         </div>
-        <span class="tagline">Proto-personas built from the roles I worked with · illustrations are not real people</span>
-        <div class="scene has-vis" role="group" aria-label="Scene 2"><div class="stext"><div class="slate"><b>Scene 2</b><span>Arjun's Monday</span></div><ol class="lines"><li>Monday morning.</li><li>40 failed tests are waiting.</li><li>Every one means opening a second panel, to read an answer that repeats the error.</li><li class="big">Where does the morning go?</li></ol><p class="cast">Arjun is a proto-persona, built from the QA leads I worked with. Not a real person.</p></div><figure class="svis"><img src="./assets/28c4075b17de75403dba3ce65e596316.jpg" alt="Original: the failed test's step list, with the Analyzer Agent opened as a separate side panel" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The original product. Every failure meant opening this second panel.</figcaption></figure></div>
+        <div class="scene has-vis" role="group" aria-label="Scene 2"><div class="stext"><div class="slate"><b>Scene 2</b><span>Arjun's Monday</span></div><ol class="lines"><li>Monday morning.</li><li>40 failed tests are waiting.</li><li>Every one means opening a second panel, to read an answer that repeats the error.</li><li class="big">Where does the morning go?</li></ol></div><figure class="svis"><img src="./assets/28c4075b17de75403dba3ce65e596316.jpg" alt="Original: the failed test's step list, with the Analyzer Agent opened as a separate side panel" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The original product. Every failure meant opening this second panel.</figcaption></figure></div>
         <details class="more"><summary>Their stories, before and after</summary><div class="in">
           
           <p><b>Ravi.</b> <i>Before:</i> a test fails at "Click on Setup". The step's screenshot is there, but the AI's answer sits in a separate panel and only repeats the error. So he can't check one against the other, and digs through logs himself. <i>After:</i> the AI's reason sits right above the screenshot. It says "update the Setup element"; the screenshot shows the login page with "wrong username or password". They don't match, so he sees the AI is wrong in one glance and leaves the fix alone.</p>
@@ -754,11 +890,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <span class="pin" style="left: 63%; top: 28.7%">5</span>
           <figcaption>My V8 in Figma. In the panel, top to bottom: the screenshots of the run sit below the decision, not above it.</figcaption>
         </figure>
-        <div class="statline"><b>42%</b><span>of failures were "element not found", from my own count of failure codes. So a locator fix is the decision testers make most often, and the one worth making fastest.</span></div>
-        <details class="more"><summary>Where this came from</summary><div class="in">
-          <p>The change request from pre-sales; conversations with the QA and support team (paraphrased above); the product specs, which named the AI's defects; my own count of failure codes; a live audit, where the AI suggested fixing an element on a page that never loaded; and an expert walkthrough of every version with the three proto-personas (a structured review, not user testing). After the project, I also showed all nine versions to a working QA engineer in one session (below).</p>
-          <p>The tabbed layout came from the team's V7; my V8 built these answers into it.</p>
-        </div></details>
+        <div class="statline"><b>42%</b><span>of failures were "element not found". So a locator fix is the decision testers make most often, and the one worth making fastest.</span></div>
 
         <p class="eyebrow" style="margin-top: 84px">Later · after the project</p>
         <h3 class="h3">I walked a working QA engineer through all nine versions.</h3>
@@ -813,7 +945,6 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           </div>
         </div>
         <div class="callout"><b>The gap:</b> none of them showed how many tests a fix would touch.</div>
-        <p class="src">A look back, done after the project. Sources: <a href="https://docs.tricentis.com/testim/content/test-management/locators-auto-improve.htm">Testim</a> · <a href="https://help.mabl.com/hc/en-us/articles/19078598947092-Reviewing-auto-heals">mabl</a> · <a href="https://www.browserstack.com/docs/test-reporting-and-analytics/agents/test-failure-analysis">BrowserStack</a> · <a href="https://docs.katalon.com/katalon-studio/maintain-tests/self-healing-tests-in-katalon-studio">Katalon</a></p>
       </section>
 
       <!-- ===================== 05 ITERATIONS ===================== -->
@@ -923,14 +1054,12 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 
         <div class="lesson"><i>What I learned</i><p>With AI, the job isn't to show more of what it thinks. It's to make it easy to check, and easy to say no to.</p></div>
 
-        <nav class="next" aria-label="Chapter navigation">
-          <a href="index.html#work" onClick="{{ toStops }}"><span>← Back to</span>All stops</a>
-          <a href="index.html#work" onClick="{{ toStops }}" style="text-align: right"><span>Next stop →</span>QI dashboard, coming soon</a>
-        </nav>
+        <section class="nextup" aria-label="Next case study"><p class="k">Next up</p><h3>From confusion to coordination</h3><p class="d">Spa booking at Crossbo: an app that tells spa staff what's next, and why.</p><a class="go" href="spa-booking.html">Read next →</a></section>
       </section>
 
     </div>
   </article>
+  <footer class="cs-foot"><div class="cf-in"><p class="cf-line">I design the moments where humans and AI make decisions together.</p><div class="cf-col"><a href="mailto:jaanvi.gulati@outlook.com">Email</a></div><div class="cf-col"><a href="index.html">Home</a><a href="index.html#work" onClick="{{ toStops }}">All stops</a><button type="button" class="cf-top">Back to top</button></div></div></footer>
 </div>
 
 <script>
@@ -1054,13 +1183,13 @@ class Component extends DCLogic {
   var tries=0;
   function build(){
     if(!document.querySelector('header.col')||!document.querySelector('.sec[data-sec="6"]')){if(++tries<100)setTimeout(build,150);return;}
-    var nav=document.createElement('nav');nav.className='cs-toc';nav.setAttribute('aria-label','Contents');
+    var nav=document.createElement('nav');nav.className='cs-toc';nav.setAttribute('aria-label','Contents');var hh=document.createElement('div');hh.className='toc-h';hh.textContent='Contents';nav.appendChild(hh);var nTop=0;
     var items=[];
-    function add(label,sel,sub){var el=document.querySelector(sel);if(!el)return;var a=document.createElement('a');a.href='#';a.textContent=label;a.className=sub?'sub':'top';
+    function add(label,sel,sub){var el=document.querySelector(sel);if(!el)return;var a=document.createElement('a');a.href='#';a.textContent=sub?label:(('0'+(++nTop)).slice(-2)+'. '+label);a.className=sub?'sub':'top';
       a.addEventListener('click',function(e){e.preventDefault();var y=el.getBoundingClientRect().top+window.pageYOffset-(sel==='header.col'?150:90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});});
       nav.appendChild(a);items.push({a:a,el:el});}
     CONF.forEach(function(c){add(c[0],c[1],false);(c[2]||[]).forEach(function(s){add(s[0],s[1],true);});});
-    document.body.appendChild(nav);
+    var tb=document.createElement('button');tb.type='button';tb.className='toc-top';tb.textContent='\u2191 Back to top';tb.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});nav.appendChild(tb);document.body.appendChild(nav);
     var cur=null,q=false;
     function spy(){q=false;var line=150,best=items[0];
       items.forEach(function(it){if(it.el.getBoundingClientRect().top<=line)best=it;});
@@ -1089,6 +1218,12 @@ class Component extends DCLogic {
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(go,60)});else setTimeout(go,60);
 })();
+</script>
+
+<script>
+/* footer: back to top, and hide the contents panel over the footer */
+(function(){var n=0,go=function(){var f=document.querySelector('.cs-foot');if(!('IntersectionObserver' in window))return;if(!f){if(++n<100)setTimeout(go,150);return;}new IntersectionObserver(function(es){var t=document.querySelector('.cs-toc');if(t)t.classList.toggle('foot-on',es[0].isIntersecting);}).observe(f);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+(function(){document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.cf-top');if(!b)return;e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});});})();
 </script>
 </body>
 </html>
