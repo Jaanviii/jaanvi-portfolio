@@ -598,6 +598,19 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .impact b{font-size:32px}
   .impact i{font-size:10px;letter-spacing:.1em}
 }
+
+/* ===== NEEDS: what the fix had to do, with the real screen that answers it ===== */
+.needs{margin:34px 0 6px}
+.needs > p{margin:0 0 12px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.needs ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.needs li{display:flex;flex-direction:column;gap:10px;padding:16px 16px 18px;border-radius:12px;background:var(--grain),#EDE5D8;box-shadow:inset 0 0 0 1px rgba(80,60,30,.08)}
+.needs small{font:700 11px "Instrument Sans",sans-serif;letter-spacing:.12em;color:#B8391E}
+.needs b{font:500 21px/1.2 "Newsreader",serif;color:var(--ink)}
+.needs img{display:block;width:100%;height:120px;object-fit:cover;object-position:top left;border-radius:6px;background:#fff;box-shadow:0 0 0 1px var(--line);cursor:zoom-in}
+.needs i{font:500 13.5px/1.4 "Instrument Sans",sans-serif;font-style:normal;color:var(--soft)}
+.pf.night .needs li{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pf.night .needs small{color:var(--tomato-ink)}
+@media (max-width:760px){.needs ol{grid-template-columns:minmax(0,1fr)}.needs b{font-size:19px}}
 </style>
 </helmet>
 
@@ -620,7 +633,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <header class="col">
         <div class="runhead"><span>The Trail · Testsigma</span><span class="r">Stop 1 of 3</span></div>
         <h1>Analyser Agent</h1>
-        <p class="dek">An AI explains why a test failed and offers a fix. I redesigned the moment a tester decides whether to trust it.</p>
+        <p class="dek">The AI already explained why a test failed. Testers still couldn't trust it or act on it quickly. I redesigned the failed step so they can.</p>
         <div class="chips">
           <span class="chip"><i>Role</i>Product designer</span>
           <span class="chip"><i>Timeline</i>4 weeks</span>
@@ -660,8 +673,8 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
         <p class="drawn">Real screens: the original product, and my V8 in Figma (its test data is made up).</p>
 
         <div class="glance">
-          <div class="g" style="--c: #2B2520"><i>Problem</i><b>Testers couldn't check the AI's fixes.</b></div>
-          <div class="g" style="--c: #E24A2B"><i>What I did</i><b>Put proof next to one fix, with a way to say no.</b></div>
+          <div class="g" style="--c: #2B2520"><i>Problem</i><b>The AI had an answer. Nobody could trust it or use it fast.</b></div>
+          <div class="g" style="--c: #E24A2B"><i>What I did</i><b>A plain verdict, proof on the same page, and a clear yes or no.</b></div>
           <div class="g" style="--c: #2F6B43"><i>Result</i><b>The approval step for auto-heals shipped.</b></div>
         </div>
         <nav class="toc" aria-label="Jump to a section"><b>Jump to</b>
@@ -678,24 +691,25 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
       <!-- ===================== 01 PROBLEM ===================== -->
       <section class="sec col" data-sec="0">
         <span class="knot" aria-hidden="true"></span>
-        <div class="scene has-vis" role="group" aria-label="Scene 1"><div class="stext"><div class="slate"><b>Scene 1</b><span>Where it started</span></div><ol class="lines"><li>A request reaches design, from pre-sales, through support.</li><li>Pre-sales can't demo the analyser. Support engineers ignore it.</li><li>The product spec puts it in one line:</li><li class="big">A wrong heal is worse than no heal.</li></ol><p class="cast">From the change request and the product spec.</p></div><figure class="svis"><img src="./assets/d20b2e607cd2c5a43c2568e984dfd038.jpg" alt="The original Analyzer Agent panel: an error type, a root cause that repeats the error, one screenshot and three generic tips" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The analyser as it was. The "root cause" repeats the error, then three generic tips.</figcaption></figure></div>
+        <div class="scene has-vis" role="group" aria-label="Scene 1"><div class="stext"><div class="slate"><b>Scene 1</b><span>Where it started</span></div><ol class="lines"><li>A test fails. The tester opens the AI's analysis.</li><li>A separate panel. Its "root cause" repeats the error.</li><li>One small screenshot. Three generic tips.</li><li>To check the last run: 10+ clicks, across two tabs.</li><li class="big">So nobody trusted it.</li></ol><p class="cast">From the original product and the product spec.</p></div><figure class="svis"><img src="./assets/d20b2e607cd2c5a43c2568e984dfd038.jpg" alt="The original Analyzer Agent panel: an error type, a root cause that repeats the error, one screenshot and three generic tips" loading="lazy" data-zoom title="Click to see it larger"><figcaption>The analyser as it was. The "root cause" repeats the error, then three generic tips.</figcaption></figure></div>
         <p class="eyebrow"><span class="ch">Chapter 1</span>How it started</p>
-        <h2>One wrong click could quietly break a dozen tests.</h2>
+        <h2>The AI had an answer. Nobody could trust it, or use it fast.</h2>
         <div class="flow">
           <div class="f"><small>1</small><b>A test step fails</b></div>
           <div class="ar" aria-hidden="true">→</div>
           <div class="f"><small>2</small><b>Tester opens a separate AI panel</b></div>
           <div class="ar" aria-hidden="true">→</div>
-          <div class="f"><small>3</small><b>It repeats the error and offers shortcuts</b></div>
+          <div class="f"><small>3</small><b>It repeats the error, with generic tips</b></div>
           <div class="ar" aria-hidden="true">→</div>
-          <div class="f bad"><small>4 · Risk</small><b>One click applies it to a shared element</b></div>
+          <div class="f bad"><small>4 · Stuck</small><b>Checking it takes 10+ clicks, or a guess</b></div>
         </div>
         <p class="cap">So support engineers ignored it, leads couldn't trust it at scale, and pre-sales couldn't demo it.</p>
         <details class="more"><summary>Read more</summary><div class="in">
           <p>The AI could only look at the page, not check it. An element behind a popup or below the scroll looked missing, and a slow page was called a "flow change".</p>
           <p>Many of its fixes hid the problem instead of solving it: wait longer, skip the step, ignore the result. The test turns green but stops testing.</p>
-          <p>The request to fix it came from pre-sales, through support. The product spec put it plainly: a wrong heal is worse than no heal.</p>
+          <p>And guessing was risky. One click could apply a fix to an element many tests share. The spec put it plainly: a wrong heal is worse than no heal.</p>
         </div></details>
+        <div class="needs"><p>So the fix had to do four things</p><ol><li><small>1</small><b>Explain a failure in seconds</b><img src="./assets/63e4d87ea9662d3dd0aa3e0a6a0f3014.jpg" alt="My V8: the failed step with one plain reason on top" loading="lazy" data-zoom title="Click to see it larger"><i>A plain verdict first. The reasoning one click away.</i></li><li><small>2</small><b>Show the last run on the same page</b><img src="./assets/a3cade3be98d98d8d5d5ff856e71a37d.jpg" alt="My V8: the recording next to this run" loading="lazy" data-zoom title="Click to see it larger"><i>The recording and this run, side by side.</i></li><li><small>3</small><b>Make the next step obvious</b><img src="./assets/9df953729c0f4dc3dd96a37d99adc7e1.jpg" alt="My V4: the decision set apart at the bottom of the panel" loading="lazy" style="object-position: 100% 100%" data-zoom title="Click to see it larger"><i>Actions set apart from information.</i></li><li><small>4</small><b>Never heal without a yes</b><img src="./assets/ddd703c9ba51bab65b4526500401dd1a.jpg" alt="My V8: a healed-step card with Approve as Primary and Ignore" loading="lazy" data-zoom title="Click to see it larger"><i>The heal waits: Approve as Primary, or Ignore.</i></li></ol></div>
       </section>
 
       <!-- ===================== 02 PEOPLE ===================== -->
