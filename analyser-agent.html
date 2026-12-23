@@ -572,6 +572,11 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
   .svis.phones img{max-height:300px}
 }
 
+/* impact grid of six */
+.impact.six ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.impact .imp-note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.impact .imp-note a:hover{color:var(--tomato-ink)}
+@media (max-width:760px){.impact.six ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ===== IMPACT: big number cards under the project details ===== */
 .impact{margin:30px 0 8px}
 .impact > p{margin:0 0 12px;font:600 11px "Instrument Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
@@ -624,7 +629,7 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
           <button class="listen" type="button" onClick="{{ listen }}" aria-pressed="{{ pressed }}"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ icon }}" fill="currentColor"></path></svg>{{ listenText }}</button>
         </div>
 
-        <section class="impact" aria-label="What changed for a tester"><p>What changed for a tester</p><ul><li style="--c: #2F6B43"><b>3 <small>of</small> 5</b><i>checks a tester makes, answered on one screen</i></li><li style="--c: #2F6B43"><b>1 <small>click</small></b><i>from the verdict to the full reasoning</i></li><li style="--c: #2F6B43"><b>0</b><i>heals saved without a person's yes</i></li><li style="--c: #E24A2B"><b>42%</b><i>of failures were "element not found", the case it was built for</i></li></ul><p class="imp-note">Testsigma didn't track feature usage, so there are no usage numbers. These come from the design itself and my session with a QA engineer.</p></section>
+        <section class="impact six" aria-label="Impact"><p>Impact</p><ul><li style="--c: #6B4E8A"><b>10,000+</b><i>QA teams use Testsigma, where the Analyzer lives</i></li><li style="--c: #6B4E8A"><b>Minutes</b><i>to triage a failure with the Analyzer, says Testsigma</i></li><li style="--c: #2F6B43"><b>0</b><i>heals saved without a person's yes</i></li><li style="--c: #2F6B43"><b>1 <small>click</small></b><i>from the verdict to the full reasoning</i></li><li style="--c: #2F6B43"><b>3 <small>of</small> 5</b><i>checks a tester makes, answered on one screen</i></li><li style="--c: #E24A2B"><b>42%</b><i>of failures were "element not found", the case it was built for</i></li></ul><p class="imp-note">The first two are Testsigma's own published figures for the product (<a href="https://testsigma.com/llm-info" target="_blank" rel="noopener">users</a>, <a href="https://testsigma.com/ai-test-automation" target="_blank" rel="noopener">triage</a>). The rest come from my design and my session with a QA engineer. See it live in Testsigma's help pages: <a href="https://testsigma.com/docs/ai-agents/analyzer" target="_blank" rel="noopener">Analyzer</a>, <a href="https://testsigma.com/docs/auto-healing/auto-healing-insights" target="_blank" rel="noopener">the approval step</a>.</p></section>
 
         <figure class="vid"><video ref="{{ vidRef }}" src="./assets/92029714a2a70d4ab46a67ad373abe69.mp4" autoplay="" muted="" loop="" playsinline="" controls="" preload="auto" aria-label="A 27-second walkthrough of my V8 redesign: a failed step with a plain reason, the heal waiting for approval, the saved locator next to the one working now, the recording next to this run, and the locator being replaced."></video><figcaption>27 seconds: my V8 in Figma, from a failed step to a replaced locator. Sample test data.</figcaption></figure>
 
