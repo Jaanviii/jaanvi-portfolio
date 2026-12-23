@@ -2121,9 +2121,10 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
 }
 
 /* 5-second test: the strongest work, one click from the hero */
-.vc-best{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font:500 15px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:none;border-bottom:2px solid #E24A2B;padding-bottom:2px}
-.vc-best b{font-weight:600;color:#B8361C}
-.vc-best:hover{color:#B8361C}
+.vc-best{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 20px;border-radius:999px;background:#E24A2B;color:#FFF8F2;font:600 15px "Instrument Sans",sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(226,74,43,.28);transition:transform .2s ease,background .2s ease}
+.vc-best:hover{background:#C93C20;transform:translateY(-1px)}
+.vc-best span{display:inline-block;transition:transform .2s ease}
+.vc-best:hover span{transform:translateY(2px)}
 .vletter.vc-seq .vc-best{opacity:0;transition:opacity 500ms ease}
 .vletter.vc-done .vc-best{opacity:1}
 /* about: the one-line pitch */
@@ -2240,7 +2241,7 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
           <span class="vc-lb">{{ vcLabel }}</span>
         </button>
         <p class="vc-line" aria-live="polite"><span ref="{{ vcLineRef }}"></span></p>
-        <a class="vc-best" href="analyser-agent.html">Start with my strongest work: <b>Analyser Agent</b> <span aria-hidden="true">→</span></a>
+        <a class="vc-best" href="#work" onClick="{{ toTrail }}">See my work <span aria-hidden="true">↓</span></a>
       </div>
     </article>
 
@@ -2543,7 +2544,7 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
             <svg width="190" height="150" viewBox="0 0 190 150"><path class="arr" d="M150 14 C 120 40, 70 30, 52 70 C 38 100, 60 122, 34 140"></path><path class="arr head" d="M22 128 L34 141 L48 130"></path></svg>
           </span>
         </h2>
-        <p class="ab-pitch">I'm a product designer focused on user research and AI. I've redesigned how testers check an AI's fixes at Testsigma, and designed a spa staff app that grew revenue 18% in testing. I'm looking for a product design role where I can do real user research on AI products.</p>
+        <p class="ab-pitch">I'm a product designer who asks a lot of questions, mostly about AI. I've helped QA testers trust a robot's fixes, and helped a spa run calmer (and earn 18% more). Next, I'd love a team where I get to talk to real users and design for AI. The rest of me lives in these windows.</p>
       </div>
     </div>
 
