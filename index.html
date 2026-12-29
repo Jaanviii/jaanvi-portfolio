@@ -2149,6 +2149,44 @@ html.book-open .trail-ui.zz-idle{visibility:visible !important}
 
 /* trail stop label: year + project type */
 html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !important;font:500 11px/1.4 "IBM Plex Mono",ui-monospace,monospace !important;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft) !important}
+
+/* TRAIL SHEET (desktop): the notebook becomes one clean sheet, like a portfolio page.
+   Words on the left, the real screen big on the right on soft coloured paper.
+   Same content, same buttons, same trail. Phones are left exactly as they were. */
+@media (min-width: 641px){
+  .book{filter:drop-shadow(0 24px 40px rgba(15,35,20,.28)) drop-shadow(0 2px 6px rgba(15,35,20,.14))}
+  .book::after{display:none}
+  .book .board,.book .edge,.book .stack,.book .gutter,.book .turn,.book .ribbon,.book .folio{display:none !important}
+  .book .leaf{background:#FBF7EF !important;box-shadow:none !important}
+  .book .leaf::before,.book .leaf::after,.book .leaf.pj::before{display:none !important}
+  .book .leaf.l{border-radius:20px 0 0 20px}
+  .book .leaf.r{border-radius:0 20px 20px 0}
+  /* project stops: words left, screen right */
+  .book .leaf.r.pj{left:0;right:auto;width:42%;z-index:2;border-radius:20px 0 0 20px;padding:34px 34px 70px 40px !important}
+  .book .leaf.l.pj{left:41.5%;right:0;width:auto !important;border-radius:0 20px 20px 0;padding:18px 18px 18px 0 !important}
+  .book .leaf.l.pj .swap{height:100%;display:flex;flex-direction:column}
+  .book .leaf.l.pj .runhead{display:none}
+  /* the screen, on soft coloured paper */
+  .book .leaf.l.pj .plate{flex:1 1 auto;display:flex;align-items:center;justify-content:center;margin-top:0 !important;rotate:0deg !important;border-radius:14px !important;padding:26px 24px !important;
+    background:color-mix(in srgb,var(--pc) 20%,#FBF2E8) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E") !important;box-shadow:none !important}
+  .book .leaf.l.pj .plate::before,.book .leaf.l.pj .plate::after{display:none !important}
+  .book .leaf.l.pj .plate img,.book .leaf.l.pj .plate video{border-radius:8px !important;box-shadow:0 1px 2px rgba(60,30,15,.12),0 10px 26px rgba(60,30,15,.18)}
+  .book .leaf.l.pj .plate:hover{transform:translateY(-2px) !important}
+  .book .leaf.l.pj .swap > p.serif{font:italic 400 13px/1.45 "Newsreader",Georgia,serif !important;color:#7A7066 !important;rotate:0deg;padding-left:4px;margin-top:10px !important}
+  /* the words: printed, not handwritten */
+  .book .leaf.r.pj .runhead{font:500 10.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;color:#8A8076}
+  .book .leaf.r.pj .runhead span:first-child{color:var(--tomato)}
+  .book .leaf.r.pj .swap > h2{font:500 34px/1.06 "Newsreader",Georgia,serif !important;letter-spacing:-.015em !important;color:#2B2520 !important;margin-top:10px !important}
+  .book .leaf.r.pj .swap > p.serif{font:italic 400 18px/1.35 "Newsreader",Georgia,serif !important;color:#6B625A !important;text-decoration:none !important;margin-top:6px !important}
+  .book .leaf.r.pj .swap > p:not(.serif):not(.st-meta){font:400 15px/1.6 "Instrument Sans",sans-serif !important;color:#4A433D !important;margin-top:14px !important}
+  .book .leaf.r.pj .facts li b{font:500 14px/1.3 "Instrument Sans",sans-serif !important;color:#2B2520}
+  .book .leaf.r.pj .facts li i{border-bottom:1px dotted rgba(107,98,90,.4)}
+  .book .leaf.r.pj > div[style*="bottom: 12px"]{left:40px !important;right:34px !important;bottom:22px !important;padding-top:12px;border-top:1px solid rgba(43,37,32,.1)}
+  .book .leaf.r.pj .pnav{font:500 13px "Instrument Sans",sans-serif !important;color:#6B625A}
+  .book .leaf.r.pj .pnav:not([disabled]):hover{color:var(--tomato)}
+  /* contents page in the same clean style */
+  .book .leaf .toc-list .t{font-family:"Newsreader",Georgia,serif}
+}
 </style>
 </helmet>
 
