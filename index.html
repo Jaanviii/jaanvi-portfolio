@@ -2217,6 +2217,33 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 }
 @media (max-width: 640px){.st-index{display:none}}
 .st-co{display:none}
+
+/* ABOUT, part 1: one strong line on the left, a clean paper sheet on the right,
+   a film strip of photos tucked behind it that slides out on hover */
+.ab-state{margin:34px 0 0 !important;max-width:420px;font:400 26px/1.25 "Newsreader",Georgia,serif;color:#FFFBF2}
+.ab-state i{color:#F3D98B}
+.ab-wrap{position:relative;justify-self:end;align-self:center;width:100%;max-width:500px;margin-right:56px}
+.ab-strip{position:absolute;z-index:0;right:-48px;top:34px;width:92px;display:flex;flex-direction:column;gap:8px;padding:12px 9px;box-sizing:border-box;border-radius:4px;background:#1E1915;
+  background-image:radial-gradient(circle,#4a403a 2.2px,transparent 2.6px),radial-gradient(circle,#4a403a 2.2px,transparent 2.6px);background-size:8px 12px;background-position:2px 2px,calc(100% - 2px) 2px;background-repeat:repeat-y;
+  rotate:4deg;transition:transform .5s cubic-bezier(.2,.8,.3,1);box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.ab-strip img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px;filter:saturate(.9)}
+.ab-wrap:hover .ab-strip{transform:translateX(26px) rotate(2deg)}
+.ab-sheet{position:relative;z-index:1;rotate:-1deg;padding:28px 32px 26px;border-radius:4px;background:#FBF7EF;color:#2B2520;box-shadow:0 1px 2px rgba(0,0,0,.12),0 24px 50px rgba(0,0,0,.3)}
+.ab-sheet h3{margin:0;font:italic 400 32px/1 "Newsreader",Georgia,serif;color:#2B2520}
+.ab-k{margin:20px 0 6px;font:500 10.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#8A8076}
+.ab-bio{margin:0;font:400 15px/1.55 "Instrument Sans",sans-serif;color:#2B2520}
+.ab-rows{margin:0;padding:0;list-style:none}
+.ab-rows li{display:grid;grid-template-columns:1fr auto;column-gap:12px;padding:7px 0;border-bottom:1px solid rgba(43,37,32,.09)}
+.ab-rows li:last-child{border-bottom:0}
+.ab-rows b{font:500 14px/1.3 "Instrument Sans",sans-serif}
+.ab-rows span{grid-column:1;font:400 13px/1.35 "Instrument Sans",sans-serif;color:#6B625A}
+.ab-rows em{grid-column:2;grid-row:1;font:400 12px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;color:#8A8076}
+.ab-tools{margin:0;font:400 14px/1.6 "Instrument Sans",sans-serif;color:#2B2520}
+.ab-cv{display:inline-block;margin-top:18px;font:500 14px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px}
+.ab-cv:hover{color:var(--tomato)}
+@media (max-width:900px){.ab-wrap{justify-self:stretch;max-width:none;margin:28px 52px 0 0}}
+@media (max-width:640px){.ab-state{font-size:21px}.ab-sheet{padding:22px 20px;rotate:0deg}.ab-strip{right:-40px;width:72px}.ab-wrap{margin-right:40px}}
+@media (prefers-reduced-motion:reduce){.ab-strip{transition:none}}
 </style>
 </helmet>
 
@@ -2541,55 +2568,32 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
       <header class="tlog-head">
         <p class="tlog-eye">About me</p>
         <h2>My trail <i>so far</i></h2>
+        <p class="ab-state">I design the moments where humans and AI make decisions <i>together.</i></p>
         <p class="tlog-lede">From Meerut. Trained in textiles at NIFT, now designing AI tools. Open to product design roles.</p>
-        <div class="mfolders" role="tablist" aria-label="Also me">
-          <button class="fold fd-me {{ fdMe }}" type="button" role="tab" aria-selected="{{ mfMeOn }}" onClick="{{ mfPickMe }}"><span class="fd-back"></span><span class="fd-peek"><img class="pk-ph" src="{{ mePhoto }}" alt=""></span><span class="fd-front"><b>Also me</b><small>who I am</small></span></button>
-          <button class="fold fd-music {{ fdMusic }}" type="button" role="tab" aria-selected="{{ mfMusicOn }}" onClick="{{ mfPickMusic }}"><span class="fd-back"></span><span class="fd-peek"><span class="pk-vinyl"><i></i></span></span><span class="fd-front"><b>Playlist</b><small>1,200 songs</small></span></button>
-          <button class="fold fd-fashion {{ fdFashion }}" type="button" role="tab" aria-selected="{{ mfFashionOn }}" onClick="{{ mfPickFashion }}"><span class="fd-back"></span><span class="fd-peek"><span class="pk-sheet"><i></i><i></i><i></i></span><img class="pk-obj" src="./assets/8ca02cadd53484c892e3a0a399b811e4.png" alt=""></span><span class="fd-front"><b>Fashion</b><small>an essay</small></span></button>
-          <button class="fold fd-sketch {{ fdSketch }}" type="button" role="tab" aria-selected="{{ mfSketchOn }}" onClick="{{ mfPickSketch }}"><span class="fd-back"></span><span class="fd-peek"><img class="pk-ph" src="./assets/bfa502176598f4f31f37a5352840304a.jpg" alt=""></span><span class="fd-front"><b>Sketches</b><small>since I was a kid</small></span></button>
-        </div>
-        <div class="mfpanel {{ mfKey }}" key="{{ mfKey }}" role="tabpanel"><p class="mfp-tab">{{ mfName }}</p>
-          <sc-if value="{{ mfIsMe }}" hint-placeholder-val="{{ true }}">
-            <div class="mfp-me">
-              <figure class="mf-photo"><img src="{{ mePhoto }}" alt="Jaanvi"><figcaption>png. 00 · that's me</figcaption></figure>
-              <div class="mf-aboutcol"><p class="mf-about">I need to know why before I can work on what. That is how I design: I work out the system underneath first, then make it simple enough for someone to trust.</p><p class="mf-about">Away from screens, I make things by hand, the way I have since I was a kid cutting up coloured paper. I redo rooms and then buy plates to match, save far too many pins, and get walked every day by a stubborn beagle and a small shih tzu who follows me everywhere.</p>
-              <ul class="mf-notes"><li><small>png. 01</small>into fashion, writes about it too</li><li><small>png. 02</small>loves hills, can’t do cold, so beaches win</li><li><small>png. 03</small>a moodboard for everything</li></ul></div>
-            </div>
-          </sc-if>
-          <sc-if value="{{ mfIsMusic }}" hint-placeholder-val="{{ false }}">
-            <p class="mf-k">On repeat</p><p class="mf-big">Sweet Disposition, by The Temper Trap</p>
-            <p class="mf-p">A favourite, in its acoustic version. Everything else lives in a playlist called “I cannot deny life is overwhelming”: over 1,200 songs and counting.</p>
-            <div class="sp-frame"><iframe title="Sweet Disposition (acoustic) by The Temper Trap on Spotify" src="https://open.spotify.com/embed/track/6qmVnchBe8sUqCrxSjlgD6?utm_source=generator" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div><p class="sp-btns"><a class="sp-btn alt" href="https://open.spotify.com/playlist/6Vx3GR84ppEk9ryF5GnS1o" target="_blank" rel="noopener"><svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1DB954"></circle><path d="M6.2 9.3c3.9-1.2 8.3-.8 11.7 1.2M6.8 12.6c3.2-.9 6.9-.6 9.7 1M7.4 15.7c2.6-.7 5.4-.5 7.6.8" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path></svg>Open the playlist</a></p>
-          </sc-if>
-          <sc-if value="{{ mfIsSketch }}" hint-placeholder-val="{{ false }}">
-            <p class="mf-k">I draw, and always have</p><p class="mf-big">Making things since I was a kid</p>
-            <p class="mf-p">Long before screens, I was sketching. I have always been the one making things by hand, and I still draw in ink.</p>
-            <div class="mf-sketches" aria-label="My drawings, scroll sideways"><figure><img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="A drawing of mine: ink, on paper" loading="lazy"><figcaption>ink, on paper</figcaption></figure><figure><img src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" alt="A drawing of mine: ink, again" loading="lazy"><figcaption>ink, again</figcaption></figure><figure><img src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" alt="A drawing of mine: fruit, in colour pencil" loading="lazy"><figcaption>fruit, in colour pencil</figcaption></figure><figure><img src="./assets/bfa502176598f4f31f37a5352840304a.jpg" alt="A drawing of mine: a rose" loading="lazy"><figcaption>a rose</figcaption></figure><figure><img src="./assets/541ddbf43ea7b2db4b00d9a1c2a54865.jpg" alt="A drawing of mine: an eye, in pencil" loading="lazy"><figcaption>an eye, in pencil</figcaption></figure><figure><img src="./assets/572ffceaaa3f3e4d377318c32ae99962.jpg" alt="A drawing of mine: lips, in colour pencil" loading="lazy"><figcaption>lips, in colour pencil</figcaption></figure><figure><img src="./assets/bc7d925d22f32218ce524bd75db18922.jpg" alt="A drawing of mine: an owl, in ink" loading="lazy"><figcaption>an owl, in ink</figcaption></figure><figure><img src="./assets/7287c6899b3a3bdfcfb273c8ce5f79a4.jpg" alt="A drawing of mine: a face, in pencil" loading="lazy"><figcaption>a face, in pencil</figcaption></figure></div><p class="mf-swipe">scroll sideways for more →</p>
-          </sc-if>
-          <sc-if value="{{ mfIsFashion }}" hint-placeholder-val="{{ false }}">
-            <p class="mf-k">Into fashion, and writes about it</p><p class="mf-big">The clothes we want vs. the clothes we're allowed to wear</p>
-            <p class="mf-p">What happens when Pinterest fashion meets a smaller Indian city? An essay on modest dressing, personal style, and how much real choice women get over what they wear.</p>
-            <p class="sp-btns"><a class="sp-btn alt" href="https://cherrywarrior.substack.com/p/the-clothes-we-want-vs-the-clothes" target="_blank" rel="noopener"><svg class="sp-logo" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#E8B530" style="fill:#E8B530"></circle><path d="M7.5 7.5h9M7.5 10.5h9M7.5 13.5v4l4.5-2.4 4.5 2.4v-4z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path></svg>Read the essay</a></p>
-          </sc-if>
-        </div>
       </header>
-      <div class="tlog-grid">
-        <div class="tcard where">
-          <h4>Where I've been</h4>
-          <ol class="tthread">
-            <li><b>Testsigma</b><span>Product designer · AI + QA tools</span><em>latest</em></li>
-            <li><b>Crossbo</b><span>Product designer · hospitality ops</span></li>
-            <li><b>Amplicomm / Truflo</b><span>Product design trainee</span></li>
-            <li><b>Stimuler · Pepper Square · Jewellers.live</b><span>Internships</span></li>
-            <li><b>NIFT Hyderabad</b><span>B.Des, Textiles and Communication Design</span><em>start</em></li>
-          </ol>
+      <div class="ab-wrap">
+        <div class="ab-strip" aria-hidden="true">
+          <img src="{{ mePhoto }}" alt="">
+          <img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="">
+          <img src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" alt="">
+          <img src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" alt="">
         </div>
-        <div class="tcol">
-          <div class="tcard">
-            <h4>What I work with</h4>
-            <div class="ttools"><i>UX research</i><i>Information architecture</i><i>Interaction design</i><i>AI product design</i><i>Prototyping</i><i>Figma</i></div>
-          </div>
-        </div>
+        <article class="ab-sheet">
+          <h3>About</h3>
+          <p class="ab-k">Bio</p>
+          <p class="ab-bio">I need to know why before I can work on what. I work out the system underneath first, then make it simple enough for someone to trust.</p>
+          <p class="ab-k">Where I've been</p>
+          <ul class="ab-rows">
+            <li><b>Product designer</b><span>Testsigma</span><em>2026</em></li>
+            <li><b>Product designer</b><span>Crossbo</span><em>2025</em></li>
+            <li><b>Product design trainee</b><span>Truflo</span><em>2024–25</em></li>
+            <li><b>Design and research intern</b><span>Stimuler · Pepper Square · Jewellers.live</span><em>2023–24</em></li>
+            <li><b>B.Des, Textiles and Communication Design</b><span>NIFT Hyderabad</span><em>2018–22</em></li>
+          </ul>
+          <p class="ab-k">What I work with</p>
+          <p class="ab-tools">UX research · Information architecture · Interaction design · AI product design · Prototyping · Figma</p>
+          <a class="ab-cv" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Full resume ↗</a>
+        </article>
       </div>
       <a class="tlog-next" href="#about" onClick="{{ toCarry }}">What I carry ↓</a>
     </div>
