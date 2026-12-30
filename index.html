@@ -2685,7 +2685,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
       <div class="glass capsule">
         <a class="gbtn" href="#work" onClick="{{ toTrail }}">Work</a>
         <a class="gbtn" href="#personal" onClick="{{ toPersonal }}">Side quests</a>
-        <a class="gbtn" href="#log" onClick="{{ toAbout }}">About</a>
+        <a class="gbtn" href="#about" onClick="{{ toAbout }}">About</a>
         <a class="gbtn" href="#contact" onClick="{{ toContact }}">Contact</a>
         <a class="gbtn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
@@ -2701,7 +2701,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
       <a href="#top" onClick="{{ mHome }}"><span>Home</span><i>Back to the top</i></a>
       <a href="#work" onClick="{{ mWork }}"><span>Work</span><i>Three stops down one hill</i></a>
       <a href="#personal" onClick="{{ mProjects }}"><span>Side quests</span><i>Off the trail</i></a>
-      <a href="#log" onClick="{{ mAbout }}"><span>About</span><i>My trail so far</i></a>
+      <a href="#about" onClick="{{ mAbout }}"><span>About</span><i>What I carry</i></a>
       <a href="#contact" onClick="{{ mContact }}"><span>Contact</span><i>The canteen</i></a>
     </div>
 
@@ -2955,43 +2955,9 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
     </div>
   </section>
 
-  <!-- MY TRAIL SO FAR: about me opens here. The places I've worked, sewn onto one thread. -->
-  <section class="tlog sec" id="log" style="margin-top: -360px">
-    <svg class="seam" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 12"><path d="M0 6 H1000" style="stroke: #F3D98B"></path></svg>
-    <div class="dim" aria-hidden="true"></div>
-    <img class="tlog-bg" src="{{ trailImg }}" alt="">
-    <div class="tlog-shade" aria-hidden="true"></div>
-    <div class="tlog-inner">
-      <header class="tlog-head">
-        <p class="tlog-eye">About me</p>
-        <h2>My trail <i>so far</i></h2>
-        <p class="ab-state">I design the moments where humans and AI make decisions <i>together.</i></p>
-        <p class="tlog-lede">From Meerut. Studied design at NIFT, now designing AI tools. Open to product design roles.</p>
-      </header>
-      <div class="ab-wrap">
-        <div class="ab-strip" aria-hidden="true">
-          <img src="{{ mePhoto }}" alt="">
-          <img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="">
-          <img src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" alt="">
-          <img src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" alt="">
-        </div>
-        <article class="ab-sheet">
-          <h3>About</h3>
-          <p class="ab-k">Bio</p>
-          <p class="ab-bio">I need to know why before I can work on what. I work out the system underneath first, then make it simple enough for someone to trust.</p>
-          <p class="ab-k">What I work with</p>
-          <p class="ab-tools">UX research · Information architecture · Interaction design · AI product design · Prototyping · Figma</p>
-          <p class="ab-k">Off the clock</p>
-          <p class="ab-bio">I sketch and paint, write about fashion, travel, and take far too many pictures. <a class="ab-link inl" href="#pwheel" data-pw="0">See the rest of me ↓</a></p>
-          <a class="ab-cv" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Full resume ↗</a>
-        </article>
-      </div>
-      <a class="tlog-next" href="#about" onClick="{{ toCarry }}">What I carry ↓</a>
-    </div>
-  </section>
 
   <!-- ABOUT: what I carry. Real objects, knolled and numbered. Drag them around; click one to open its story. -->
-  <section class="carry sec" id="about" ref="{{ carryRef }}" style="margin-top: -300px">
+  <section class="carry sec" id="about" ref="{{ carryRef }}" style="margin-top: -360px">
     <svg class="seam" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 12" style="top: 22px"><path d="M0 6 H1000" style="stroke: #F3D98B"></path></svg>
     <div class="dim" aria-hidden="true"></div>
 
@@ -3125,7 +3091,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <canvas class="cc-art" aria-hidden="true"></canvas>
             <p class="cc-title">The Trail Club</p>
             <p class="cc-kind">member card · no. 0042 · {{ today }}</p>
-            <span class="cc-yr">2026</span>
+            <span class="cc-yr">2027</span>
             <p class="cc-note">Dear you, thanks for walking the whole trail with me. Doodle on this card, sign it, tick what you’d like on the slip, and I’ll write back over chai.</p>
             <p class="cc-from">Jaanvi</p>
             <label class="cc-sign"><span>signed,</span><input class="mc-input cc-input" type="text" placeholder="your name" maxlength="28" onInput="{{ nameInput }}"></label>
@@ -3171,7 +3137,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
-    <div class="cs-foot"><div class="cf-in"><p class="cf-k">End of the trail</p><p class="cf-line">I design the moments where humans and AI make decisions together.</p><div class="cf-links"><a href="mailto:jaanvi.gulati@outlook.com">Email me</a><a href="https://www.linkedin.com/in/jaanvigulati" target="_blank" rel="noopener">LinkedIn</a><a href="https://cherrywarrior.substack.com" target="_blank" rel="noopener">Substack</a><a href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a><button type="button" class="cf-top">Back to top ↑</button></div></div><p class="cf-credit">Bangalore, India · made with love and an AI friend, 2026</p></div>
+    <div class="cs-foot"><div class="cf-in"><p class="cf-k">End of the trail</p><p class="cf-line">I design the moments where humans and AI make decisions together.</p><div class="cf-links"><a href="mailto:jaanvi.gulati@outlook.com">Email me</a><a href="https://www.linkedin.com/in/jaanvigulati" target="_blank" rel="noopener">LinkedIn</a><a href="https://cherrywarrior.substack.com" target="_blank" rel="noopener">Substack</a><a href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a><button type="button" class="cf-top">Back to top ↑</button></div></div><p class="cf-credit">Bangalore, India · made with love and an AI friend, 2027</p></div>
   </footer>
 </div>
 </sc-if>
@@ -4265,7 +4231,7 @@ class Component extends DCLogic {
   initMobileFx(work) {
     if (!this.narrow || typeof window === 'undefined') return;
     const reduce = this.reduce;
-    const stack = [document.querySelector('.journey'), work, document.getElementById('personal'), document.getElementById('log'), document.getElementById('about')].filter(Boolean);
+    const stack = [document.querySelector('.journey'), work, document.getElementById('personal'), document.getElementById('about')].filter(Boolean);
     const pin = () => { const vh = window.innerHeight || 800; stack.forEach((el) => { el.style.top = Math.min(0, vh - el.offsetHeight) + 'px'; }); };
     pin(); window.addEventListener('resize', pin); if (window.ResizeObserver) { const ro = new ResizeObserver(pin); stack.forEach((el) => ro.observe(el)); }
     const cards = [...work.querySelectorAll('.mw-card')];
@@ -4335,7 +4301,7 @@ class Component extends DCLogic {
     this.fitDesk(); this.fitBook();
     if (this.narrow) return;                                        // phones: plain scrolling, nothing moves per frame
     const H = window.innerHeight || 900;
-    if (!this.secs) { const l = (this.narrow ? ['mwork', 'personal', 'log', 'about'] : ['personal', 'log', 'about']).map((id) => document.getElementById(id)); if (l.some((x) => !x)) return; this.secs = l; }
+    if (!this.secs) { const l = (this.narrow ? ['mwork', 'personal', 'about'] : ['personal', 'about']).map((id) => document.getElementById(id)); if (l.some((x) => !x)) return; this.secs = l; }
     if (this.nav) this.nav.classList.toggle('solid', this.secs[0].getBoundingClientRect().top < 90);
     const prev = [this.stageDim].concat(this.secs.slice(0, -1).map((x) => x.querySelector(':scope > .dim')));
     this.secs.forEach((el, i) => {
@@ -4739,7 +4705,7 @@ class Component extends DCLogic {
       heroLeave: () => { this.cursor.inside = false; },
       toTrail: (e) => { e.preventDefault(); this.scrollToTrail(); },
       toPersonal: (e) => { e.preventDefault(); this.scrollToId('personal'); },
-      toAbout: (e) => { e.preventDefault(); this.scrollToId('log'); },
+      toAbout: (e) => { e.preventDefault(); this.scrollToId('about'); },
       toCarry: (e) => { e.preventDefault(); this.scrollToId('about'); },
       today: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
       todayShort: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit' }),
@@ -4786,7 +4752,7 @@ class Component extends DCLogic {
       },
       mWork: (e) => { e.preventDefault(); this.setState({ menu: false }); this.scrollToTrail(); },
       mProjects: (e) => { e.preventDefault(); this.setState({ menu: false }); this.scrollToId('personal'); },
-      mAbout: (e) => { e.preventDefault(); this.setState({ menu: false }); this.scrollToId('log'); },
+      mAbout: (e) => { e.preventDefault(); this.setState({ menu: false }); this.scrollToId('about'); },
       mContact: (e) => { e.preventDefault(); this.setState({ menu: false }); this.scrollToId('contact'); },
       toTop: (e) => { e.preventDefault(); this.stopAuto(); this.goP(0); },
       soundPressed: s.sound ? 'true' : 'false',
@@ -4970,7 +4936,7 @@ class Component extends DCLogic {
       tocTabSmall: s.toc || s.autoToc ? 'you are here' : 'see all', tocTabAria: s.toc || s.autoToc ? 'Contents: all stops (open)' : 'Open the contents: all stops',
       openToc: () => { this.stopAuto(); this.setState({ toc: true }); },
       tocItems: P.map((p, i) => ({ n: i + 1, title: p.title, kicker: p.kicker, pg: 12 + i * 14, click: () => { this.stopAuto(); this.setState({ toc: false }); this.go(i); } }))
-        .concat([{ n: '·', title: 'Off the trail', kicker: 'Personal projects', pg: 54, click: () => this.scrollToId('personal') }, { n: '·', title: 'My trail so far', kicker: 'About me', pg: 58, click: () => this.scrollToId('log') }, { n: '·', title: 'What I carry', kicker: 'About me', pg: 63, click: () => this.scrollToId('about') }]),
+        .concat([{ n: '·', title: 'Off the trail', kicker: 'Personal projects', pg: 54, click: () => this.scrollToId('personal') }, { n: '·', title: 'What I carry', kicker: 'About me', pg: 63, click: () => this.scrollToId('about') }]),
       stopIndex: P.map((p, i) => ({ n: '0' + (i + 1), title: i === 2 ? 'Spa booking' : p.title, on: s.active === i ? 'on' : '', click: () => { this.stopAuto(); this.go(i); } })),
       prevDisabled: s.active === 0, nextDisabled: s.active === 2,
       prev: () => { this.stopAuto(); this.go(s.active - 1); },
