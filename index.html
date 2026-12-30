@@ -2318,6 +2318,16 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   .pw-foot{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){.pw-disc,.pw-img{transition:none}}
+
+/* draw on your member card (after Megan Yap's sticker cards): drag to doodle, a tap still flips it */
+.mc-draw{position:absolute;inset:0;z-index:1;width:100%;height:100%;border-radius:inherit;touch-action:none;cursor:crosshair}
+.mc-front > :not(.mc-draw){position:relative;z-index:2;pointer-events:none}
+.mc-front .mc-input{pointer-events:auto}
+.mc-front .mc-crest{position:relative}
+.mc-clear{position:relative;z-index:4;display:block;margin:10px auto 0;padding:2px 4px;border:0;background:none;cursor:pointer;font:italic 400 14px "Newsreader",Georgia,serif;color:inherit;text-decoration:underline;text-underline-offset:3px;opacity:.75}
+.mc-clear[hidden]{display:none}
+.mc-front .mc-flip{left:18px;text-align:right;white-space:nowrap}
+.mc-clear:hover{opacity:1;color:var(--tomato)}
 </style>
 </helmet>
 
@@ -2796,6 +2806,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <div class="mx-cardwrap"><div class="mx-cardmove">
         <div class="mcard {{ cardCls }}" role="button" tabindex="0" aria-label="Membership card, click to flip" onClick="{{ flipCard }}">
           <div class="mc-face mc-front">
+            <canvas class="mc-draw" aria-label="Doodle on your card" role="img"></canvas>
             <div class="mc-crest" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M14 6 V66" stroke="#F3D98B" stroke-width="2.4" stroke-linecap="round"></path><path d="M15 8 C 26 4, 34 14, 50 10 L 46 24 L 52 36 C 36 40, 28 30, 15 34 Z" fill="#E24A2B"></path><path d="M15 8 C 26 4, 34 14, 50 10 L 46 24 L 52 36 C 36 40, 28 30, 15 34 Z" fill="none" stroke="#FBF6EA" stroke-width="1.2" stroke-dasharray="3 2.4"></path></svg></div>
             <div class="mc-body">
               <p class="mc-club">The Trail Club</p>
@@ -2803,7 +2814,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
               <label class="mc-row"><span>Name</span><input class="mc-input" type="text" placeholder="write your name" maxlength="28" onInput="{{ nameInput }}" onClick="{{ stopFlip }}" onKeyDown="{{ stopKey }}"></label>
               <p class="mc-row"><span>Joined</span><b>{{ today }}</b></p>
             </div>
-            <p class="mc-flip">tap to flip ↻</p>
+            <p class="mc-flip"><span class="mc-hint">doodle on me ✎ · </span>tap to flip ↻</p>
           </div>
           <div class="mc-face mc-back">
             <p class="mc-club">Good for one honest conversation</p>
@@ -2812,6 +2823,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           </div>
         </div>
 
+        <button type="button" class="mc-clear" hidden>Clear drawing</button>
         </div></div>
         <div class="mx-body">
           <span class="mx-slot top" aria-hidden="true"></span>
@@ -4745,6 +4757,30 @@ class Component extends DCLogic {
     go(0);
   }
   setInterval(()=>{ const r=document.getElementById('pwheel'); if(r&&!r.dataset.on) setup(); },400);
+})();
+</script>
+
+<script>
+/* member card doodles */
+(function(){
+  function setup(){
+    const card=document.querySelector('.mcard'), cv=card&&card.querySelector('.mc-draw'); if(!cv||cv.dataset.on) return; cv.dataset.on='1';
+    const clr=document.querySelector('.mc-clear'), ctx=cv.getContext('2d'); let strokes=[], drew=false, down=false, last=null;
+    const fit=()=>{ const r=window.devicePixelRatio||1, w=cv.offsetWidth, h=cv.offsetHeight; if(!w||!h) return; cv.width=w*r; cv.height=h*r; ctx.setTransform(r,0,0,r,0,0); redraw(); };
+    const pen=()=>{ ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=3; ctx.strokeStyle='#FFFDF8'; ctx.shadowColor='rgba(60,20,30,.28)'; ctx.shadowBlur=1.5; };
+    const redraw=()=>{ ctx.clearRect(0,0,cv.width,cv.height); pen(); strokes.forEach(st=>{ ctx.beginPath(); st.forEach((p,i)=>i?ctx.lineTo(p[0]*cv.offsetWidth,p[1]*cv.offsetHeight):ctx.moveTo(p[0]*cv.offsetWidth,p[1]*cv.offsetHeight)); if(st.length===1) ctx.lineTo(st[0][0]*cv.offsetWidth+.1,st[0][1]*cv.offsetHeight); ctx.stroke(); }); };
+    const pt=(e)=>[e.offsetX/cv.offsetWidth, e.offsetY/cv.offsetHeight];
+    cv.addEventListener('pointerdown',e=>{ if(card.classList.contains('flipped')) return; down=true; drew=false; last=[e.clientX,e.clientY]; strokes.push([pt(e)]); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',e=>{ if(!down) return; if(!drew&&Math.hypot(e.clientX-last[0],e.clientY-last[1])>4) drew=true; if(!drew) return;
+      const st=strokes[strokes.length-1], a=st[st.length-1], b=pt(e); st.push(b); pen(); ctx.beginPath(); ctx.moveTo(a[0]*cv.offsetWidth,a[1]*cv.offsetHeight); ctx.lineTo(b[0]*cv.offsetWidth,b[1]*cv.offsetHeight); ctx.stroke(); });
+    const up=()=>{ if(!down) return; down=false; if(!drew){ strokes.pop(); } else { clr.hidden=false; } };
+    cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    // a doodle is not a tap: don't flip the card after drawing
+    card.addEventListener('click',e=>{ if(drew){ e.stopPropagation(); e.preventDefault(); drew=false; } },true);
+    clr.addEventListener('click',()=>{ strokes=[]; redraw(); clr.hidden=true; });
+    new ResizeObserver(fit).observe(cv); fit();
+  }
+  setInterval(setup,500);
 })();
 </script>
 </body>
