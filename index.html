@@ -13,7 +13,7 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&amp;family=Playfair+Display:wght@600;700&amp;family=Sacramento&amp;family=Inter+Tight:wght@600;700&amp;family=Pixelify+Sans:wght@600&amp;family=Anton&amp;family=Homemade+Apple&amp;family=Gochi+Hand&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&amp;family=Instrument+Sans:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500;600&amp;family=Playfair+Display:wght@600;700&amp;family=Sacramento&amp;family=Inter+Tight:wght@600;700&amp;family=Pixelify+Sans:wght@600&amp;family=Anton&amp;family=Homemade+Apple&amp;family=Gochi+Hand&amp;family=Cabin+Sketch:wght@400;700&amp;display=swap">
 <style>
 :root{--cream:#FBF7EF;--page:#FAF5EA;--ink:#2B2520;--ink-soft:#6B625A;--tomato:#E24A2B;--butter:#F2DE86;--cloth:#2F4A36;--cloth-dark:#223829;--foil:#E9D49B}
 body{margin:0;background:#1C2416}
@@ -2456,6 +2456,64 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 
 
 
+/* CANTEEN v3: white page, a crayon member card like a handmade birthday card, and a line of words that ends in the links */
+#contact.talk.denim{background:#FFFFFF !important;background-image:none !important;color:#2B2520}
+#contact .topstitch{display:none}
+#contact .canteen.cn2{display:block !important;height:auto;max-width:1120px;padding:110px 56px 120px !important}
+#contact .cn3-head{text-align:center;max-width:none}
+#contact .cn-eye{color:var(--tomato)}
+#contact .cn-h{color:#2B2520}#contact .cn-h i{color:var(--tomato)}
+#contact .cn-sub{color:#6E665E}
+#contact .cn3-row{display:grid;grid-template-columns:auto 360px;justify-content:center;gap:80px;align-items:start;margin-top:56px}
+#contact .talk-foot{color:#8A8076}#contact .talk-foot a{color:#2B2520;border-color:rgba(43,37,32,.3)}
+.cc{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cc-card{position:relative;width:min(360px,86vw);aspect-ratio:360/500;background:#FFF6E6;box-shadow:0 1px 2px rgba(60,40,20,.08),0 18px 40px -18px rgba(60,40,20,.28);rotate:-1.5deg}
+.cc-frame{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1E1B18;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
+.cc-frame path{vector-effect:non-scaling-stroke}
+.cc-art,.cc-draw{position:absolute;inset:0;width:100%;height:100%}
+.cc-draw{z-index:3;cursor:crosshair;touch-action:none}
+.cc-title{position:absolute;left:0;right:0;top:9%;margin:0;text-align:center;font:400 44px/1 "Cabin Sketch","Gochi Hand",cursive;color:#1E1B18;letter-spacing:.02em}
+.cc-kind{position:absolute;left:0;right:0;top:20%;margin:0;text-align:center;font:500 10.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;color:#8A8076}
+.cc-note{position:absolute;left:14%;right:14%;top:63%;margin:0;text-align:center;font:400 13px/1.55 "Instrument Sans",sans-serif;color:#2B2520}
+.cc-from{position:absolute;right:14%;top:79.5%;margin:0;font:600 22px "Caveat",cursive;color:#2B2520}
+.cc-sign{position:absolute;left:14%;right:14%;bottom:8.5%;display:flex;align-items:baseline;gap:8px;border-bottom:1px dashed rgba(43,37,32,.35);padding-bottom:3px;z-index:4}
+.cc-sign span{font:italic 400 14px "Newsreader",serif;color:#8A8076}
+.cc-input.mc-input{flex:1;min-width:0;border:0;background:none;outline:none;font:600 21px "Caveat",cursive !important;color:#2B2520 !important;padding:0}
+.cc-input.mc-input::placeholder{color:#B5ADA3 !important;font-weight:500}
+.cc-box{display:flex;align-items:flex-end;gap:8px;height:58px}
+.cc-cray{position:relative;width:22px;height:46px;border:0;padding:0;background:none;cursor:pointer;transition:transform .2s}
+.cc-cray span{position:absolute;inset:0;background:var(--c);clip-path:polygon(28% 0,72% 0,100% 26%,100% 100%,0 100%,0 26%);border-radius:0 0 3px 3px;
+  background-image:linear-gradient(90deg,rgba(255,255,255,.28) 0 22%,transparent 22% 70%,rgba(0,0,0,.12) 70%),repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.18) 30px 32px,transparent 32px 38px)}
+.cc-cray:hover{transform:translateY(-4px)}.cc-cray.on{transform:translateY(-12px)}
+.cc-clear{align-self:center;margin-left:10px;background:none;border:0;padding:0;cursor:pointer;font:italic 400 15px "Newsreader",serif;color:#8A8076;text-decoration:underline;text-underline-offset:3px}
+.cc-hint{margin:0;font:italic 400 14px "Newsreader",serif;color:#A0968B}
+.cn3-row .cn-slip{width:100%;margin-top:30px}
+/* the line of words */
+.cw{position:relative;margin:96px auto 0;width:min(1000px,100%);aspect-ratio:1000/360}
+.cw-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#55552B;stroke-width:3;stroke-linecap:round}
+.cw-lines path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s ease;transition-delay:calc(var(--k) * .22s + .1s)}
+.cw.on .cw-lines path{stroke-dashoffset:0}
+.cw-w{position:absolute;translate:-50% -50%;padding:10px 16px;font:600 15px/1 "Instrument Sans",sans-serif;letter-spacing:.05em;white-space:nowrap;text-decoration:none;
+  opacity:0;scale:.6;transition:opacity .3s,scale .45s cubic-bezier(.3,1.6,.5,1),rotate .2s;transition-delay:calc(var(--k) * .22s)}
+.cw.on .cw-w{opacity:1;scale:1}
+.cw-y{background:#F6F0B4;color:#6E6A45}.cw-s{background:#B9D0E8;color:#2B3F57}.cw-b{background:#4A2E14;color:#FFF6E6}.cw-d{background:#8FA6C2;color:#fff}
+.cw-l{background:#4A2E14;color:#FFF6E6;cursor:pointer}
+.cw-l:hover{background:var(--tomato);color:#fff}
+.cw-w:hover{rotate:-3deg}
+.pf.night #contact.talk.denim{background:#0F1630 !important}
+.pf.night #contact .cn-h,.pf.night #contact .talk-foot a{color:#F4EFE6}.pf.night #contact .cn-sub{color:#B9C0D2}
+.pf.night .cw-lines{stroke:#C9C98E}
+@media (max-width:900px){
+  #contact .cn3-row{grid-template-columns:1fr;justify-items:center;gap:40px}
+  #contact .cn3-row .cn-slip{width:min(360px,100%);margin-top:0}
+}
+@media (max-width:640px){
+  #contact .canteen.cn2{padding:90px 18px 110px !important}
+  .cc-title{font-size:36px}.cc-note{font-size:12px;left:11%;right:11%}
+  .cw{aspect-ratio:360/640;margin-top:64px}
+  .cw-w{font-size:13px;padding:9px 13px}
+}
+@media (prefers-reduced-motion:reduce){.cw-w,.cw-lines path{transition:none}}
 /* HOW I GOT HERE: a Christmas tree stitched from green thread. Each place is an ornament with its name underneath. */
 .tl{max-width:1160px;margin:0 auto;padding:0 56px}
 .tl-eye{margin:0;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
@@ -2973,42 +3031,25 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   <footer class="talk denim" id="contact">
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
     <div class="canteen cn2" ref="{{ canteenRef }}">
-      <!-- the card printer: a slot at the top of the section; your member card prints out of it -->
-      <div class="cd {{ mxCls }}" ref="{{ machineRef }}">
-        <div class="cd-slot" aria-hidden="true"><span></span></div>
-        <p class="cd-status" aria-live="polite"><span class="s0">printing your member card…</span><span class="s1">here’s your card. pick a colour, doodle on it, sign it.</span></p>
-        <div class="cd-deck">
-          <div class="cd-side l" aria-hidden="false"><button type="button" class="cd-mini t-rose" data-t="rose" aria-label="Rose card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-sage" data-t="sage" aria-label="Sage card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-butter" data-t="butter" aria-label="Butter card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-plum" data-t="plum" aria-label="Plum card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-sky" data-t="sky" aria-label="Sky card"><span>The Trail Club</span></button></div>
-          <div class="cd-print"><div class="cd-move">
-        <div class="mcard {{ cardCls }}" role="button" tabindex="0" aria-label="Membership card, click to flip" onClick="{{ flipCard }}">
-          <div class="mc-face mc-front">
-            <canvas class="mc-draw" aria-label="Doodle on your card" role="img"></canvas>
-            <div class="mc-crest" aria-hidden="true"><svg viewBox="0 0 60 70"><path d="M14 6 V66" stroke="#F3D98B" stroke-width="2.4" stroke-linecap="round"></path><path d="M15 8 C 26 4, 34 14, 50 10 L 46 24 L 52 36 C 36 40, 28 30, 15 34 Z" fill="#E24A2B"></path><path d="M15 8 C 26 4, 34 14, 50 10 L 46 24 L 52 36 C 36 40, 28 30, 15 34 Z" fill="none" stroke="#FBF6EA" stroke-width="1.2" stroke-dasharray="3 2.4"></path></svg></div>
-            <div class="mc-body">
-              <p class="mc-club">The Trail Club</p>
-              <p class="mc-kind">member card · no. 0042</p>
-              <label class="mc-row"><span>Name</span><input class="mc-input" type="text" placeholder="write your name" maxlength="28" onInput="{{ nameInput }}" onClick="{{ stopFlip }}" onKeyDown="{{ stopKey }}"></label>
-              <p class="mc-row"><span>Joined</span><b>{{ today }}</b></p>
-            </div>
-            <p class="mc-flip"><span class="mc-hint">doodle on me ✎ · </span>tap to flip ↻</p>
-          </div>
-          <div class="mc-face mc-back">
-            <p class="mc-club">Good for one honest conversation</p>
-            <p class="mc-note">Your pass to the canteen. Tick what you’d like on the slip below and send it, and I’ll write back.</p>
-            <p class="mc-sign">Jaanvi <span>issuing member</span></p>
-          </div>
-        </div>
-          </div></div>
-          <div class="cd-side r" aria-hidden="false"></div>
-        </div>
-        <div class="cd-under"><div class="cd-ticks" role="group" aria-label="Card colour"><button type="button" class="cd-tick on" data-t="rose" aria-label="Rose"></button><button type="button" class="cd-tick" data-t="sage" aria-label="Sage"></button><button type="button" class="cd-tick" data-t="butter" aria-label="Butter"></button><button type="button" class="cd-tick" data-t="plum" aria-label="Plum"></button><button type="button" class="cd-tick" data-t="sky" aria-label="Sky"></button></div><button type="button" class="mc-clear" hidden>Clear drawing</button></div>
-      </div>
-
-      <div class="cn-row">
-        <div class="cn-intro">
+        <div class="cn-intro cn3-head">
           <p class="cn-eye">End of the trail</p>
           <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
-          <p class="cn-sub">Sign your member card, tick what you’re in the mood for, and I’ll write back.</p>
+          <p class="cn-sub">Doodle on your card, tick what you’re in the mood for, and I’ll write back.</p>
+        </div>
+      <div class="cn-row cn3-row">
+        <div class="cc">
+          <div class="cc-card">
+            <svg class="cc-frame" viewBox="0 0 360 500" preserveAspectRatio="none" aria-hidden="true"><path d="M40,14 H320 A26,26 0 0 0 346,40 V460 A26,26 0 0 0 320,486 H40 A26,26 0 0 0 14,460 V40 A26,26 0 0 0 40,14 Z"></path></svg>
+            <canvas class="cc-art" aria-hidden="true"></canvas>
+            <p class="cc-title">The Trail Club</p>
+            <p class="cc-kind">member card · no. 0042 · {{ today }}</p>
+            <p class="cc-note">Dear you, thanks for walking the whole trail with me. Doodle on this card, sign it, tick what you’d like on the slip, and I’ll write back over chai.</p>
+            <p class="cc-from">Jaanvi</p>
+            <label class="cc-sign"><span>signed,</span><input class="mc-input cc-input" type="text" placeholder="your name" maxlength="28" onInput="{{ nameInput }}"></label>
+            <canvas class="cc-draw" aria-label="Doodle on your card with crayons" role="img"></canvas>
+          </div>
+          <div class="cc-box" role="group" aria-label="Pick a crayon"><button type="button" class="cc-cray on" data-c="#D9342B" style="--c:#D9342B" aria-label="Red crayon"><span></span></button><button type="button" class="cc-cray" data-c="#2E9E4F" style="--c:#2E9E4F" aria-label="Green crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F2B705" style="--c:#F2B705" aria-label="Yellow crayon"><span></span></button><button type="button" class="cc-cray" data-c="#6C9BD8" style="--c:#6C9BD8" aria-label="Blue crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F28AB3" style="--c:#F28AB3" aria-label="Pink crayon"><span></span></button><button type="button" class="cc-clear" hidden>clear</button></div>
+          <p class="cc-hint">pick a crayon and draw on the card</p>
         </div>
         <div class="cn-slip">
         <div class="gcheck">
@@ -3032,10 +3073,9 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </div>
       </div>
 
-      <div class="ci-btns">
-        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
-        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
-        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <div class="cw" aria-label="Let's make something people can trust. Email me, LinkedIn, or my resume.">
+        <svg class="cw-lines" aria-hidden="true"></svg>
+        <span class="cw-w cw-y" data-d="70,205" data-m="70,40" style="--k:0">LET'S</span><span class="cw-w cw-s" data-d="200,105" data-m="230,105" style="--k:1">MAKE</span><span class="cw-w cw-b" data-d="345,250" data-m="110,180" style="--k:2">SOMETHING</span><span class="cw-w cw-y" data-d="495,115" data-m="255,255" style="--k:3">PEOPLE</span><span class="cw-w cw-s" data-d="600,265" data-m="95,330" style="--k:4">CAN</span><span class="cw-w cw-d" data-d="705,140" data-m="240,405" style="--k:5">TRUST</span><a class="cw-w cw-l" href="mailto:jaanvi.gulati@outlook.com" data-d="880,55" data-m="85,500" style="--k:6">EMAIL ME ↗</a><a class="cw-w cw-l" href="#" onClick="{{ noLink }}" title="link coming soon" data-d="915,185" data-m="270,525" style="--k:7">LINKEDIN ↗</a><a class="cw-w cw-l" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener" data-d="870,305" data-m="175,600" style="--k:8">RESUME ↗</a>
       </div>
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
@@ -4942,52 +4982,75 @@ class Component extends DCLogic {
 </script>
 
 <script>
-/* member card doodles */
+/* crayon member card: the chai cup draws itself in crayon, then visitors doodle with the crayon they pick */
 (function(){
+  function crayonSeg(ctx,a,b,col,w,rnd){ const d=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.ceil(d/1.2));
+    ctx.fillStyle=col;
+    for(let i=0;i<=n;i++){ const t=i/n, x=a[0]+(b[0]-a[0])*t, y=a[1]+(b[1]-a[1])*t;
+      for(let k=0;k<5;k++){ ctx.globalAlpha=.16+rnd()*.3; const ox=(rnd()-.5)*w, oy=(rnd()-.5)*w; ctx.fillRect(x+ox,y+oy,1+rnd()*1.3,1+rnd()*1.3); } }
+    ctx.globalAlpha=1; }
+  function rng(seed){ let x=seed||1; return ()=>{ x=(x*16807)%2147483647; return x/2147483647; }; }
+  // the cup, in card units (360 x 500)
+  const wob=(pts,amt,r)=>pts.map(p=>[p[0]+(r()-.5)*amt,p[1]+(r()-.5)*amt]);
+  function arc(cx,cy,rx,ry,a0,a1,n){ const o=[]; for(let i=0;i<=n;i++){ const t=a0+(a1-a0)*i/n; o.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)]); } return o; }
+  const R0=rng(11);
+  const ART=[
+    ['#6C9BD8',5,wob([[122,190],[128,262],[146,282],[214,282],[232,262],[238,190]],2.5,R0)],          // cup
+    ['#6C9BD8',5,wob(arc(180,190,58,9,0,Math.PI*2,26),2,R0)],                                          // rim
+    ['#6C9BD8',5,wob(arc(246,224,17,20,-Math.PI/2,Math.PI/2,12).map(p=>[p[0]-4,p[1]]),2,R0)],          // handle
+    ['#C98A4B',6,wob(arc(180,193,48,5,0,Math.PI,14),1.5,R0)],                                           // chai
+    ['#F28AB3',5,wob(arc(180,292,82,10,0,Math.PI,20),2,R0)],                                            // saucer
+    ['#F28AB3',5,wob(arc(180,292,82,10,Math.PI,Math.PI*2,20),2,R0)],
+    ['#B8B0A6',4,wob([[160,170],[152,155],[162,142],[154,128],[162,114]],1.5,R0)],                       // steam
+    ['#B8B0A6',4,wob([[186,170],[178,154],[190,140],[182,124],[190,108]],1.5,R0)],
+    ['#B8B0A6',4,wob([[210,170],[204,157],[212,145],[206,132]],1.5,R0)],
+    ['#D9342B',5,wob([[150,230],[158,222],[166,230],[158,242],[150,230]],1,R0)],                        // heart on the cup
+    ['#F2B705',4,wob([[92,140],[96,152],[108,154],[98,160],[100,172],[92,164],[82,170],[86,158],[78,150],[90,150],[92,140]],1,R0)], // stars
+    ['#F2B705',4,wob([[272,128],[275,136],[283,137],[277,141],[279,149],[272,145],[265,149],[267,141],[261,137],[269,136],[272,128]],1,R0)],
+    ['#2E9E4F',4,wob([[96,250],[104,242],[96,234],[104,226]],1,R0)],
+    ['#D9342B',4,wob([[262,250],[270,256],[278,250],[286,256]],1,R0)],
+  ];
   function setup(){
-    const card=document.querySelector('.mcard'), cv=card&&card.querySelector('.mc-draw'); if(!cv||cv.dataset.on) return; cv.dataset.on='1';
-    const clr=document.querySelector('.mc-clear'), ctx=cv.getContext('2d'); let strokes=[], drew=false, down=false, last=null;
-    const fit=()=>{ const r=window.devicePixelRatio||1, w=cv.offsetWidth, h=cv.offsetHeight; if(!w||!h) return; cv.width=w*r; cv.height=h*r; ctx.setTransform(r,0,0,r,0,0); redraw(); };
-    const pen=()=>{ ctx.lineCap='round'; ctx.lineJoin='round'; ctx.lineWidth=3; ctx.strokeStyle='#FFFDF8'; ctx.shadowColor='rgba(60,20,30,.28)'; ctx.shadowBlur=1.5; };
-    const redraw=()=>{ ctx.clearRect(0,0,cv.width,cv.height); pen(); strokes.forEach(st=>{ ctx.beginPath(); st.forEach((p,i)=>i?ctx.lineTo(p[0]*cv.offsetWidth,p[1]*cv.offsetHeight):ctx.moveTo(p[0]*cv.offsetWidth,p[1]*cv.offsetHeight)); if(st.length===1) ctx.lineTo(st[0][0]*cv.offsetWidth+.1,st[0][1]*cv.offsetHeight); ctx.stroke(); }); };
-    const pt=(e)=>[e.offsetX/cv.offsetWidth, e.offsetY/cv.offsetHeight];
-    cv.addEventListener('pointerdown',e=>{ if(card.classList.contains('flipped')) return; down=true; drew=false; last=[e.clientX,e.clientY]; strokes.push([pt(e)]); cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove',e=>{ if(!down) return; if(!drew&&Math.hypot(e.clientX-last[0],e.clientY-last[1])>4) drew=true; if(!drew) return;
-      const st=strokes[strokes.length-1], a=st[st.length-1], b=pt(e); st.push(b); pen(); ctx.beginPath(); ctx.moveTo(a[0]*cv.offsetWidth,a[1]*cv.offsetHeight); ctx.lineTo(b[0]*cv.offsetWidth,b[1]*cv.offsetHeight); ctx.stroke(); });
-    const up=()=>{ if(!down) return; down=false; if(!drew){ strokes.pop(); } else { clr.hidden=false; } };
+    const card=document.querySelector('.cc-card'); if(!card||card.dataset.on) return; const art=card.querySelector('.cc-art'), cv=card.querySelector('.cc-draw'); card.dataset.on='1';
+    const box=document.querySelector('.cc-box'), clr=box.querySelector('.cc-clear'); let col=box.querySelector('.cc-cray.on').dataset.c;
+    const ax=art.getContext('2d'), dx=cv.getContext('2d'); let strokes=[], artT=0, cur=null, down=false;
+    const fit=()=>{ const r=window.devicePixelRatio||1, w=card.offsetWidth, h=card.offsetHeight; if(!w) return; [art,cv].forEach(c=>{ c.width=w*r; c.height=h*r; }); ax.setTransform(r,0,0,r,0,0); dx.setTransform(r,0,0,r,0,0); drawArt(artT); redraw(); };
+    const S=()=>card.offsetWidth/360;
+    function drawArt(t){ ax.clearRect(0,0,art.width,art.height); const s=S(), r=rng(5); const total=ART.length;
+      ART.forEach((st,i)=>{ const pts=st[2], upto=Math.min(1,Math.max(0,t*total-i)); if(upto<=0) return; const m=Math.max(1,Math.floor((pts.length-1)*upto));
+        for(let k=0;k<m;k++) crayonSeg(ax,[pts[k][0]*s,pts[k][1]*s],[pts[k+1][0]*s,pts[k+1][1]*s],st[0],st[1]*s,r); }); }
+    function redraw(){ dx.clearRect(0,0,cv.width,cv.height); const w=card.offsetWidth,h=card.offsetHeight;
+      strokes.forEach(st=>{ const r=rng(st.seed); for(let k=0;k<st.p.length-1;k++) crayonSeg(dx,[st.p[k][0]*w,st.p[k][1]*h],[st.p[k+1][0]*w,st.p[k+1][1]*h],st.c,5,r); }); }
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); const t0=performance.now();
+      const step=(t)=>{ artT=Math.min(1,(t-t0)/2600); drawArt(artT); if(artT<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }),{threshold:.4}); io.observe(card);
+    const pt=e=>{ const b=cv.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]; };
+    cv.addEventListener('pointerdown',e=>{ down=true; cur={c:col,seed:(Math.random()*1e6)|0,p:[pt(e)]}; cur.r=rng(cur.seed); strokes.push(cur); cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove',e=>{ if(!down) return; const a=cur.p[cur.p.length-1], b=pt(e), w=card.offsetWidth,h=card.offsetHeight; if(Math.hypot((b[0]-a[0])*w,(b[1]-a[1])*h)<2) return; cur.p.push(b);
+      crayonSeg(dx,[a[0]*w,a[1]*h],[b[0]*w,b[1]*h],cur.c,5,cur.r); clr.hidden=false; });
+    const up=()=>{ down=false; if(cur&&cur.p.length<2) strokes.pop(); cur=null; };
     cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
-    // a doodle is not a tap: don't flip the card after drawing
-    card.addEventListener('click',e=>{ if(drew){ e.stopPropagation(); e.preventDefault(); drew=false; } },true);
+    // let a tap on the name line reach the input underneath
+    cv.addEventListener('click',e=>{ const inp=card.querySelector('.cc-input'), b=inp.getBoundingClientRect(); if(e.clientY>b.top-6&&e.clientY<b.bottom+6) inp.focus(); });
+    box.addEventListener('click',e=>{ const c=e.target.closest('.cc-cray'); if(!c) return; col=c.dataset.c; box.querySelectorAll('.cc-cray').forEach(x=>x.classList.toggle('on',x===c)); });
     clr.addEventListener('click',()=>{ strokes=[]; redraw(); clr.hidden=true; });
-    new ResizeObserver(fit).observe(cv); fit();
+    new ResizeObserver(fit).observe(card); fit();
   }
   setInterval(setup,500);
 })();
 </script>
 
 <script>
-/* member card printer: pick a colour and it prints again */
+/* the line of words at the end: boxes pop in one by one and the lines join them */
 (function(){
   function setup(){
-    const cd=document.querySelector('.cd'); if(!cd||cd.dataset.on) return; const card=cd.querySelector('.mcard'); if(!card) return; cd.dataset.on='1';
-    const T=['rose','sage','butter','plum','sky']; let cur='rose';
-    const minis=[...cd.querySelectorAll('.cd-mini')], L=cd.querySelector('.cd-side.l'), R=cd.querySelector('.cd-side.r'), ticks=[...cd.querySelectorAll('.cd-tick')];
-    const lay=()=>{ const i=T.indexOf(cur), order=[]; for(let k=1;k<T.length;k++) order.push(T[(i+k)%T.length]);
-      const right=order.slice(0,2), left=order.slice(2).reverse();
-      left.forEach(t=>L.appendChild(minis.find(m=>m.dataset.t===t))); right.forEach(t=>R.appendChild(minis.find(m=>m.dataset.t===t)));
-      ticks.forEach(b=>b.classList.toggle('on',b.dataset.t===cur)); };
-    const deck=cd.querySelector('.cd-deck'); const setT=(t)=>{ deck.dataset.t=t; };
-    const pick=(t)=>{ if(t===cur) return; cur=t; lay(); delete deck.dataset.shown; deck.dataset.reprint='1';
-      setTimeout(()=>{ setT(t); delete deck.dataset.reprint; setTimeout(()=>{deck.dataset.shown='1';},2600); },470); };
-    cd.addEventListener('click',e=>{ const b=e.target.closest('.cd-mini,.cd-tick'); if(b) pick(b.dataset.t); });
-    // swipe sideways on the deck (outside the card) to change colour
-    let sx=null;
-    deck.addEventListener('pointerdown',e=>{ if(e.target.closest('.mcard')) return; sx=e.clientX; });
-    window.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<50) return; const i=T.indexOf(cur); pick(T[(i+(dx<0?1:-1)+T.length)%T.length]); });
-    setT(cur); lay();
-    // once it has printed the first time, show the "here's your card" line
-    const mo=new MutationObserver(()=>{ if(cd.classList.contains('printed')&&!cd._p){ cd._p=1; setTimeout(()=>{deck.dataset.shown='1';},2600); } }); mo.observe(cd,{attributes:true,attributeFilter:['class']});
-    if(cd.classList.contains('printed')){ cd._p=1; setTimeout(()=>{deck.dataset.shown='1';},2600); }
+    const cw=document.querySelector('.cw'); if(!cw||cw.dataset.on) return; cw.dataset.on='1';
+    const svg=cw.querySelector('.cw-lines'), ws=[...cw.querySelectorAll('.cw-w')], mq=matchMedia('(max-width:640px)');
+    const lay=()=>{ const key=mq.matches?'m':'d', VW=mq.matches?360:1000, VH=mq.matches?640:360; svg.setAttribute('viewBox',`0 0 ${VW} ${VH}`);
+      const P=ws.map(w=>w.dataset[key].split(',').map(Number)); ws.forEach((w,i)=>{ w.style.left=P[i][0]/VW*100+'%'; w.style.top=P[i][1]/VH*100+'%'; });
+      const seg=[]; for(let i=0;i<5;i++) seg.push([i,i+1]); [6,7,8].forEach(j=>seg.push([5,j]));
+      svg.innerHTML=seg.map(([a,b],n)=>`<path pathLength="1" style="--k:${n+1}" d="M${P[a][0]},${P[a][1]} L${P[b][0]},${P[b][1]}"/>`).join(''); };
+    lay(); mq.addEventListener('change',lay);
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ cw.classList.add('on'); io.disconnect(); } }),{threshold:.3}); io.observe(cw);
   }
   setInterval(setup,500);
 })();
