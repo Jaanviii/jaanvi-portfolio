@@ -2398,47 +2398,60 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pf.night .wk .ci-btn:first-child,.pf.night .wk .ci-btn:hover{background:#ECE5D9;color:#0F1730;border-color:#ECE5D9}
 @media (max-width:640px){.wk{padding:70px 0 64px}.wk-in{padding:0 18px}}
 
-/* HOW I GOT HERE: my jobs as flags on a hill that climbs over the years (the trail idea, on a plain white page) */
+/* HOW I GOT HERE: my stops as numbered pins on a painted map of Bangalore, joined by a dotted route */
 .worked{position:relative;z-index:4;background:#FFFFFF;color:#2B2520;padding:110px 0 100px}
-.hk{max-width:1200px;margin:0 auto;padding:0 56px}
-.hk-eye{margin:0;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
-.hk-h{margin:14px 0 0;max-width:720px;font:400 clamp(32px,4vw,50px)/1.08 "Newsreader",Georgia,serif;letter-spacing:-.015em;color:#2B2520}
-.hk-h i{color:var(--tomato)}
-.hk-hill{position:relative;height:240px;margin-top:40px}
-.hk-hill > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hk-line{fill:none;stroke:#2B2520;stroke-width:1.5;stroke-dasharray:6 7;vector-effect:non-scaling-stroke}
-.hk-f{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #2B2520}
-.hk-f::before{content:"";position:absolute;left:5px;bottom:9px;width:1.5px;height:38px;background:#2B2520}
-.hk-f i{position:absolute;left:6.5px;bottom:31px;border-left:26px solid var(--tomato);border-top:8px solid transparent;border-bottom:8px solid transparent;transform-origin:0 50%;transition:transform .3s cubic-bezier(.2,.8,.3,1.4)}
-.hk-f.next i{opacity:.3}
-.hk-f.on i{transform:scale(1.3) rotate(-4deg)}
-.hk-stops{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:22px 0 0;padding:26px 0 0;list-style:none;border-top:1px solid rgba(43,37,32,.12)}
-.hk-s{cursor:default;transition:opacity .3s}
-.hk-stops:hover .hk-s:not(:hover){opacity:.45}
-.hk-y{display:block;font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:#8A8076}
-.hk-s b{display:block;margin-top:8px;font:400 21px/1.2 "Newsreader",Georgia,serif;color:#2B2520}
-.hk-t{display:block;margin-top:8px;font:400 14.5px/1.5 "Instrument Sans",sans-serif;color:#6B625A}
-.hk-s.next b{font-style:italic;color:var(--tomato)}
-.hk-end{margin:48px 0 0;font:italic 400 20px/1.5 "Newsreader",Georgia,serif;color:#4E463E}
-.hk-end a{color:#2B2520;text-decoration:none;border-bottom:1px solid rgba(43,37,32,.35)}
-.hk-end a:hover{color:var(--tomato);border-bottom-color:var(--tomato)}
+.mp{max-width:1240px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
+.mp-eye{margin:0;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
+.mp-h{margin:14px 0 0;font:400 clamp(32px,3.6vw,46px)/1.08 "Newsreader",Georgia,serif;letter-spacing:-.015em}
+.mp-h i{color:var(--tomato)}
+.mp-card{margin-top:34px;padding:22px 24px 24px;border-radius:6px;background:#FBF7EF;box-shadow:0 1px 2px rgba(43,37,32,.1),0 14px 30px rgba(43,37,32,.1);rotate:-1deg;transition:opacity .25s}
+.mp-card.swap{opacity:0}
+.mp-k{margin:0;font:500 11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;color:#8A8076}
+.mp-cn{color:var(--tomato)}
+.mp-yr{margin:16px 0 0;font:500 13px "IBM Plex Mono",ui-monospace,monospace;color:#8A8076}
+.mp-name{margin:4px 0 0;font:400 30px/1.1 "Newsreader",Georgia,serif;color:#2B2520}
+.mp-line{margin:10px 0 0;font:400 15.5px/1.55 "Instrument Sans",sans-serif;color:#5E564E}
+.mp-nav{display:flex;align-items:center;gap:10px;margin-top:20px}
+.mp-nav button{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(43,37,32,.3);background:#fff;cursor:pointer;font:400 17px "Instrument Sans",sans-serif;color:#2B2520;transition:border-color .2s,color .2s}
+.mp-nav button:hover{border-color:var(--tomato);color:var(--tomato)}
+.mp-nav span{font:italic 400 14px "Newsreader",Georgia,serif;color:#8A8076}
+.mp-end{margin:34px 0 0;font:italic 400 18px/1.5 "Newsreader",Georgia,serif;color:#4E463E}
+.mp-end a{color:#2B2520;text-decoration:none;border-bottom:1px solid rgba(43,37,32,.35)}
+.mp-end a:hover{color:var(--tomato);border-bottom-color:var(--tomato)}
+.mp-map{position:relative;aspect-ratio:1800/1764;max-height:720px;margin-left:auto;width:100%;max-width:735px}
+.mp-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.mp-city{position:absolute;right:4%;top:6%;font:italic 400 24px "Newsreader",Georgia,serif;color:rgba(43,37,32,.45)}
+.mp-route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mp-path{fill:none;stroke:var(--tomato);stroke-width:2.2;stroke-dasharray:2 7;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.mp-reveal{fill:none;stroke:#fff;stroke-width:8;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s cubic-bezier(.45,.05,.4,1)}
+.mp-map.go .mp-reveal{stroke-dashoffset:0}
+.mp-pin{position:absolute;z-index:2;isolation:isolate;display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;cursor:pointer;transform:translate(-14px,-14px);opacity:0;transition:opacity .4s}
+.mp-map.go .mp-pin{opacity:1}
+.mp-map.go .mp-pin:nth-of-type(1){transition-delay:.1s}.mp-map.go .mp-pin:nth-of-type(2){transition-delay:.55s}.mp-map.go .mp-pin:nth-of-type(3){transition-delay:1s}.mp-map.go .mp-pin:nth-of-type(4){transition-delay:1.45s}.mp-map.go .mp-pin:nth-of-type(5){transition-delay:1.9s}.mp-map.go .mp-pin:nth-of-type(6){transition-delay:2.35s}
+.mp-n{position:relative;display:grid;place-items:center;width:28px;height:28px;color:#FFFDF8;font:600 12px "Instrument Sans",sans-serif;transition:transform .25s cubic-bezier(.2,.8,.3,1.4)}
+.mp-n::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50% 50% 50% 4px;rotate:-45deg;background:var(--tomato);box-shadow:0 2px 0 rgba(120,30,10,.25),0 6px 12px rgba(43,37,32,.2)}
+.mp-tag{padding:4px 9px;border-radius:999px;background:rgba(255,253,248,.94);box-shadow:0 1px 2px rgba(43,37,32,.12),0 4px 10px rgba(43,37,32,.1);font:500 12.5px "Instrument Sans",sans-serif;color:#2B2520;white-space:nowrap;transition:background .25s,color .25s}
+.mp-tag em{font-style:normal;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;color:#8A8076;margin-right:2px}
+.mp-pin:hover .mp-n,.mp-pin.on .mp-n{transform:scale(1.22)}
+.mp-pin.on .mp-tag{background:#2B2520;color:#FFFDF8}.mp-pin.on .mp-tag em{color:#F3D98B}
+.mp-pin.next .mp-n{color:var(--tomato)}.mp-pin.next .mp-n::before{background:#fff;box-shadow:inset 0 0 0 2px var(--tomato),0 6px 12px rgba(43,37,32,.12)}
+.mp-pin.home .mp-n::before{background:#2B2520}
+.mp-pin.far .mp-tag::after{content:" ↓";color:var(--tomato)}
 .pf.night .worked{background:#0F1630;color:#F4EFE6}
-.pf.night .hk-h,.pf.night .hk-s b,.pf.night .hk-end a{color:#F4EFE6}
-.pf.night .hk-t,.pf.night .hk-end{color:#A9B2C8}.pf.night .hk-y{color:#7F89A6}
-.pf.night .hk-line{stroke:#A9B2C8}.pf.night .hk-f{background:#0F1630;box-shadow:inset 0 0 0 1.5px #A9B2C8}.pf.night .hk-f::before{background:#A9B2C8}
-.pf.night .hk-stops{border-top-color:rgba(255,255,255,.12)}
-/* tablets and phones: the hill turns into a trail you read top to bottom */
-@media (max-width:900px){
-  .hk-hill{display:none}
-  .hk-stops{grid-template-columns:1fr;gap:0;border-top:0;padding:10px 0 0;margin-top:30px;border-left:1.5px dashed rgba(43,37,32,.35);margin-left:8px}
-  .hk-s{position:relative;padding:0 0 30px 30px}
-  .hk-s::before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#FFFFFF;border:1.5px solid #2B2520}
-  .hk-s::after{content:"";position:absolute;left:4px;top:-14px;border-left:16px solid var(--tomato);border-top:7px solid transparent;border-bottom:7px solid transparent}
-  .hk-s.next::after{opacity:.3}
-  .hk-stops:hover .hk-s:not(:hover){opacity:1}
-  .pf.night .hk-s::before{background:#0F1630;border-color:#A9B2C8}
+.pf.night .mp-h,.pf.night .mp-end a{color:#F4EFE6}.pf.night .mp-end{color:#A9B2C8}
+.pf.night .mp-card{background:#1A2447}.pf.night .mp-name{color:#F4EFE6}.pf.night .mp-line{color:#C2C9DA}
+.pf.night .mp-nav button{background:#1A2447;color:#F4EFE6;border-color:rgba(255,255,255,.25)}
+.pf.night .mp-img{filter:brightness(.78) saturate(.9)}
+@media (max-width:1000px){.mp{grid-template-columns:1fr;gap:30px}.mp-map{order:2;margin:0 auto}.mp-card{order:3}}
+@media (max-width:640px){
+  .worked{padding:80px 0 70px}.mp{padding:0 16px}
+  .mp-text{display:contents}
+  .mp-eye{order:1}.mp-h{order:2;font-size:30px}.mp-map{order:3}.mp-card{order:4;margin-top:6px;rotate:0deg}.mp-nav{order:5;margin-top:0}.mp-end{order:6;margin-top:6px}
+  .mp-tag{display:none}.mp-pin.on .mp-tag{display:block}
+  .mp-n{width:24px;height:24px;font-size:11px}
+  .mp-city{font-size:17px}
 }
-@media (max-width:640px){.worked{padding:80px 0 70px}.hk{padding:0 20px}.hk-s b{font-size:20px}.hk-end{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.mp-reveal{transition:none;stroke-dashoffset:0}.mp-pin{transition:none;opacity:1}}
 </style>
 </helmet>
 
@@ -2897,15 +2910,29 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   <!-- where I've worked: a quiet white page between the About section and the canteen -->
   <!-- FOOTER: the trail canteen. Every hike ends somewhere with chai. Fill in your member card, order a conversation. -->
   <section class="worked sec" id="worked" aria-label="How I got here">
-    <div class="hk">
-      <p class="hk-eye">How I got here</p>
-      <h2 class="hk-h">From textiles to <i>AI tools,</i> one stop at a time.</h2>
-      <div class="hk-hill" aria-hidden="true">
-        <svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path class="hk-line" d="M12.0 262.0 C45.9 257.7, 147.7 245.7, 215.6 236.0 C283.5 226.3, 351.3 216.0, 419.2 204.0 C487.1 192.0, 554.9 178.7, 622.8 164.0 C690.7 149.3, 758.5 133.0, 826.4 116.0 C894.3 99.0, 967.7 74.7, 1030.0 62.0 C1092.3 49.3, 1171.7 43.7, 1200.0 40.0"/></svg>
-        <span class="hk-f" data-i="0" style="left:1.00%;top:87.33%"><i></i></span><span class="hk-f" data-i="1" style="left:17.97%;top:78.67%"><i></i></span><span class="hk-f" data-i="2" style="left:34.93%;top:68.00%"><i></i></span><span class="hk-f" data-i="3" style="left:51.90%;top:54.67%"><i></i></span><span class="hk-f" data-i="4" style="left:68.87%;top:38.67%"><i></i></span><span class="hk-f next" data-i="5" style="left:85.83%;top:20.67%"><i></i></span>
+    <div class="mp">
+      <div class="mp-text">
+        <p class="mp-eye">How I got here</p>
+        <h2 class="mp-h">From textiles to <i>AI tools,</i> mostly in one city.</h2>
+        <div class="mp-card" aria-live="polite">
+          <p class="mp-k"><span class="mp-cn">01</span> / 06 · <span class="mp-kind">from Hyderabad</span></p>
+          <p class="mp-yr">2018</p>
+          <p class="mp-name">NIFT Hyderabad</p>
+          <p class="mp-line">Studied textiles and communication design, then moved to Bangalore.</p>
+        </div>
+        <div class="mp-nav"><button type="button" class="mp-prev" aria-label="Previous stop">←</button><button type="button" class="mp-next" aria-label="Next stop">→</button><span>tap a pin, or use the arrows</span></div>
+        <p class="mp-end">Could your team be stop 6? Write to me at <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a>.</p>
       </div>
-      <ol class="hk-stops"><li class="hk-s" data-i="0"><span class="hk-y">2018</span><b>NIFT Hyderabad</b><span class="hk-t">Studied textiles and communication design. Learned to make things by hand first.</span></li><li class="hk-s" data-i="1"><span class="hk-y">2023</span><b>First design jobs</b><span class="hk-t">Interned at Stimuler, Pepper Square and Jewellers.live, then a UX course at Growthschool.</span></li><li class="hk-s" data-i="2"><span class="hk-y">2024</span><b>Truflo</b><span class="hk-t">Product design trainee. My first real product team.</span></li><li class="hk-s" data-i="3"><span class="hk-y">2025</span><b>Crossbo</b><span class="hk-t">Designed a spa booking app: 18% more revenue, 55% fewer WhatsApp calls.</span></li><li class="hk-s" data-i="4"><span class="hk-y">2026</span><b>Testsigma</b><span class="hk-t">Learned QA testing from zero, then redesigned how testers check an AI’s fix.</span></li><li class="hk-s next" data-i="5"><span class="hk-y">Next</span><b>Your team?</b><span class="hk-t">Somewhere I get to talk to real users and design for AI.</span></li></ol>
-      <p class="hk-end">Could your team be the next flag? Write to me at <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a>.</p>
+      <div class="mp-map">
+        <img class="mp-img" src="./assets/blr-map.jpg" alt="A painted map of Bangalore with my career stops marked on it" loading="lazy">
+        <span class="mp-city" aria-hidden="true">Bangalore</span>
+        <svg class="mp-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <defs><mask id="mpm" maskUnits="userSpaceOnUse" x="-5" y="-10" width="110" height="120"><path class="mp-reveal" d="M41 -2 L41 4 C39.17 8.50, 28.00 24.83, 30.00 31.00 C32.00 37.17, 51.83 36.50, 53.00 41.00 C54.17 45.50, 35.67 53.67, 37.00 58.00 C38.33 62.33, 53.00 62.83, 61.00 67.00 C69.00 71.17, 78.33 79.17, 85.00 83.00 C91.67 86.83, 98.33 88.83, 101.00 90.00" pathLength="1"/></mask></defs>
+          <path class="mp-path" d="M41 -2 L41 4 C39.17 8.50, 28.00 24.83, 30.00 31.00 C32.00 37.17, 51.83 36.50, 53.00 41.00 C54.17 45.50, 35.67 53.67, 37.00 58.00 C38.33 62.33, 53.00 62.83, 61.00 67.00 C69.00 71.17, 78.33 79.17, 85.00 83.00 C91.67 86.83, 98.33 88.83, 101.00 90.00" mask="url(#mpm)"/>
+        </svg>
+        <button type="button" class="mp-pin far on" data-i="0" style="left:41%;top:4%" aria-label="Stop 1: NIFT Hyderabad, 2018"><span class="mp-n">1</span><span class="mp-tag"><em>2018</em> NIFT Hyderabad</span></button><button type="button" class="mp-pin" data-i="1" style="left:30%;top:31%" aria-label="Stop 2: First design jobs, 2023"><span class="mp-n">2</span><span class="mp-tag"><em>2023</em> First design jobs</span></button><button type="button" class="mp-pin" data-i="2" style="left:53%;top:41%" aria-label="Stop 3: Truflo, 2024"><span class="mp-n">3</span><span class="mp-tag"><em>2024</em> Truflo</span></button><button type="button" class="mp-pin home" data-i="3" style="left:37%;top:58%" aria-label="Stop 4: Crossbo, 2025"><span class="mp-n">4</span><span class="mp-tag"><em>2025</em> Crossbo</span></button><button type="button" class="mp-pin" data-i="4" style="left:61%;top:67%" aria-label="Stop 5: Testsigma, 2026"><span class="mp-n">5</span><span class="mp-tag"><em>2026</em> Testsigma</span></button><button type="button" class="mp-pin next" data-i="5" style="left:85%;top:83%" aria-label="Stop 6: Your team?, Next"><span class="mp-n">6</span><span class="mp-tag"><em>Next</em> Your team?</span></button>
+        <div class="mp-data" hidden><span data-y="2018" data-n="NIFT Hyderabad" data-l="Studied textiles and communication design, then moved to Bangalore." data-k="from Hyderabad"></span><span data-y="2023" data-n="First design jobs" data-l="Interned at Stimuler, Pepper Square and Jewellers.live, and took a UX course at Growthschool." data-k="Bangalore"></span><span data-y="2024" data-n="Truflo" data-l="Product design trainee, on my first real product team." data-k="Bangalore"></span><span data-y="2025" data-n="Crossbo" data-l="Designed a spa booking app from home: 18% more revenue, 55% fewer WhatsApp calls." data-k="remote, from Bangalore"></span><span data-y="2026" data-n="Testsigma" data-l="Learned QA testing from zero, then redesigned how testers check an AI’s fix." data-k="Bangalore"></span><span data-y="Next" data-n="Your team?" data-l="Somewhere I get to talk to real users and design for AI." data-k="anywhere"></span></div>
+      </div>
     </div>
   </section>
   <footer class="talk denim" id="contact">
@@ -4933,10 +4960,18 @@ class Component extends DCLogic {
 
 
 <script>
-/* How I got here: hovering a stop lifts its flag on the hill */
-(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; sec.dataset.on='1';
-  const flags=[...sec.querySelectorAll('.hk-f')];
-  sec.querySelectorAll('.hk-s').forEach(li=>{ const i=+li.dataset.i; li.addEventListener('pointerenter',()=>flags[i]&&flags[i].classList.add('on')); li.addEventListener('pointerleave',()=>flags[i]&&flags[i].classList.remove('on')); }); };
+/* How I got here: draw the route when the map comes into view, then tour the stops */
+(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; const map=sec.querySelector('.mp-map'); if(!map) return; sec.dataset.on='1';
+  const pins=[...sec.querySelectorAll('.mp-pin')], data=[...sec.querySelectorAll('.mp-data span')], card=sec.querySelector('.mp-card'), N=pins.length;
+  const q=(c)=>card.querySelector(c); let cur=0, timer=null, user=false;
+  const show=(i)=>{ cur=(i+N)%N; pins.forEach((p,j)=>p.classList.toggle('on',j===cur)); card.classList.add('swap');
+    setTimeout(()=>{ const d=data[cur].dataset; q('.mp-cn').textContent='0'+(cur+1); q('.mp-kind').textContent=d.k; q('.mp-yr').textContent=d.y; q('.mp-name').textContent=d.n; q('.mp-line').textContent=d.l; card.classList.remove('swap'); },200); };
+  const pick=(i)=>{ user=true; clearInterval(timer); timer=null; show(i); };
+  pins.forEach((p,i)=>p.addEventListener('click',()=>pick(i)));
+  sec.querySelector('.mp-prev').addEventListener('click',()=>pick(cur-1)); sec.querySelector('.mp-next').addEventListener('click',()=>pick(cur+1));
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ map.classList.add('go'); if(!user&&!reduce&&!timer) timer=setTimeout(function tick(){ if(user) return; if(cur<N-1){ show(cur+1); timer=setTimeout(tick,3000); } else timer=null; },3000); } }),{threshold:.35}).observe(map);
+  if(reduce) map.classList.add('go'); };
   setInterval(f,600); })();
 </script>
 </body>
