@@ -2255,47 +2255,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .ab-link{display:table;font:500 14px/1.45 "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .ab-link:hover{color:var(--tomato)}
 
-/* ABOUT, part 2: a moodboard you drag around (after Tanya Singh's playground).
-   An index in the corner glides the board to each group; click anything to open it. */
 .carry .wall{display:none !important}
-.mb{position:relative;z-index:3;width:min(1320px,calc(100% - 48px));margin:28px auto 0}
-.mb-vp{position:relative;height:min(760px,calc(100vh - 150px));min-height:520px;overflow:hidden;border-radius:18px;cursor:grab;touch-action:none;outline:none;
-  background:#F4EFE6 radial-gradient(circle,rgba(43,37,32,.13) 1px,transparent 1.3px) 0 0/22px 22px;box-shadow:inset 0 0 0 1px rgba(43,37,32,.08),0 20px 50px rgba(20,15,10,.12)}
-.mb-vp:focus-visible{box-shadow:inset 0 0 0 2px var(--tomato)}
-.mb-vp.drag{cursor:grabbing}
-.mb-cv{position:absolute;left:0;top:0;width:3260px;height:1380px;transform-origin:0 0;will-change:transform}
-.mb-cv.glide{transition:transform .7s cubic-bezier(.2,.8,.25,1)}
-.mb-cv .wstage{position:absolute;left:40px;top:70px;width:1200px;margin:0}
-.mb-zone{position:absolute;top:70px}
-.mb-dz{left:1340px;width:860px}
-.mb-pz{left:2290px;width:930px}
-.mb-zt{margin:0 0 18px;font:400 30px/1.1 "Newsreader",Georgia,serif;color:#2B2520}
-.mb-zt i{font-size:17px;color:#8A8076}
-.mb-dgrid{display:grid;grid-template-columns:repeat(4,190px);gap:30px 26px}
-.mb-pgrid{column-count:5;column-gap:14px}
-.mb-card{display:block;width:100%;margin:0;padding:8px 8px 10px;border:0;border-radius:6px;background:#FFFDF8;cursor:pointer;text-align:left;color:#4E463E;box-shadow:0 1px 2px rgba(20,15,10,.14),0 10px 24px rgba(20,15,10,.12);transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,opacity .4s}
-.mb-dr{rotate:var(--r,0deg)}
-.mb-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 2px 4px rgba(20,15,10,.16),0 18px 34px rgba(20,15,10,.18)}
-.mb-card img{display:block;width:100%;border-radius:3px;object-fit:cover;background:#E9E2D4}
-.mb-dr img{height:230px}
-.mb-ph{margin:0 0 14px;break-inside:avoid;padding:6px 6px 8px}
-.mb-card span{display:block;margin-top:7px;font:400 12px "Instrument Sans",sans-serif}
-.mb-cv [data-g]{transition:opacity .45s,outline-color .45s}
-.mb-cv.focus [data-g]:not(.hit){opacity:.22}
-.mb-cv.focus .hit{outline:2px solid var(--tomato);outline-offset:4px}
-.mb-ix{position:absolute;z-index:60;right:16px;top:16px;display:flex;flex-direction:column;padding:12px 16px;border-radius:12px;background:rgba(251,247,239,.94);box-shadow:0 1px 2px rgba(20,15,10,.1),0 10px 28px rgba(20,15,10,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.mb-ix button{display:flex;align-items:baseline;gap:9px;padding:4px 0;border:0;background:none;cursor:pointer;text-align:left;font:400 17px/1.25 "Newsreader",Georgia,serif;color:#6B625A}
-.mb-ix button span{font:400 10px "IBM Plex Mono",ui-monospace,monospace;color:#A0968B}
-.mb-ix button:hover{color:#2B2520}
-.mb-ix button.on{font-style:italic;color:var(--tomato)}
-.mb-ix button.on span{color:var(--tomato)}
-.mb-zoom{position:absolute;z-index:60;right:16px;bottom:16px;display:flex;gap:6px}
-.mb-zoom button{width:34px;height:34px;border:0;border-radius:50%;background:rgba(251,247,239,.94);box-shadow:0 1px 2px rgba(20,15,10,.12),0 6px 16px rgba(20,15,10,.12);font:500 18px "Instrument Sans",sans-serif;color:#2B2520;cursor:pointer}
-.mb-more{position:absolute;z-index:59;right:100px;bottom:20px;margin:0;padding:6px 12px;border-radius:999px;background:rgba(43,37,32,.82);color:#FBF7EF;font:500 12px "Instrument Sans",sans-serif;pointer-events:none;transition:opacity .4s;animation:mbNudge 1.8s ease-in-out infinite}
-.mb-vp.moved .mb-more{opacity:0}
-@keyframes mbNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
-.pf.night .mb-vp{background-color:#1A2447;background-image:radial-gradient(circle,rgba(255,255,255,.1) 1px,transparent 1.3px)}
-.pf.night .mb-zt{color:#ECE5D9}.pf.night .mb-zt i{color:#A9B2C8}
 /* the big view when something on the board is opened */
 .mb-lb{position:fixed;inset:0;z-index:9995;display:flex;align-items:center;justify-content:center;background:rgba(30,25,20,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .mb-lb figure{margin:0;max-width:min(860px,calc(100vw - 140px));text-align:center}
@@ -2303,24 +2263,61 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .mb-lb figcaption{margin-top:14px;font:italic 400 17px "Newsreader",Georgia,serif;color:#FBF7EF}
 .mb-lb button{position:absolute;border:0;background:rgba(251,247,239,.92);color:#2B2520;border-radius:50%;width:44px;height:44px;font:400 22px "Instrument Sans",sans-serif;cursor:pointer}
 .mb-lb .x{top:20px;right:20px}.mb-lb .p{left:20px;top:50%;margin-top:-22px}.mb-lb .n{right:20px;top:50%;margin-top:-22px}
-/* phones: no dragging; each group is a row you swipe sideways, and the index is a row of chips */
+
+/* ABOUT, part 2: one sentence of words and a photo wheel (a View-Master reel).
+   Click a word or a window and the wheel turns; left alone, it turns by itself. */
+.carry{background:#FBF7EF !important}
+.pf.night .carry{background:#121A33 !important}
+.pw{position:relative;z-index:3;width:min(1200px,calc(100% - 64px));margin:34px auto 0;color:#2B2520}
+.pw-rule{height:0;border-top:1px solid rgba(43,37,32,.16)}
+.pf.night .pw-rule{border-top-color:rgba(255,255,255,.14)}
+.pw-sent{margin:0;padding:26px 0;font:400 clamp(26px,3.1vw,40px)/1.28 "Newsreader",Georgia,serif;letter-spacing:-.01em;color:#BDB3A7}
+.pw-w{display:inline;padding:0;border:0;background:none;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;transition:color .35s}
+.pw-w:hover{color:#6B625A}
+.pw-w.on{color:#2B2520;text-decoration:underline;text-decoration-color:var(--tomato);text-decoration-thickness:2px;text-underline-offset:7px}
+.pf.night .pw-sent{color:#4A5578}.pf.night .pw-w:hover{color:#A9B2C8}.pf.night .pw-w.on{color:#F4EFE6}
+.pw-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:56px;align-items:center;padding:34px 0}
+.pw-reel{position:relative;width:420px;height:420px}
+.pw-mark{position:absolute;z-index:3;left:50%;top:-22px;translate:-50% 0;font:500 15px "IBM Plex Mono",ui-monospace,monospace;color:#2B2520}
+.pw-mark::after{content:"";display:block;width:2px;height:16px;margin:2px auto 0;background:#2B2520}
+.pf.night .pw-mark{color:#F4EFE6}.pf.night .pw-mark::after{background:#F4EFE6}
+.pw-disc{position:absolute;inset:0;border-radius:50%;background:#EFE8DC;box-shadow:inset 0 0 0 1px rgba(43,37,32,.1),0 2px 4px rgba(43,37,32,.1),0 18px 40px rgba(43,37,32,.14);transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.pw-disc::before{content:"";position:absolute;inset:10px;border-radius:50%;border:1px dashed rgba(43,37,32,.14)}
+.pw-slot{position:absolute;left:50%;top:50%;width:104px;height:88px;margin:-44px 0 0 -52px;padding:0;border:0;border-radius:18px;overflow:visible;background:none;cursor:pointer;transform:rotate(var(--a)) translateY(-146px)}
+.pw-slot img{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1),0 0 0 4px #EFE8DC,0 1px 0 5px rgba(43,37,32,.12);transition:filter .3s}
+.pw-slot i{position:absolute;left:50%;bottom:-24px;translate:-50% 0;font:500 11px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;color:#8A8076}
+.pw-slot:hover img{filter:brightness(1.06)}
+.pw-hub{position:absolute;left:50%;top:50%;width:140px;height:140px;margin:-70px 0 0 -70px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;text-align:center;transition:transform 1.1s cubic-bezier(.3,.7,.2,1)}
+.pw-hub::before{content:"";width:20px;height:20px;margin-bottom:10px;border-radius:50%;background:var(--tomato)}
+.pw-hub b{font:italic 400 26px/1 "Newsreader",Georgia,serif;color:var(--tomato)}
+.pw-hub em{margin-top:6px;font:400 10px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#8A8076}
+.pw-big{margin:0}
+.pw-ph{aspect-ratio:4/3;max-height:470px;border-radius:6px;overflow:hidden;background:#EFE8DC;box-shadow:0 2px 4px rgba(43,37,32,.1),0 22px 50px rgba(43,37,32,.16)}
+.pw-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.pw-img.fade{opacity:0}
+.pw-big figcaption{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-top:16px}
+.pw-n{font:500 11px "IBM Plex Mono",ui-monospace,monospace;color:var(--tomato)}
+.pw-cap{flex:1 1 260px;font:italic 400 18px/1.4 "Newsreader",Georgia,serif;color:#4E463E}
+.pf.night .pw-cap{color:#D9D2C3}
+.pw-more{display:none;padding:0;border:0;background:none;cursor:pointer;font:500 14px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px}
+.pw-more.on{display:inline}
+.pw-more:hover,.pw-music:hover{color:var(--tomato)}
+.pf.night .pw-more,.pf.night .pw-music{color:#F4EFE6}
+.pw-foot{display:flex;justify-content:space-between;gap:12px;margin:0;padding:16px 0 0;font:400 13px "Instrument Sans",sans-serif;color:#8A8076}
+.pw-music{padding:0;border:0;background:none;cursor:pointer;font:500 13px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:1000px){.pw-row{grid-template-columns:1fr;justify-items:center;gap:40px}.pw-big{width:100%}}
 @media (max-width:640px){
-  .mb{width:calc(100% - 28px);margin-top:20px}
-  .mb-vp{height:auto;min-height:0;overflow:visible;cursor:auto;touch-action:auto;background:none;box-shadow:none;border-radius:0;display:flex;flex-direction:column}
-  .mb-cv{position:relative;width:auto;height:auto;transform:none !important;order:2}
-  .mb-cv .wstage{position:relative;left:auto;top:auto;width:auto}
-  .mb-zone{position:relative;left:auto !important;top:auto;width:auto;margin-top:34px}
-  .mb-zt{font-size:22px}.mb-zt i{font-size:14px}
-  .mb-dgrid{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
-  .mb-dr{flex:0 0 150px;scroll-snap-align:start}.mb-dr img{height:180px}
-  .mb-pgrid{column-count:auto;display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}
-  .mb-ph{flex:0 0 150px;margin:0;scroll-snap-align:start}.mb-ph img{height:190px}
-  .mb-ix{position:sticky;top:76px;order:1;right:auto;flex-direction:row;gap:14px;overflow-x:auto;padding:10px 14px;margin-bottom:6px;white-space:nowrap}
-  .mb-ix button{font-size:15px;flex:0 0 auto}
-  .mb-zoom,.mb-more{display:none}
-  .mb-cv.focus [data-g]:not(.hit){opacity:1}.mb-cv.focus .hit{outline:0}
+  .pw{width:calc(100% - 32px);margin-top:24px}
+  .pw-sent{padding:18px 0;font-size:24px}
+  .pw-reel{width:300px;height:300px}
+  .pw-slot{width:76px;height:64px;margin:-32px 0 0 -38px;transform:rotate(var(--a)) translateY(-104px)}
+  .pw-slot img,.pw-slot img{border-radius:13px}
+  .pw-slot i{bottom:-20px}
+  .pw-hub{width:100px;height:100px;margin:-50px 0 0 -50px}.pw-hub b{font-size:20px}.pw-hub::before{width:14px;height:14px;margin-bottom:6px}
+  .pw-cap{font-size:16px}
+  .pw-foot{flex-direction:column;align-items:flex-start}
 }
-@media (prefers-reduced-motion:reduce){.mb-cv.glide{transition:none}.mb-more{animation:none}}
+@media (prefers-reduced-motion:reduce){.pw-disc,.pw-img{transition:none}}
 </style>
 </helmet>
 
@@ -2670,7 +2667,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           <p class="ab-k">What I work with</p>
           <p class="ab-tools">UX research · Information architecture · Interaction design · AI product design · Prototyping · Figma</p>
           <p class="ab-k">Off the clock</p>
-          <p class="ab-bio">I draw, write about fashion, and take far too many pictures. <a class="ab-link inl" href="#mboard" data-mb="drawings">See my board ↓</a></p>
+          <p class="ab-bio">I draw, write about fashion, and take far too many pictures. <a class="ab-link inl" href="#pwheel" data-pw="0">See the rest of me ↓</a></p>
           <a class="ab-cv" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Full resume ↗</a>
         </article>
       </div>
@@ -2691,97 +2688,29 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <svg width="190" height="150" viewBox="0 0 190 150"><path class="arr" d="M150 14 C 120 40, 70 30, 52 70 C 38 100, 60 122, 34 140"></path><path class="arr head" d="M22 128 L34 141 L48 130"></path></svg>
           </span>
         </h2>
-        <p class="ab-pitch">I'm a product designer who asks a lot of questions, mostly about AI. I've helped QA testers trust a robot's fixes, and helped a spa run calmer (and earn 18% more). Next, I'd love a team where I get to talk to real users and design for AI. Go on, drag around and snoop through my off-hours.</p>
+        <p class="ab-pitch">I'm a product designer who asks a lot of questions, mostly about AI. I've helped QA testers trust a robot's fixes, and helped a spa run calmer (and earn 18% more). Next, I'd love a team where I get to talk to real users and design for AI. Here’s the rest of me, one photo at a time.</p>
       </div>
     </div>
 
-    <div class="mb" id="mboard">
-      <div class="mb-vp" tabindex="0" aria-label="My moodboard. Drag to look around, or pick a group from the list.">
-        <div class="mb-cv">
-    <div class="wstage">
-      <div class="wscale">
-        <svg class="lights" aria-hidden="true" viewBox="0 0 1200 40" preserveAspectRatio="none"><path d="M0 14.0 L20 16.3 L40 18.5 L60 20.5 L80 22.2 L100 23.5 L120 24.5 L140 24.9 L160 30.9 L180 30.5 L200 29.5 L220 28.2 L240 26.5 L260 24.5 L280 22.3 L300 14.0 L320 11.7 L340 9.5 L360 7.5 L380 5.8 L400 4.5 L420 3.5 L440 3.1 L460 9.1 L480 9.5 L500 10.5 L520 11.8 L540 13.5 L560 15.5 L580 17.7 L600 14.0 L620 16.3 L640 18.5 L660 20.5 L680 22.2 L700 23.5 L720 24.5 L740 24.9 L760 30.9 L780 30.5 L800 29.5 L820 28.2 L840 26.5 L860 24.5 L880 22.3 L900 14.0 L920 11.7 L940 9.5 L960 7.5 L980 5.8 L1000 4.5 L1020 3.5 L1040 3.1 L1060 9.1 L1080 9.5 L1100 10.5 L1120 11.8 L1140 13.5 L1160 15.5 L1180 17.7 L1200 14.0"></path><circle class="b" cx="60" cy="25.5" r="4.2" style="--d: 1110ms"></circle><circle class="b" cx="120" cy="29.5" r="4.2" style="--d: 2220ms"></circle><circle class="b" cx="180" cy="35.5" r="4.2" style="--d: 930ms"></circle><circle class="b" cx="240" cy="31.5" r="4.2" style="--d: 2040ms"></circle><circle class="b" cx="300" cy="19.0" r="4.2" style="--d: 750ms"></circle><circle class="b" cx="360" cy="12.5" r="4.2" style="--d: 1860ms"></circle><circle class="b" cx="420" cy="8.5" r="4.2" style="--d: 570ms"></circle><circle class="b" cx="480" cy="14.5" r="4.2" style="--d: 1680ms"></circle><circle class="b" cx="540" cy="18.5" r="4.2" style="--d: 390ms"></circle><circle class="b" cx="600" cy="19.0" r="4.2" style="--d: 1500ms"></circle><circle class="b" cx="660" cy="25.5" r="4.2" style="--d: 210ms"></circle><circle class="b" cx="720" cy="29.5" r="4.2" style="--d: 1320ms"></circle><circle class="b" cx="780" cy="35.5" r="4.2" style="--d: 30ms"></circle><circle class="b" cx="840" cy="31.5" r="4.2" style="--d: 1140ms"></circle><circle class="b" cx="900" cy="19.0" r="4.2" style="--d: 2250ms"></circle><circle class="b" cx="960" cy="12.5" r="4.2" style="--d: 960ms"></circle><circle class="b" cx="1020" cy="8.5" r="4.2" style="--d: 2070ms"></circle><circle class="b" cx="1080" cy="14.5" r="4.2" style="--d: 780ms"></circle><circle class="b" cx="1140" cy="18.5" r="4.2" style="--d: 1890ms"></circle></svg>
-
-        <div class="win w-photo" data-g="photos" style="--x: 20; --y: 46; --w: 420; --r: -1.5; --z: 4" onClick="{{ winOpen.varkala }}">
-          <button class="wbar" type="button" aria-label="Open: Varkala, on repeat"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">varkala_on_repeat.jpg</span><b class="wgo">open ↗</b></button>
-          <img src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" alt="Me at golden hour in Varkala" loading="lazy" style="height: 19.5em">
-          <p class="wcap">Cliffs, salt air, slow mornings. On repeat.</p>
+    <div class="pw" id="pwheel">
+      <div class="pw-rule"></div>
+      <p class="pw-sent"><button type="button" class="pw-w on" data-i="0">I draw</button>, <button type="button" class="pw-w" data-i="1">write about fashion</button>, <button type="button" class="pw-w" data-i="2">style outfits</button>, <button type="button" class="pw-w" data-i="3">chase sunsets</button>, <button type="button" class="pw-w" data-i="4">plan days around food</button>, <button type="button" class="pw-w" data-i="5">walk Stella and Leo</button>, and <button type="button" class="pw-w" data-i="6">make rooms feel like someone</button>.</p>
+      <div class="pw-rule"></div>
+      <div class="pw-row">
+        <div class="pw-reel" aria-hidden="false">
+          <span class="pw-mark" aria-hidden="true">V</span>
+          <div class="pw-disc"><button type="button" class="pw-slot" data-i="0" style="--a:0.000deg" aria-label="I draw"><img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="" loading="lazy"><i>1</i></button><button type="button" class="pw-slot" data-i="1" style="--a:51.429deg" aria-label="write about fashion"><img src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" alt="" loading="lazy"><i>2</i></button><button type="button" class="pw-slot" data-i="2" style="--a:102.857deg" aria-label="style outfits"><img src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" alt="" loading="lazy"><i>3</i></button><button type="button" class="pw-slot" data-i="3" style="--a:154.286deg" aria-label="chase sunsets"><img src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" alt="" loading="lazy"><i>4</i></button><button type="button" class="pw-slot" data-i="4" style="--a:205.714deg" aria-label="plan days around food"><img src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" alt="" loading="lazy"><i>5</i></button><button type="button" class="pw-slot" data-i="5" style="--a:257.143deg" aria-label="walk Stella and Leo"><img src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" alt="" loading="lazy"><i>6</i></button><button type="button" class="pw-slot" data-i="6" style="--a:308.571deg" aria-label="make rooms feel like someone"><img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="" loading="lazy"><i>7</i></button><span class="pw-hub" aria-hidden="true"><b>Jaanvi</b><em>disc 1 · 2026</em></span></div>
         </div>
-
-        <div class="win w-music" data-g="music" style="--x: 330; --y: 400; --w: 300; --r: 0; --z: 7" onClick="{{ winOpen.music }}">
-          <button class="wbar" type="button" aria-label="Open: On repeat: my music"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">On repeat</span><b class="wgo">open ↗</b></button>
-          <div class="wm-np"><span class="wm-disc" aria-hidden="true"><i></i></span><span><b>Sweet Disposition (Acoustic)</b><em>The Temper Trap</em></span></div>
-          <div class="wm-prog" aria-hidden="true"><i></i></div>
-          <p class="wm-pl">From my playlist “I cannot deny life is overwhelming”, 1,200+ songs</p>
-        </div>
-
-        <div class="win w-essay" data-g="writing" style="--x: 545; --y: 74; --w: 480; --r: 0; --z: 3" onClick="{{ winOpen.essay }}">
-          <button class="wbar tabs" type="button" aria-label="Open: my essay on fashion"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wtab on">The clothes we want…</span><span class="wtab">Pinterest</span><b class="wgo">open ↗</b></button>
-          <p class="url">cherrywarrior.substack.com</p>
-          <div class="ess">
-            <div><p class="ek">An essay I wrote</p><h3>The clothes we want vs. the clothes we’re allowed to wear</h3><p>What happens when Pinterest fashion meets a smaller Indian city?</p></div>
-            <img src="./assets/5055ce0c938db33750c2fa6bbf595e37.jpg" alt="One of my styled looks" loading="lazy">
-          </div>
-        </div>
-
-        <div class="win w-style" data-g="writing" style="--x: 650; --y: 4; --w: 430; --r: 2.5; --z: 2" onClick="{{ winOpen.styling }}">
-          <button class="wbar" type="button" aria-label="Open: Styling, for fun"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Styling, for fun</span><b class="wgo">open ↗</b></button>
-          <div class="g3"><img src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" alt="Look 01" loading="lazy"><img src="./assets/3ab91aeecf22834c12487a70dcdb0957.jpg" alt="Look 03" loading="lazy"><img src="./assets/5055ce0c938db33750c2fa6bbf595e37.jpg" alt="Look 02" loading="lazy"></div>
-        </div>
-
-        <div class="win w-dogs" data-g="pets" style="--x: 655; --y: 436; --w: 250; --r: 1.5; --z: 6" onClick="{{ winOpen.dogs }}">
-          <button class="wbar" type="button" aria-label="Open: Stella and Leo"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Stella and Leo</span><b class="wgo">open ↗</b></button>
-          <div class="chat"><img src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" alt="Leo and Stella together" loading="lazy"><p class="in">Stella is a stubborn beagle. Leo follows me everywhere.</p><p class="out">Our walks are the best part of my day.</p></div>
-        </div>
-
-        <div class="win w-food" data-g="food" style="--x: 912; --y: 404; --w: 268; --r: -2; --z: 4" onClick="{{ winOpen.food }}">
-          <button class="wbar" type="button" aria-label="Open: I plan days around food"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Board · I plan days around food</span><b class="wgo">open ↗</b></button>
-          <div class="g2"><img src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" alt="Ramen" loading="lazy" style="height: 8.6em"><img src="./assets/729882cdbc91d83b8c6fad40f1d955f1.jpg" alt="Dosa" loading="lazy" style="height: 6.4em"><img src="./assets/76aca100ea3bb93a287830baff5cd6f4.jpg" alt="Dumplings" loading="lazy" style="height: 6.4em; margin-top: -2.2em"><img src="./assets/1f3c234ad0dd95513290026be063191a.jpg" alt="Bao" loading="lazy" style="height: 8.6em"></div>
-        </div>
-
-        <div class="win w-notes" data-g="writing" style="--x: 30; --y: 480; --w: 290; --r: -3; --z: 5" onClick="{{ winOpen.think }}">
-          <button class="wbar" type="button" aria-label="Open: How I think"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">Notes · How I think</span><b class="wgo">open ↗</b></button>
-          <div class="nt"><p>Before a single screen:</p><p>why it matters → what it is → how it could work</p><p class="red">who · action · burden · risk</p></div>
-        </div>
-
-        <div class="win w-cam" data-g="photos" style="--x: 1012; --y: 150; --w: 180; --r: 4; --z: 5" onClick="{{ winOpen.camera }}">
-          <button class="wbar" type="button" aria-label="Open: I take a lot of pictures"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">camera_roll</span><b class="wgo">open ↗</b></button>
-          <img src="./assets/0e22a78525486aaecf1691981291a278.jpg" alt="A sunset I chased" loading="lazy" style="height: 12.5em">
-          <p class="wcap">1 of 12 · tap to flip</p>
-        </div>
-
-        <div class="win w-corner" data-g="photos" style="--x: 298; --y: 628; --w: 260; --r: 2; --z: 3" onClick="{{ winOpen.decor }}">
-          <button class="wbar" type="button" aria-label="Open: Rooms that feel like someone"><span class="wd r"></span><span class="wd y"></span><span class="wd g"></span><span class="wfile">my_corner.jpg</span><b class="wgo">open ↗</b></button>
-          <img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="My desk at night" loading="lazy" style="height: 8.6em">
-          <p class="wcap">Rooms that feel like someone.</p>
-        </div>
-
-        <!-- cute bits: my own cutouts, a few stickers, a speech bubble and some tape -->
-        <span class="tape" aria-hidden="true" style="--x: 168; --y: 34; --w: 110; --r: -5"></span>
-        <span class="tape pink" aria-hidden="true" style="--x: 990; --y: 396; --w: 92; --r: -6"></span>
-        <span class="tape" aria-hidden="true" style="--x: 120; --y: 470; --w: 92; --r: 3"></span>
-        <img class="stk" src="./assets/8ca02cadd53484c892e3a0a399b811e4.png" alt="" aria-hidden="true" style="--x: 356; --y: 20; --w: 150; --r: 12">
-        <img class="stk" src="./assets/aff3bb76c1f7406e858400e50f400a2b.png" alt="" aria-hidden="true" style="--x: 6; --y: 426; --w: 54; --r: -14">
-        <img class="stk" src="./assets/ded4bf03904df9c40de4fd190c429fc3.png" alt="" aria-hidden="true" style="--x: 1122; --y: 640; --w: 80; --r: 8">
-        <img class="stk" src="./assets/27e9ae21b3605973c8da48849b6bb747.png" alt="" aria-hidden="true" style="--x: 568; --y: 690; --w: 170; --r: -6">
-        <span class="stk" aria-hidden="true" style="--x: 596; --y: 372; --w: 46; --r: -12"><svg viewBox="0 0 40 36"><path d="M20 33 C 7 24, 2 17, 3.5 10 C 5 3, 14 1, 20 8.5 C 26 1, 35 3, 36.5 10 C 38 17, 33 24, 20 33 Z" fill="#E24A2B" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
-        <span class="stk" aria-hidden="true" style="--x: 514; --y: 30; --w: 36; --r: 10"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F3C643" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
-        <span class="stk" aria-hidden="true" style="--x: 1150; --y: 150; --w: 30; --r: -8"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F2A9B8" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
-        <span class="stk" aria-hidden="true" style="--x: 252; --y: 764; --w: 32; --r: 6"><svg viewBox="0 0 40 40"><path d="M20 3 L24.6 14.6 L37 15.4 L27.4 23.4 L30.6 35.6 L20 28.8 L9.4 35.6 L12.6 23.4 L3 15.4 L15.4 14.6 Z" fill="#F3C643" stroke="#FFFDF8" stroke-width="3" stroke-linejoin="round"></path></svg></span>
-        <span class="stk" aria-hidden="true" style="--x: 1036; --y: 34; --w: 40; --r: 0"><svg viewBox="0 0 40 40"><path d="M20 2 C 21.5 14, 26 18.5, 38 20 C 26 21.5, 21.5 26, 20 38 C 18.5 26, 14 21.5, 2 20 C 14 18.5, 18.5 14, 20 2 Z" fill="#E24A2B"></path><path d="M33 4 C 33.6 8, 35 9.4, 39 10 C 35 10.6, 33.6 12, 33 16 C 32.4 12, 31 10.6, 27 10 C 31 9.4, 32.4 8, 33 4 Z" fill="#F3C643"></path></svg></span>
-        <span class="stk" aria-hidden="true" style="--x: 872; --y: 424; --w: 42; --r: 10"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#FFFDF8"></circle><g fill="#2B2520"><ellipse cx="22" cy="27" rx="7.5" ry="6"></ellipse><ellipse cx="13" cy="19" rx="3" ry="3.8"></ellipse><ellipse cx="19" cy="13.5" rx="3" ry="3.8"></ellipse><ellipse cx="25.5" cy="13.5" rx="3" ry="3.8"></ellipse><ellipse cx="31.5" cy="19" rx="3" ry="3.8"></ellipse></g></svg></span>
-        <span class="stk bub" aria-hidden="true" style="--x: 300; --y: 308; --w: 120; --r: -4">hi, it’s me!</span>
+        <figure class="pw-big">
+          <div class="pw-ph"><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I draw"></div>
+          <figcaption><span class="pw-n">01 / 07</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn since I was little.</span><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all 8 drawings →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.decor }}">see my corner →</button></figcaption>
+        </figure>
       </div>
+      <div class="pw-rule"></div>
+      <p class="pw-foot"><span>On repeat: Sweet Disposition, The Temper Trap</span><button type="button" class="pw-music" onClick="{{ winOpen.music }}">play my playlist →</button></p>
+      <div class="pw-data" hidden><span data-src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" data-cap="Ink on paper. I’ve drawn since I was little."></span><span data-src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" data-cap="“The clothes we want vs. the clothes we’re allowed to wear”, an essay of mine."></span><span data-src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" data-cap="Styling, for fun. Look 01."></span><span data-src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" data-cap="Varkala. Cliffs, salt air, slow mornings."></span><span data-src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" data-cap="Ramen, dosa, dumplings. In that order, usually."></span><span data-src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" data-cap="A stubborn beagle and a shih tzu who follows me everywhere."></span><span data-src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" data-cap="My corner, at night."></span></div>
+      <div class="pw-drawings" hidden><span data-src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" data-cap="ink, on paper"></span><span data-src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" data-cap="ink, again"></span><span data-src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" data-cap="fruit, in colour pencil"></span><span data-src="./assets/bfa502176598f4f31f37a5352840304a.jpg" data-cap="a rose"></span><span data-src="./assets/541ddbf43ea7b2db4b00d9a1c2a54865.jpg" data-cap="an eye, in pencil"></span><span data-src="./assets/572ffceaaa3f3e4d377318c32ae99962.jpg" data-cap="lips, in colour pencil"></span><span data-src="./assets/bc7d925d22f32218ce524bd75db18922.jpg" data-cap="an owl, in ink"></span><span data-src="./assets/7287c6899b3a3bdfcfb273c8ce5f79a4.jpg" data-cap="a face, in pencil"></span></div>
     </div>
-          <div class="mb-zone mb-dz"><p class="mb-zt">I draw, and always have <i>· ink and pencil</i></p><div class="mb-dgrid"><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" data-cap="ink, on paper" style="--r:-2deg"><img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="A drawing of mine: ink, on paper" loading="lazy"><span>ink, on paper</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" data-cap="ink, again" style="--r:1.5deg"><img src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" alt="A drawing of mine: ink, again" loading="lazy"><span>ink, again</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" data-cap="fruit, in colour pencil" style="--r:-1deg"><img src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" alt="A drawing of mine: fruit, in colour pencil" loading="lazy"><span>fruit, in colour pencil</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/bfa502176598f4f31f37a5352840304a.jpg" data-cap="a rose" style="--r:2deg"><img src="./assets/bfa502176598f4f31f37a5352840304a.jpg" alt="A drawing of mine: a rose" loading="lazy"><span>a rose</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/541ddbf43ea7b2db4b00d9a1c2a54865.jpg" data-cap="an eye, in pencil" style="--r:-1.5deg"><img src="./assets/541ddbf43ea7b2db4b00d9a1c2a54865.jpg" alt="A drawing of mine: an eye, in pencil" loading="lazy"><span>an eye, in pencil</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/572ffceaaa3f3e4d377318c32ae99962.jpg" data-cap="lips, in colour pencil" style="--r:1deg"><img src="./assets/572ffceaaa3f3e4d377318c32ae99962.jpg" alt="A drawing of mine: lips, in colour pencil" loading="lazy"><span>lips, in colour pencil</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/bc7d925d22f32218ce524bd75db18922.jpg" data-cap="an owl, in ink" style="--r:-2.5deg"><img src="./assets/bc7d925d22f32218ce524bd75db18922.jpg" alt="A drawing of mine: an owl, in ink" loading="lazy"><span>an owl, in ink</span></button><button class="mb-card mb-dr" type="button" data-g="drawings" data-src="./assets/7287c6899b3a3bdfcfb273c8ce5f79a4.jpg" data-cap="a face, in pencil" style="--r:1.5deg"><img src="./assets/7287c6899b3a3bdfcfb273c8ce5f79a4.jpg" alt="A drawing of mine: a face, in pencil" loading="lazy"><span>a face, in pencil</span></button></div></div>
-          <div class="mb-zone mb-pz"><p class="mb-zt">I take a lot of pictures <i>· tap one</i></p><div class="mb-pgrid"><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" data-cap="a window in Majnu ka Tila"><img src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" alt="a window in Majnu ka Tila" loading="lazy" style="aspect-ratio: 300 / 511"><span>a window in Majnu ka Tila</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/48f60c4544117229b45f77519109b174.jpg" data-cap="boats at sunset"><img src="./assets/48f60c4544117229b45f77519109b174.jpg" alt="boats at sunset" loading="lazy" style="aspect-ratio: 300 / 400"><span>boats at sunset</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/1ab1af608063f9a496b896c13a81ea33.jpg" data-cap="look 04"><img src="./assets/1ab1af608063f9a496b896c13a81ea33.jpg" alt="look 04" loading="lazy" style="aspect-ratio: 292 / 520"><span>look 04</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/e56676b27480c57f0c59e81db2a3bb93.jpg" data-cap="from a bus window"><img src="./assets/e56676b27480c57f0c59e81db2a3bb93.jpg" alt="from a bus window" loading="lazy" style="aspect-ratio: 300 / 178"><span>from a bus window</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/f595009c016b717a50874495d06e5910.jpg" data-cap="the other desk"><img src="./assets/f595009c016b717a50874495d06e5910.jpg" alt="the other desk" loading="lazy" style="aspect-ratio: 300 / 169"><span>the other desk</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/656316ea6e5c0a174a1520e37a8ed221.jpg" data-cap="a yellow backpack, passing"><img src="./assets/656316ea6e5c0a174a1520e37a8ed221.jpg" alt="a yellow backpack, passing" loading="lazy" style="aspect-ratio: 300 / 345"><span>a yellow backpack, passing</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/0fb05fbebcf8c70f93ca011235372019.jpg" data-cap="a street of gold shops"><img src="./assets/0fb05fbebcf8c70f93ca011235372019.jpg" alt="a street of gold shops" loading="lazy" style="aspect-ratio: 300 / 511"><span>a street of gold shops</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/62c291e8934c76ca4f052f71f12e15a2.jpg" data-cap="pasta I made"><img src="./assets/62c291e8934c76ca4f052f71f12e15a2.jpg" alt="pasta I made" loading="lazy" style="aspect-ratio: 300 / 400"><span>pasta I made</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/d64c5ff12e113eb6f9b41274a38c920f.jpg" data-cap="a reflection, in green"><img src="./assets/d64c5ff12e113eb6f9b41274a38c920f.jpg" alt="a reflection, in green" loading="lazy" style="aspect-ratio: 300 / 485"><span>a reflection, in green</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/9c0aaed4fb830d734ad6e167170b732b.jpg" data-cap="sunburnt and happy"><img src="./assets/9c0aaed4fb830d734ad6e167170b732b.jpg" alt="sunburnt and happy" loading="lazy" style="aspect-ratio: 300 / 400"><span>sunburnt and happy</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/76c37260b40cfd24c00945e1d7a84bda.jpg" data-cap="a dinner, through the stairs"><img src="./assets/76c37260b40cfd24c00945e1d7a84bda.jpg" alt="a dinner, through the stairs" loading="lazy" style="aspect-ratio: 290 / 520"><span>a dinner, through the stairs</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/d8a054a2351f0252e209cf8e448b4ace.jpg" data-cap="the whole corner"><img src="./assets/d8a054a2351f0252e209cf8e448b4ace.jpg" alt="the whole corner" loading="lazy" style="aspect-ratio: 300 / 225"><span>the whole corner</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/1cf2af17624a567fc4fce3e12b308d59.jpg" data-cap="look 05"><img src="./assets/1cf2af17624a567fc4fce3e12b308d59.jpg" alt="look 05" loading="lazy" style="aspect-ratio: 300 / 400"><span>look 05</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/483e5a7857f8091d5646600205d0c7d1.jpg" data-cap="a striped awning"><img src="./assets/483e5a7857f8091d5646600205d0c7d1.jpg" alt="a striped awning" loading="lazy" style="aspect-ratio: 300 / 313"><span>a striped awning</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/af0fff1969c41c873a3224ad3781b12d.jpg" data-cap="something cold"><img src="./assets/af0fff1969c41c873a3224ad3781b12d.jpg" alt="something cold" loading="lazy" style="aspect-ratio: 300 / 400"><span>something cold</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/63fd718ff72c8c936120db134db740f7.jpg" data-cap="under the walkway"><img src="./assets/63fd718ff72c8c936120db134db740f7.jpg" alt="under the walkway" loading="lazy" style="aspect-ratio: 300 / 372"><span>under the walkway</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/e69a1aeaedb03608ff5e6850502e37a0.jpg" data-cap="that corner"><img src="./assets/e69a1aeaedb03608ff5e6850502e37a0.jpg" alt="that corner" loading="lazy" style="aspect-ratio: 300 / 400"><span>that corner</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/52cf977324c92d30e2bfc7eae21c8b73.jpg" data-cap="look 06"><img src="./assets/52cf977324c92d30e2bfc7eae21c8b73.jpg" alt="look 06" loading="lazy" style="aspect-ratio: 300 / 400"><span>look 06</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/9543b3ab305bfb6c308d9955df26d4f5.jpg" data-cap="a street I walked past"><img src="./assets/9543b3ab305bfb6c308d9955df26d4f5.jpg" alt="a street I walked past" loading="lazy" style="aspect-ratio: 292 / 520"><span>a street I walked past</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/e6fa8a05a74459c862a666b77be07a35.jpg" data-cap="Diwali, at home"><img src="./assets/e6fa8a05a74459c862a666b77be07a35.jpg" alt="Diwali, at home" loading="lazy" style="aspect-ratio: 300 / 400"><span>Diwali, at home</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/f007b1f8c6d5208e30aa25a6ec87b3cd.jpg" data-cap="an anklet"><img src="./assets/f007b1f8c6d5208e30aa25a6ec87b3cd.jpg" alt="an anklet" loading="lazy" style="aspect-ratio: 300 / 293"><span>an anklet</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/e2f1c6b67ca7899df25a7790b62c61c6.jpg" data-cap="dosa, again"><img src="./assets/e2f1c6b67ca7899df25a7790b62c61c6.jpg" alt="dosa, again" loading="lazy" style="aspect-ratio: 300 / 400"><span>dosa, again</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/632e7fe4b35fc8dd921102597b11a90b.jpg" data-cap="a sunset I chased"><img src="./assets/632e7fe4b35fc8dd921102597b11a90b.jpg" alt="a sunset I chased" loading="lazy" style="aspect-ratio: 300 / 225"><span>a sunset I chased</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/d8af56b8a652a19ccfb3d46377045f61.jpg" data-cap="up close"><img src="./assets/d8af56b8a652a19ccfb3d46377045f61.jpg" alt="up close" loading="lazy" style="aspect-ratio: 300 / 169"><span>up close</span></button><button class="mb-card mb-ph" type="button" data-g="photos" data-src="./assets/77b8a392c85d0a44e73ceba039f24ea0.jpg" data-cap="the wave wall"><img src="./assets/77b8a392c85d0a44e73ceba039f24ea0.jpg" alt="the wave wall" loading="lazy" style="aspect-ratio: 300 / 344"><span>the wave wall</span></button></div></div>
-        </div>
-        <nav class="mb-ix" aria-label="Jump to"><button type="button" data-k="all" class="on"><span>01</span>All</button><button type="button" data-k="drawings" class=""><span>02</span>Drawings</button><button type="button" data-k="writing" class=""><span>03</span>Writing</button><button type="button" data-k="music" class=""><span>04</span>Music</button><button type="button" data-k="pets" class=""><span>05</span>Stella and Leo</button><button type="button" data-k="food" class=""><span>06</span>Food</button><button type="button" data-k="photos" class=""><span>07</span>Photos</button></nav>
-        <div class="mb-zoom" aria-hidden="true"><button type="button" data-z="-1" aria-label="Zoom out">−</button><button type="button" data-z="1" aria-label="Zoom in">+</button></div>
-        <p class="mb-more" aria-hidden="true">more this way →</p>
-      </div>
-    </div>
-    <p class="hintline"><span class="mouse-only">drag to look around · click anything to open it</span><span class="touch-only">pick a group, then tap anything to open it</span></p>
   </section>
   <!-- desktop: the open bag story shows as a big window over the page, so photos are easy to see -->
       <sc-if value="{{ storyOpen }}" hint-placeholder-val="{{ false }}">
@@ -4775,69 +4704,47 @@ class Component extends DCLogic {
 })();
 </script>
 
+
 <script>
-/* the About moodboard: drag, glide to a group, zoom, and open things big */
+/* the About photo wheel */
 (function(){
-  const W=3260,H=1380;
   function setup(){
-    const root=document.getElementById('mboard'); if(!root||root.dataset.mb) return; root.dataset.mb='1';
-    const vp=root.querySelector('.mb-vp'), cv=root.querySelector('.mb-cv'), ix=root.querySelector('.mb-ix');
-    const narrow=()=>matchMedia('(max-width:640px)').matches;
-    let x=0,y=0,k=1;
-    const clamp=()=>{const vw=vp.clientWidth,vh=vp.clientHeight,cw=W*k,ch=H*k;
-      x=cw<=vw?(vw-cw)/2:Math.min(0,Math.max(vw-cw,x)); y=ch<=vh?(vh-ch)/2:Math.min(0,Math.max(vh-ch,y));};
-    const apply=(glide)=>{if(narrow()){cv.style.transform='';return;} clamp(); cv.classList.toggle('glide',!!glide); cv.style.transform=`translate(${x}px,${y}px) scale(${k})`;};
-    const start=()=>{k=Math.max(.5,Math.min(1,(vp.clientHeight-20)/980)); x=0; y=0; apply(false);};
-    const boxOf=(els)=>{const r=cv.getBoundingClientRect(); let a=1e9,b=1e9,c=-1e9,d=-1e9;
-      els.forEach(e=>{const q=e.getBoundingClientRect(); a=Math.min(a,(q.left-r.left)/k); b=Math.min(b,(q.top-r.top)/k); c=Math.max(c,(q.right-r.left)/k); d=Math.max(d,(q.bottom-r.top)/k);}); return [a,b,c,d];};
-    const focusOn=(g)=>{
-      [...ix.children].forEach(bt=>bt.classList.toggle('on',bt.dataset.k===g));
-      const all=[...cv.querySelectorAll('[data-g]')]; all.forEach(e=>e.classList.toggle('hit',g!=='all'&&e.dataset.g===g)); cv.classList.toggle('focus',g!=='all');
-      const hits=all.filter(e=>e.dataset.g===g);
-      if(narrow()){ const t=g==='all'?cv:hits[0]; if(t) t.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}); return; }
-      vp.classList.add('moved');
-      if(g==='all'||!hits.length){k=Math.min((vp.clientWidth-40)/W,(vp.clientHeight-40)/H); x=0;y=0; apply(true); return;}
-      const [a,b,c,d]=boxOf(hits), pad=80, vw=vp.clientWidth-230, vh=vp.clientHeight;
-      k=Math.max(.35,Math.min(1,(vw-pad)/(c-a),(vh-pad)/(d-b)));
-      x=(vw-(c-a)*k)/2-a*k+10; y=(vh-(d-b)*k)/2-b*k; apply(true);
-    };
-    ix.addEventListener('click',e=>{const bt=e.target.closest('button'); if(bt) focusOn(bt.dataset.k);});
-    root.querySelector('.mb-zoom').addEventListener('click',e=>{const bt=e.target.closest('button'); if(!bt) return;
-      const f=bt.dataset.z==='1'?1.25:.8, cx=vp.clientWidth/2, cy=vp.clientHeight/2, nk=Math.max(.25,Math.min(1.4,k*f));
-      x=cx-(cx-x)*nk/k; y=cy-(cy-y)*nk/k; k=nk; vp.classList.add('moved'); apply(true);});
-    // dragging
-    let down=false,sx=0,sy=0,bx=0,by=0,moved=false;
-    vp.addEventListener('pointerdown',e=>{ if(narrow()||e.button!==0||e.target.closest('.mb-ix,.mb-zoom,iframe,a')) return;
-      down=true; moved=false; sx=e.clientX; sy=e.clientY; bx=x; by=y; });
-    window.addEventListener('pointermove',e=>{ if(!down) return; const dx=e.clientX-sx, dy=e.clientY-sy;
-      if(!moved&&Math.hypot(dx,dy)>6){moved=true; vp.classList.add('drag','moved');}
-      if(moved){x=bx+dx; y=by+dy; apply(false);} });
-    window.addEventListener('pointerup',()=>{ if(!down) return; down=false; vp.classList.remove('drag'); if(moved) setTimeout(()=>{moved=false;},0); });
-    vp.addEventListener('click',e=>{ if(moved){e.stopPropagation(); e.preventDefault();} },true);
-    vp.addEventListener('dragstart',e=>e.preventDefault());
-    // trackpad sideways scroll pans; pinch or ctrl+wheel zooms; plain up/down keeps scrolling the page
-    vp.addEventListener('wheel',e=>{ if(narrow()) return;
-      if(e.ctrlKey||e.metaKey){ e.preventDefault(); const r=vp.getBoundingClientRect(), cx=e.clientX-r.left, cy=e.clientY-r.top, nk=Math.max(.25,Math.min(1.4,k*(e.deltaY<0?1.08:.93)));
-        x=cx-(cx-x)*nk/k; y=cy-(cy-y)*nk/k; k=nk; apply(false); return; }
-      if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){ e.preventDefault(); x-=(e.shiftKey?e.deltaY:e.deltaX); y-=(e.shiftKey?0:e.deltaY*0); vp.classList.add('moved'); apply(false);} },{passive:false});
-    vp.addEventListener('keydown',e=>{ const m={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key]; if(!m||narrow()) return; e.preventDefault(); x+=m[0]; y+=m[1]; vp.classList.add('moved'); apply(true);});
-    // open a drawing or photo big
-    const lb=(card)=>{ const g=card.dataset.g, list=[...cv.querySelectorAll('.mb-card[data-g="'+g+'"]')]; let i=list.indexOf(card);
-      const o=document.createElement('div'); o.className='mb-lb'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true');
+    const root=document.getElementById('pwheel'); if(!root||root.dataset.on) return; root.dataset.on='1';
+    const disc=root.querySelector('.pw-disc'), hub=root.querySelector('.pw-hub'), words=[...root.querySelectorAll('.pw-w')], mores=[...root.querySelectorAll('.pw-more')];
+    const data=[...root.querySelectorAll('.pw-data span')], img=root.querySelector('.pw-img'), cap=root.querySelector('.pw-cap'), num=root.querySelector('.pw-n');
+    const N=data.length, step=360/N; let cur=0, turn=0, timer=null, user=false;
+    const go=(i)=>{ if(i===cur&&turn!==0) return; let d=((i-cur)%N+N)%N; if(d>N/2) d-=N; turn-=d*step; cur=i;
+      disc.style.transform='rotate('+turn+'deg)'; hub.style.transform='rotate('+(-turn)+'deg)';
+      words.forEach((w,j)=>{w.classList.toggle('on',j===i); w.setAttribute('aria-pressed',j===i?'true':'false');});
+      mores.forEach((m,j)=>m.classList.toggle('on',j===i));
+      img.classList.add('fade'); setTimeout(()=>{ img.src=data[i].dataset.src; img.alt=words[i].textContent; img.classList.remove('fade'); },220);
+      cap.textContent=data[i].dataset.cap; num.textContent='0'+(i+1)+' / 0'+N; };
+    const pick=(i)=>{ user=true; clearInterval(timer); timer=null; go(i); };
+    words.forEach((w,i)=>w.addEventListener('click',()=>pick(i)));
+    root.querySelectorAll('.pw-slot').forEach(sl=>sl.addEventListener('click',()=>pick(+sl.dataset.i)));
+    // left alone, the wheel turns by itself while it is on screen
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const startAuto=()=>{ if(user||reduce||timer) return; timer=setInterval(()=>go((cur+1)%N),3200); };
+    const stopAuto=()=>{ clearInterval(timer); timer=null; };
+    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?startAuto():stopAuto()),{threshold:.35}).observe(root);
+    root.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') stopAuto(); });
+    root.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') startAuto(); });
+    // all 8 drawings, opened big
+    const draw=[...root.querySelectorAll('.pw-drawings span')];
+    root.addEventListener('click',e=>{ const b=e.target.closest('[data-lb="drawings"]'); if(!b) return; let i=0;
+      const o=document.createElement('div'); o.className='mb-lb'; o.setAttribute('role','dialog'); o.setAttribute('aria-modal','true'); o.setAttribute('aria-label','My drawings');
       o.innerHTML='<figure><img alt=""><figcaption></figcaption></figure><button class="p" type="button" aria-label="Previous">‹</button><button class="n" type="button" aria-label="Next">›</button><button class="x" type="button" aria-label="Close">×</button>';
-      const im=o.querySelector('img'), cap=o.querySelector('figcaption');
-      const show=()=>{const c=list[i]; im.src=c.dataset.src; im.alt=c.dataset.cap; cap.textContent=c.dataset.cap;};
-      const close=()=>{o.remove(); document.removeEventListener('keydown',key); card.focus();};
-      const key=(e)=>{ if(e.key==='Escape') close(); if(e.key==='ArrowRight'){i=(i+1)%list.length;show();} if(e.key==='ArrowLeft'){i=(i-1+list.length)%list.length;show();} };
-      o.addEventListener('click',e=>{ if(e.target===o||e.target.classList.contains('x')) close(); else if(e.target.classList.contains('n')){i=(i+1)%list.length;show();} else if(e.target.classList.contains('p')){i=(i-1+list.length)%list.length;show();} });
-      document.addEventListener('keydown',key); document.body.appendChild(o); show(); o.querySelector('.x').focus(); };
-    cv.addEventListener('click',e=>{ const c=e.target.closest('.mb-card'); if(c) lb(c); });
-    // the "see my board" link on the About sheet
-    document.addEventListener('click',e=>{ const a=e.target.closest('a[data-mb]'); if(!a) return; e.preventDefault(); root.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>focusOn(a.dataset.mb),500); });
-    window.addEventListener('resize',()=>apply(false));
-    start();
+      const im=o.querySelector('img'), fc=o.querySelector('figcaption');
+      const show=()=>{ im.src=draw[i].dataset.src; im.alt=draw[i].dataset.cap; fc.textContent=draw[i].dataset.cap+'  ·  '+(i+1)+' of '+draw.length; };
+      const close=()=>{ o.remove(); document.removeEventListener('keydown',key); b.focus(); };
+      const key=(ev)=>{ if(ev.key==='Escape') close(); if(ev.key==='ArrowRight'){i=(i+1)%draw.length;show();} if(ev.key==='ArrowLeft'){i=(i-1+draw.length)%draw.length;show();} };
+      o.addEventListener('click',ev=>{ const t=ev.target; if(t===o||t.classList.contains('x')) close(); else if(t.classList.contains('n')){i=(i+1)%draw.length;show();} else if(t.classList.contains('p')){i=(i-1+draw.length)%draw.length;show();} });
+      document.addEventListener('keydown',key); document.body.appendChild(o); show(); o.querySelector('.x').focus(); });
+    // the link on the About sheet
+    document.addEventListener('click',e=>{ const a=e.target.closest('a[data-pw]'); if(!a) return; e.preventDefault(); root.scrollIntoView({behavior:'smooth',block:'center'}); });
+    go(0);
   }
-  const t=setInterval(()=>{ const r=document.getElementById('mboard'); if(r&&!r.dataset.mb) setup(); },400);
+  setInterval(()=>{ const r=document.getElementById('pwheel'); if(r&&!r.dataset.on) setup(); },400);
 })();
 </script>
 </body>
