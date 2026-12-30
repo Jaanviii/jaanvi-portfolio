@@ -2397,6 +2397,28 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .cd-deck[data-t="sky"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%) !important;background-color:transparent !important}
 .cd-mini.t-sky{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%)}
 .cd-tick[data-t="sky"]{--c:linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%)}
+
+/* WHERE I'VE WORKED: its own white page, before the canteen (after Megan Yap's About) */
+.wk{position:relative;z-index:4;background:#FCFCFA;color:#2B2520;padding:96px 0 90px}
+.wk-in{max-width:1120px;margin:0 auto;padding:0 56px}
+.wk-eye{margin:0 0 26px;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
+.wk .cn-info{margin-top:0;padding-top:28px;border-top:1px solid rgba(43,37,32,.12)}
+.wk .ci-bio{color:#2B2520}
+.wk .ci-h{color:#8A8076}
+.wk .ex-y{color:#8A8076}
+.wk .ex-c b{color:#2B2520}
+.wk .ex-c i{color:#6B625A}
+.wk .ci-now{color:#4E463E;border-top-color:rgba(43,37,32,.12)}
+.wk .ci-btn{border-color:rgba(43,37,32,.35);color:#2B2520}
+.wk .ci-btn:first-child{background:#2B2520;color:#FCFCFA;border-color:#2B2520}
+.wk .ci-btn:hover{background:#2B2520;color:#FCFCFA;border-color:#2B2520}
+.pf.night .wk{background:#0F1730;color:#ECE5D9}
+.pf.night .wk .ci-bio,.pf.night .wk .ex-c b{color:#ECE5D9}
+.pf.night .wk .ex-c i,.pf.night .wk .ci-now{color:#A9B2C8}
+.pf.night .wk .cn-info,.pf.night .wk .ci-now{border-top-color:rgba(255,255,255,.14)}
+.pf.night .wk .ci-btn{border-color:rgba(255,255,255,.4);color:#ECE5D9}
+.pf.night .wk .ci-btn:first-child,.pf.night .wk .ci-btn:hover{background:#ECE5D9;color:#0F1730;border-color:#ECE5D9}
+@media (max-width:640px){.wk{padding:70px 0 64px}.wk-in{padding:0 18px}}
 </style>
 </helmet>
 
@@ -2860,6 +2882,23 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </article>
       </sc-if>
 
+  <!-- where I've worked: a quiet white page between the About section and the canteen -->
+  <section class="wk sec" id="worked">
+    <div class="wk-in">
+      <p class="wk-eye">Where I’ve worked</p>
+        <div class="cn-info">
+        <p class="ci-bio">Jaanvi is a product designer who asks a lot of questions, mostly about AI.<br><br>Trained in textiles at NIFT, now designing AI tools.</p>
+        <div><p class="ci-h">Experience</p><ul class="ci-list"><li><span class="ex-y">2026</span><span class="ex-c"><b>Testsigma</b><i>Product designer</i></span></li><li><span class="ex-y">2025</span><span class="ex-c"><b>Crossbo</b><i>Product designer</i></span></li><li><span class="ex-y">2024–25</span><span class="ex-c"><b>Truflo</b><i>Product design trainee</i></span></li><li><span class="ex-y">2023–24</span><span class="ex-c"><b>Stimuler · Pepper Square · Jewellers.live</b><i>Design and research intern</i></span></li></ul></div>
+        <div><p class="ci-h">Education</p><ul class="ci-list"><li><span class="ex-y">2018–22</span><span class="ex-c"><b>NIFT Hyderabad</b><i>B.Des, Textiles and Communication Design</i></span></li><li><span class="ex-y"></span><span class="ex-c"><b>Growthschool</b><i>UX Mastery course</i></span></li></ul></div>
+      </div>
+        <p class="ci-now">Right now, I’d love a team where I get to talk to real users and design for AI.</p>
+        <div class="ci-btns">
+        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
+        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
+        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
+    </div>
+  </section>
   <!-- FOOTER: the trail canteen. Every hike ends somewhere with chai. Fill in your member card, order a conversation. -->
   <footer class="talk denim" id="contact">
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
@@ -2923,17 +2962,6 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </div>
       </div>
 
-      <div class="cn-info">
-        <p class="ci-bio">Jaanvi is a product designer who asks a lot of questions, mostly about AI.<br><br>Trained in textiles at NIFT, now designing AI tools.</p>
-        <div><p class="ci-h">Experience</p><ul class="ci-list"><li><span class="ex-y">2026</span><span class="ex-c"><b>Testsigma</b><i>Product designer</i></span></li><li><span class="ex-y">2025</span><span class="ex-c"><b>Crossbo</b><i>Product designer</i></span></li><li><span class="ex-y">2024–25</span><span class="ex-c"><b>Truflo</b><i>Product design trainee</i></span></li><li><span class="ex-y">2023–24</span><span class="ex-c"><b>Stimuler · Pepper Square · Jewellers.live</b><i>Design and research intern</i></span></li></ul></div>
-        <div><p class="ci-h">Education</p><ul class="ci-list"><li><span class="ex-y">2018–22</span><span class="ex-c"><b>NIFT Hyderabad</b><i>B.Des, Textiles and Communication Design</i></span></li><li><span class="ex-y"></span><span class="ex-c"><b>Growthschool</b><i>UX Mastery course</i></span></li></ul></div>
-      </div>
-      <p class="ci-now">Right now, I’d love a team where I get to talk to real users and design for AI.</p>
-      <div class="ci-btns">
-        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
-        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
-        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
     <div class="talk-foot">
