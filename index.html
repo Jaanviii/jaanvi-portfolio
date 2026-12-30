@@ -2514,6 +2514,31 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   .cc-card{width:min(360px,80vw)}
   .cc-title{font-size:36px}.cc-note{font-size:12px;left:11%;right:11%}
 }
+/* CANTEEN, calm postcard: warm paper with fine pinstripes, a scallop-edged member card, typed notes, a few felt dots */
+#contact .cn-bg{background:#EFEBE3 !important;background-image:repeating-linear-gradient(90deg,transparent 0 54px,#E1DBCF 54px 57px) !important}
+#contact.talk.denim{background:#EFEBE3 !important}
+.pf.night #contact.talk.denim{background:#EFEBE3 !important}
+.cn-dot{position:absolute;width:44px;height:44px;border-radius:50%;background:#E8604A;box-shadow:4px 3px 0 #F6B7C1;
+  background-image:radial-gradient(circle at 30% 30%,rgba(255,255,255,.18),transparent 55%),url(./assets/8f257142f3025c918627c151d2ff2694.svg);background-blend-mode:normal,multiply}
+#contact .cn3-head{width:min(800px,100%);margin:0 auto;padding:0;background:none;box-shadow:none;rotate:0deg;text-align:left}
+#contact .cn3-head .cn-eye,#contact .cn3-head .cn-h,#contact .cn3-head .cn-sub{max-width:360px;font:500 14px/1.45 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#B23A22;margin:0}
+#contact .cn3-head .cn-eye{opacity:.7;margin-bottom:6px}
+#contact .cn3-head .cn-h i{font-style:normal;color:inherit}
+#contact .cn3-head .cn-sub{margin-top:14px;color:#6E5A50}
+#contact .cn3-row{width:min(800px,100%);margin:36px auto 0;grid-template-columns:360px 360px;justify-content:space-between;gap:40px}
+#contact .cc-cw{filter:drop-shadow(0 1px 1px rgba(60,40,20,.14)) drop-shadow(0 12px 18px rgba(60,40,20,.14));rotate:0deg}
+#contact .cc-card{--s:9px;padding:0;background:#FFFDF8;
+  -webkit-mask:radial-gradient(circle var(--s),#000 97%,#0000) 0 0/calc(2*var(--s)) calc(2*var(--s)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--s)) calc(100% - 2*var(--s)) no-repeat;
+  mask:radial-gradient(circle var(--s),#000 97%,#0000) 0 0/calc(2*var(--s)) calc(2*var(--s)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--s)) calc(100% - 2*var(--s)) no-repeat}
+#contact .cc-card::before{inset:20px}
+#contact .cn-slip .gcheck{transform:none !important;box-shadow:0 1px 1px rgba(60,40,20,.14),0 12px 18px rgba(60,40,20,.14) !important}
+#contact .cn3-row .cn-slip{margin-top:0;display:flex;flex-direction:column;align-items:center;gap:14px}
+#contact .cn-slip .cst-tray{margin-top:34px}
+#contact .cc-hint{padding:0;background:none;box-shadow:none;rotate:0deg;font:500 11.5px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase;color:#8A7A6E}
+#contact .cn-love{width:min(800px,100%);margin:34px auto 0;text-align:right;font:500 14px/1.45 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;text-transform:uppercase;color:#B23A22}
+#contact .talk-foot{background:none;box-shadow:none}
+@media (max-width:900px){#contact .cn3-row{grid-template-columns:1fr;justify-items:center}#contact .cn3-head,#contact .cn-love{width:min(360px,100%)}}
+@media (max-width:640px){.cn-dot{width:30px;height:30px;box-shadow:3px 2px 0 #F6B7C1}.cn-dot:not(.cn-dm){display:none}#contact .cn3-head .cn-eye,#contact .cn3-head .cn-h,#contact .cn3-head .cn-sub,#contact .cn-love{font-size:12.5px}}
 /* stickers to paste on the member card */
 .tk{--r:16px;-webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom right;
   -webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}
@@ -3051,10 +3076,10 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
     </div>
   </section>
   <footer class="talk denim" id="contact">
-    <div class="cn-bg" aria-hidden="true"></div>
+    <div class="cn-bg" aria-hidden="true"><i class="cn-dot cn-dm" style="left:9%;top:14%"></i><i class="cn-dot" style="left:87%;top:9%"></i><i class="cn-dot" style="left:4%;top:46%"></i><i class="cn-dot" style="left:94%;top:38%"></i><i class="cn-dot" style="left:15%;top:82%"></i><i class="cn-dot cn-dm" style="left:83%;top:74%"></i><i class="cn-dot cn-dm" style="left:50%;top:4%"></i><i class="cn-dot" style="left:60%;top:93%"></i></div>
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
     <div class="canteen cn2" ref="{{ canteenRef }}">
-        <div class="cn-intro cn3-head tl-tag">
+        <div class="cn-intro cn3-head">
           <p class="cn-eye">End of the trail</p>
           <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
           <p class="cn-sub">Doodle on your card, tick what you’re in the mood for, and I’ll write back.</p>
@@ -3078,15 +3103,6 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           <div class="cc-box" role="group" aria-label="Pick a crayon"><button type="button" class="cc-cray on" data-c="#D9342B" style="--c:#D9342B" aria-label="Red crayon"><span></span></button><button type="button" class="cc-cray" data-c="#2E9E4F" style="--c:#2E9E4F" aria-label="Green crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F2B705" style="--c:#F2B705" aria-label="Yellow crayon"><span></span></button><button type="button" class="cc-cray" data-c="#6C9BD8" style="--c:#6C9BD8" aria-label="Blue crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F28AB3" style="--c:#F28AB3" aria-label="Pink crayon"><span></span></button><button type="button" class="cc-clear" hidden>clear</button></div>
           <p class="cc-hint">pick a crayon and draw on the card</p>
 
-          <div class="cst-tray" aria-label="Stickers: drag one onto your card">
-            <div class="cst" data-s="hi" style="--rot:-6deg"><div class="tk tk-o"><div class="tk tk-red"><div class="tk tk-in"><span class="cst-hi">Hi,<br>hello!</span></div></div></div></div>
-            <div class="cst" data-s="ast" style="--rot:8deg"><svg viewBox="0 0 80 80"><g stroke-linecap="round"><path d="M40 10V70M14 25L66 55M14 55L66 25" stroke="#fff" stroke-width="22"/><path d="M40 10V70M14 25L66 55M14 55L66 25" stroke="#E24A2B" stroke-width="11"/></g></svg></div>
-            <div class="cst" data-s="ring" style="--rot:-4deg"><svg viewBox="0 0 100 100"><defs><path id="cstRing" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"/></defs><circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="44" fill="#FFF8EC" stroke="#E24A2B" stroke-width="3.5"/><text font-family="Instrument Sans,sans-serif" font-weight="700" font-size="8" letter-spacing=".8" fill="#E24A2B"><textPath href="#cstRing">YOU MADE IT ✶ END OF THE TRAIL ✶ </textPath></text><path d="M50 40 l2.6 6 6.4.4 -5 4 1.7 6.3 -5.7-3.6 -5.7 3.6 1.7-6.3 -5-4 6.4-.4Z" fill="#F4C84A" stroke="#E24A2B" stroke-width="1"/></svg></div>
-            <div class="cst" data-s="burst" style="--rot:5deg"><svg viewBox="0 0 110 110"><path d="M105.0,55.0L89.8,64.3L98.3,80.0L80.5,80.5L80.0,98.3L64.3,89.8L55.0,105.0L45.7,89.8L30.0,98.3L29.5,80.5L11.7,80.0L20.2,64.3L5.0,55.0L20.2,45.7L11.7,30.0L29.5,29.5L30.0,11.7L45.7,20.2L55.0,5.0L64.3,20.2L80.0,11.7L80.5,29.5L98.3,30.0L89.8,45.7Z" fill="#fff"/><path transform="translate(3 3)" d="M99.0,55.0L84.9,63.0L93.1,77.0L76.9,76.9L77.0,93.1L63.0,84.9L55.0,99.0L47.0,84.9L33.0,93.1L33.1,76.9L16.9,77.0L25.1,63.0L11.0,55.0L25.1,47.0L16.9,33.0L33.1,33.1L33.0,16.9L47.0,25.1L55.0,11.0L63.0,25.1L77.0,16.9L76.9,33.1L93.1,33.0L84.9,47.0Z" fill="#E24A2B"/><path d="M99.0,55.0L84.9,63.0L93.1,77.0L76.9,76.9L77.0,93.1L63.0,84.9L55.0,99.0L47.0,84.9L33.0,93.1L33.1,76.9L16.9,77.0L25.1,63.0L11.0,55.0L25.1,47.0L16.9,33.0L33.1,33.1L33.0,16.9L47.0,25.1L55.0,11.0L63.0,25.1L77.0,16.9L76.9,33.1L93.1,33.0L84.9,47.0Z" fill="#CBC8F2"/><text x="55" y="62" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-weight="700" font-size="25" fill="#E24A2B" transform="rotate(-10 55 55)">chai?</text></svg></div>
-            <div class="cst" data-s="pass" style="--rot:-3deg"><div class="tk tk-o"><div class="tk tk-red"><div class="tk tk-in tk-lav"><span class="cst-pass">GOOD FOR ONE<br><s>COFFEE</s> HONEST CHAT</span></div></div></div></div>
-            <div class="cst" data-s="tree" style="--rot:7deg"><svg viewBox="0 0 100 106"><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="none" stroke="#E24A2B" stroke-width="3.4" stroke-linejoin="round"/><circle cx="40" cy="62" r="3" fill="#E24A2B"/><circle cx="58" cy="44" r="3" fill="#E24A2B"/><circle cx="62" cy="76" r="3" fill="#E24A2B"/></svg></div>
-          </div>
-          <p class="cc-hint cst-hint">drag stickers onto your card · drag them off to remove</p>
         </div>
         <div class="cn-slip">
         <div class="gcheck">
@@ -3107,8 +3123,18 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <p class="gc-thanks">Thank you · please come again</p>
           </div>
         </div>
+          <div class="cst-tray" aria-label="Stickers: drag one onto your card">
+            <div class="cst" data-s="hi" style="--rot:-6deg"><div class="tk tk-o"><div class="tk tk-red"><div class="tk tk-in"><span class="cst-hi">Hi,<br>hello!</span></div></div></div></div>
+            <div class="cst" data-s="ast" style="--rot:8deg"><svg viewBox="0 0 80 80"><g stroke-linecap="round"><path d="M40 10V70M14 25L66 55M14 55L66 25" stroke="#fff" stroke-width="22"/><path d="M40 10V70M14 25L66 55M14 55L66 25" stroke="#E24A2B" stroke-width="11"/></g></svg></div>
+            <div class="cst" data-s="ring" style="--rot:-4deg"><svg viewBox="0 0 100 100"><defs><path id="cstRing" d="M50,50 m-33,0 a33,33 0 1,1 66,0 a33,33 0 1,1 -66,0"/></defs><circle cx="50" cy="50" r="47" fill="#fff"/><circle cx="50" cy="50" r="44" fill="#FFF8EC" stroke="#E24A2B" stroke-width="3.5"/><text font-family="Instrument Sans,sans-serif" font-weight="700" font-size="8" letter-spacing=".8" fill="#E24A2B"><textPath href="#cstRing">YOU MADE IT ✶ END OF THE TRAIL ✶ </textPath></text><path d="M50 40 l2.6 6 6.4.4 -5 4 1.7 6.3 -5.7-3.6 -5.7 3.6 1.7-6.3 -5-4 6.4-.4Z" fill="#F4C84A" stroke="#E24A2B" stroke-width="1"/></svg></div>
+            <div class="cst" data-s="burst" style="--rot:5deg"><svg viewBox="0 0 110 110"><path d="M105.0,55.0L89.8,64.3L98.3,80.0L80.5,80.5L80.0,98.3L64.3,89.8L55.0,105.0L45.7,89.8L30.0,98.3L29.5,80.5L11.7,80.0L20.2,64.3L5.0,55.0L20.2,45.7L11.7,30.0L29.5,29.5L30.0,11.7L45.7,20.2L55.0,5.0L64.3,20.2L80.0,11.7L80.5,29.5L98.3,30.0L89.8,45.7Z" fill="#fff"/><path transform="translate(3 3)" d="M99.0,55.0L84.9,63.0L93.1,77.0L76.9,76.9L77.0,93.1L63.0,84.9L55.0,99.0L47.0,84.9L33.0,93.1L33.1,76.9L16.9,77.0L25.1,63.0L11.0,55.0L25.1,47.0L16.9,33.0L33.1,33.1L33.0,16.9L47.0,25.1L55.0,11.0L63.0,25.1L77.0,16.9L76.9,33.1L93.1,33.0L84.9,47.0Z" fill="#E24A2B"/><path d="M99.0,55.0L84.9,63.0L93.1,77.0L76.9,76.9L77.0,93.1L63.0,84.9L55.0,99.0L47.0,84.9L33.0,93.1L33.1,76.9L16.9,77.0L25.1,63.0L11.0,55.0L25.1,47.0L16.9,33.0L33.1,33.1L33.0,16.9L47.0,25.1L55.0,11.0L63.0,25.1L77.0,16.9L76.9,33.1L93.1,33.0L84.9,47.0Z" fill="#CBC8F2"/><text x="55" y="62" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-style="italic" font-weight="700" font-size="25" fill="#E24A2B" transform="rotate(-10 55 55)">chai?</text></svg></div>
+            <div class="cst" data-s="pass" style="--rot:-3deg"><div class="tk tk-o"><div class="tk tk-red"><div class="tk tk-in tk-lav"><span class="cst-pass">GOOD FOR ONE<br><s>COFFEE</s> HONEST CHAT</span></div></div></div></div>
+            <div class="cst" data-s="tree" style="--rot:7deg"><svg viewBox="0 0 100 106"><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="none" stroke="#E24A2B" stroke-width="3.4" stroke-linejoin="round"/><circle cx="40" cy="62" r="3" fill="#E24A2B"/><circle cx="58" cy="44" r="3" fill="#E24A2B"/><circle cx="62" cy="76" r="3" fill="#E24A2B"/></svg></div>
+          </div>
+          <p class="cc-hint cst-hint">drag stickers onto your card · drag them off to remove</p>
         </div>
       </div>
+      <p class="cn-love">With love,<br>Jaanvi</p>
 
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
