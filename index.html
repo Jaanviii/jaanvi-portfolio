@@ -5213,15 +5213,24 @@ class Component extends DCLogic {
     var ctx=cv.getContext('2d'), pts=build(), D=[], W=0,H=0,dpr=1, mx=-999,my=-999, running=false, still=0;
     var calm=false;
     function layout(){ dpr=window.devicePixelRatio||1; W=f.clientWidth; H=f.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
-      var phone=W<760, s=phone? Math.min(W/560,300/470) : Math.min(H*0.92/470,(W*0.5)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.06), oy=H-470*s;
-      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s)*0.42,c:p[3],w:0}; }); draw(); }
+      var phone=W<760, s=phone? Math.min((W*0.56)/520,240/470) : Math.min(H*0.96/470,(W*0.48)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.07), oy=H-470*s;
+      D=pts.map(function(p){ var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,r:p[2]*Math.max(.7,s)*0.42,c:p[3],w:0}; });
+      // a quiet field of dots across the right half, so the door sits in a wall of them
+      var g=phone?8:9, x0=phone?0:W*0.46, y0=phone?H*0.55:0, seed=7, rnd=function(){ seed=(seed*16807)%2147483647; return seed/2147483647; };
+      var dL=ox+136*s, dR=ox+384*s, dT=oy+86*s;
+      for(var gy=y0+g/2; gy<H; gy+=g){ for(var gx=x0+((gy/g|0)%2?g/2:0); gx<W; gx+=g){
+        if(gx>dL&&gx<dR&&gy>dT) continue;
+        if(gx>ox+40*s&&gx<ox+120*s&&gy>oy+380*s) continue;
+        var edge=phone? (gy-y0)/(H*0.2) : (gx-x0)/(W*0.22); if(rnd()>Math.min(1,edge)) continue;
+        D.push({hx:gx,hy:gy,r:phone?0.9:1.05,c:'#467852',w:0}); } }
+      draw(); }
     function draw(){ ctx.clearRect(0,0,W,H); var last=null, i, d;
       for(i=0;i<D.length;i++){ d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r,0,6.283); ctx.fill(); }
       ctx.fillStyle='#FFFFFF';
-      for(i=0;i<D.length;i++){ d=D[i]; if(d.w<0.02) continue; ctx.globalAlpha=d.w; ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r,0,6.283); ctx.fill(); }
+      for(i=0;i<D.length;i++){ d=D[i]; if(d.w<0.02) continue; ctx.globalAlpha=Math.min(1,d.w*1.4); ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r*(1+0.9*d.w),0,6.283); ctx.fill(); }
       ctx.globalAlpha=1; }
     function step(){ var busy=false;
-      for(var i=0;i<D.length;i++){ var d=D[i], dist=Math.hypot(d.hx-mx,d.hy-my), t=dist<46?1-dist/46:0;
+      for(var i=0;i<D.length;i++){ var d=D[i], dist=Math.hypot(d.hx-mx,d.hy-my), t=dist<80?Math.pow(1-dist/80,1.3):0;
         d.w+=(t-d.w)*0.22; if(Math.abs(t-d.w)>0.01) busy=true; }
       draw(); if(busy||mx>-900) requestAnimationFrame(step); else running=false; }
     function kick(){ if(calm) return; if(!running){ running=true; requestAnimationFrame(step); } }
