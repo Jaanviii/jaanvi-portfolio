@@ -2328,6 +2328,75 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .mc-clear[hidden]{display:none}
 .mc-front .mc-flip{left:18px;text-align:right;white-space:nowrap}
 .mc-clear:hover{opacity:1;color:var(--tomato)}
+
+/* END OF THE TRAIL, simplified: a card printer slot at the top; your member card prints out of it.
+   Pick a colour from the deck (it prints again), doodle on it, sign it. Then the slip, experience, and buttons. */
+.canteen.cn2{display:block !important;height:auto !important;max-width:1120px;padding:104px 56px 110px !important}
+.cd{position:relative;display:flex;flex-direction:column;align-items:center;padding-top:0}
+.cd-slot{position:relative;z-index:6;width:min(560px,80%);height:22px;border-radius:0 0 14px 14px;background:linear-gradient(#2A3550,#1A2238);box-shadow:0 6px 12px rgba(0,0,0,.25),inset 0 -2px 0 rgba(255,255,255,.08)}
+.cd-slot span{position:absolute;left:8%;right:8%;bottom:6px;height:4px;border-radius:4px;background:#0C1120;box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.cd-status{position:relative;z-index:6;height:20px;margin:10px 0 0;font:italic 400 15px "Newsreader",Georgia,serif;color:rgba(251,246,234,.78)}
+.cd-status span{position:absolute;left:50%;translate:-50% 0;white-space:nowrap;transition:opacity .4s}
+.cd-status .s1{opacity:0}
+.cd:has(.cd-deck[data-shown]) .cd-status .s0{opacity:0}.cd:has(.cd-deck[data-shown]) .cd-status .s1{opacity:1}
+.cd-deck{position:relative;display:flex;align-items:center;justify-content:center;gap:0;margin-top:-40px;width:100%}
+.cd-print{position:relative;z-index:5;width:400px;overflow:hidden;padding:44px 16px 30px;margin:0 -16px}
+.cd-move{transform:translateY(-118%);transition:transform 2.6s cubic-bezier(.5,.02,.4,1)}
+.cd.printed .cd-move{transform:none}
+.cd .cd-deck[data-reprint] .cd-move{transform:translateY(-118%);transition:transform .45s cubic-bezier(.6,0,.8,.4)}
+.cd .mcard{position:relative !important;left:auto !important;top:auto !important;width:100% !important;transform:none !important;translate:none !important;rotate:0deg !important;cursor:pointer !important;filter:none !important}
+.cd .mc-face{box-shadow:0 2px 4px rgba(0,0,0,.18),0 16px 30px rgba(0,0,0,.22) !important}
+.cd-side{display:flex;align-items:center;width:300px}
+.cd-side.l{justify-content:flex-end}.cd-side.r{justify-content:flex-start}
+.cd-mini{flex:0 0 auto;width:190px;aspect-ratio:1.586;margin:0 -120px 0 0;border:0;border-radius:12px;cursor:pointer;padding:14px;box-sizing:border-box;text-align:left;font:italic 400 15px "Newsreader",Georgia,serif;color:rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(0,0,0,.25);transform:perspective(700px) rotateY(32deg) scale(.86);opacity:.72;transition:transform .35s,opacity .35s}
+.cd-side.r .cd-mini{margin:0 0 0 -120px;transform:perspective(700px) rotateY(-32deg) scale(.86)}
+.cd-side .cd-mini:hover{opacity:1;transform:perspective(700px) rotateY(18deg) scale(.9)}
+.cd-side.r .cd-mini:hover{transform:perspective(700px) rotateY(-18deg) scale(.9)}
+.cd-side.l .cd-mini:first-child{opacity:.45}.cd-side.r .cd-mini:last-child{opacity:.45}
+.cd-under{position:relative;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:-8px}
+.cd-ticks{display:flex;gap:10px}
+.cd-tick{width:14px;height:14px;padding:0;border-radius:50%;border:2px solid rgba(251,246,234,.6);background:var(--c);cursor:pointer;transition:transform .2s}
+.cd-tick.on{transform:scale(1.35);border-color:#FBF6EA}
+.cd .mc-clear{margin:0}
+.cn-row{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center;margin-top:44px}
+.cn2 .cn-intro{max-width:460px}
+.cn-slip .gcheck{position:relative !important;right:auto !important;top:auto !important;width:100% !important;transform:rotate(2deg) !important;translate:none !important;cursor:default !important}
+.cn-info{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:64px;padding-top:30px;border-top:1px solid rgba(251,246,234,.22)}
+.ci-bio{margin:0;font:400 17px/1.5 "Instrument Sans",sans-serif;color:#FBF6EA}
+.ci-h{margin:0 0 14px;font:400 14px "Instrument Sans",sans-serif;color:rgba(251,246,234,.6)}
+.ci-list{margin:0;padding:0;list-style:none}
+.ci-list li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;margin-bottom:16px}
+.ex-y{font:400 15px "Instrument Sans",sans-serif;color:rgba(251,246,234,.6)}
+.ex-c b{display:block;font:500 16px/1.35 "Instrument Sans",sans-serif;color:#FBF6EA}
+.ex-c i{display:block;font:400 15px/1.4 "Instrument Sans",sans-serif;font-style:normal;color:rgba(251,246,234,.66)}
+.ci-now{margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(251,246,234,.22);font:400 17px/1.5 "Instrument Sans",sans-serif;color:rgba(251,246,234,.85)}
+.ci-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ci-btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(251,246,234,.75);color:#FBF6EA;text-decoration:none;font:500 15px "Instrument Sans",sans-serif;transition:background .2s,color .2s}
+.ci-btn:first-child{background:#FBF6EA;color:#2B3A5C;border-color:#FBF6EA}
+.ci-btn:hover{background:#FBF6EA;color:#2B3A5C}
+@media (max-width:900px){.cn-row{grid-template-columns:1fr;justify-items:center;text-align:left}.cn-slip{width:min(360px,100%)}.cn-info{grid-template-columns:1fr;gap:28px}}
+@media (max-width:640px){
+  .canteen.cn2{padding:96px 18px 100px !important}
+  .cd-side{display:none}
+  .cd-print{width:min(330px,calc(100vw - 20px))}
+  .cd-status{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){.cd-move,.cd .cd-deck[data-reprint] .cd-move{transition:none}}
+.cd-deck[data-t="rose"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#EFA9B6 0%,#D97F93 55%,#C2607A 100%) !important;background-color:transparent !important}
+.cd-mini.t-rose{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#EFA9B6 0%,#D97F93 55%,#C2607A 100%)}
+.cd-tick[data-t="rose"]{--c:linear-gradient(135deg,#EFA9B6 0%,#D97F93 55%,#C2607A 100%)}
+.cd-deck[data-t="sage"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A9C2A2 0%,#7D9C7A 55%,#5E7F63 100%) !important;background-color:transparent !important}
+.cd-mini.t-sage{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A9C2A2 0%,#7D9C7A 55%,#5E7F63 100%)}
+.cd-tick[data-t="sage"]{--c:linear-gradient(135deg,#A9C2A2 0%,#7D9C7A 55%,#5E7F63 100%)}
+.cd-deck[data-t="butter"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#F0D27E 0%,#DDB255 55%,#C8963A 100%) !important;background-color:transparent !important}
+.cd-mini.t-butter{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#F0D27E 0%,#DDB255 55%,#C8963A 100%)}
+.cd-tick[data-t="butter"]{--c:linear-gradient(135deg,#F0D27E 0%,#DDB255 55%,#C8963A 100%)}
+.cd-deck[data-t="plum"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#B76A90 0%,#93466F 55%,#6E2E52 100%) !important;background-color:transparent !important}
+.cd-mini.t-plum{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#B76A90 0%,#93466F 55%,#6E2E52 100%)}
+.cd-tick[data-t="plum"]{--c:linear-gradient(135deg,#B76A90 0%,#93466F 55%,#6E2E52 100%)}
+.cd-deck[data-t="sky"] .mcard .mc-face{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%) !important;background-color:transparent !important}
+.cd-mini.t-sky{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='discrete' tableValues='0 0 0 .35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%)}
+.cd-tick[data-t="sky"]{--c:linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%)}
 </style>
 </helmet>
 
@@ -2794,16 +2863,14 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   <!-- FOOTER: the trail canteen. Every hike ends somewhere with chai. Fill in your member card, order a conversation. -->
   <footer class="talk denim" id="contact">
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
-    <div class="canteen" ref="{{ canteenRef }}">
-      <div class="cn-intro">
-        <p class="cn-eye">End of the trail</p>
-        <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
-        <p class="cn-sub">Pull up a stool. Sign your member card, tick what you’re in the mood for, and I’ll take your order.</p>
-        <p class="cn-note">or just write to <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a></p>
-      </div>
-
-      <div class="cn-props cn-machine {{ mxCls }}" ref="{{ machineRef }}">
-        <div class="mx-cardwrap"><div class="mx-cardmove">
+    <div class="canteen cn2" ref="{{ canteenRef }}">
+      <!-- the card printer: a slot at the top of the section; your member card prints out of it -->
+      <div class="cd {{ mxCls }}" ref="{{ machineRef }}">
+        <div class="cd-slot" aria-hidden="true"><span></span></div>
+        <p class="cd-status" aria-live="polite"><span class="s0">printing your member card…</span><span class="s1">here’s your card. pick a colour, doodle on it, sign it.</span></p>
+        <div class="cd-deck">
+          <div class="cd-side l" aria-hidden="false"><button type="button" class="cd-mini t-rose" data-t="rose" aria-label="Rose card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-sage" data-t="sage" aria-label="Sage card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-butter" data-t="butter" aria-label="Butter card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-plum" data-t="plum" aria-label="Plum card"><span>The Trail Club</span></button><button type="button" class="cd-mini t-sky" data-t="sky" aria-label="Sky card"><span>The Trail Club</span></button></div>
+          <div class="cd-print"><div class="cd-move">
         <div class="mcard {{ cardCls }}" role="button" tabindex="0" aria-label="Membership card, click to flip" onClick="{{ flipCard }}">
           <div class="mc-face mc-front">
             <canvas class="mc-draw" aria-label="Doodle on your card" role="img"></canvas>
@@ -2822,20 +2889,19 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <p class="mc-sign">Jaanvi <span>issuing member</span></p>
           </div>
         </div>
-
-        <button type="button" class="mc-clear" hidden>Clear drawing</button>
-        </div></div>
-        <div class="mx-body">
-          <span class="mx-slot top" aria-hidden="true"></span>
-          <div class="mx-face">
-            <div class="mx-brand"><p class="mx-name">Trail Canteen</p><p class="mx-sub">memberships &amp; orders</p></div>
-            <div class="mx-screen" aria-live="polite"><span class="mx-led"></span><span class="mx-m0">ready when you are</span><span class="mx-m1">printing your card and order…</span><span class="mx-m2">done. tick what you’d like ↓</span></div>
-            <button class="mx-btn" type="button" onClick="{{ reprint }}" aria-label="Print again"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2v3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>Reprint</button>
-            <div class="mx-links"><span class="mx-lk">reach me</span><a href="mailto:jaanvi.gulati@outlook.com">Email</a><a href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a><a href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Résumé</a></div>
-          </div>
-          <span class="mx-slot bottom" aria-hidden="true"></span>
+          </div></div>
+          <div class="cd-side r" aria-hidden="false"></div>
         </div>
-        <div class="mx-slipwrap"><div class="mx-slipmove">
+        <div class="cd-under"><div class="cd-ticks" role="group" aria-label="Card colour"><button type="button" class="cd-tick on" data-t="rose" aria-label="Rose"></button><button type="button" class="cd-tick" data-t="sage" aria-label="Sage"></button><button type="button" class="cd-tick" data-t="butter" aria-label="Butter"></button><button type="button" class="cd-tick" data-t="plum" aria-label="Plum"></button><button type="button" class="cd-tick" data-t="sky" aria-label="Sky"></button></div><button type="button" class="mc-clear" hidden>Clear drawing</button></div>
+      </div>
+
+      <div class="cn-row">
+        <div class="cn-intro">
+          <p class="cn-eye">End of the trail</p>
+          <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
+          <p class="cn-sub">Sign your member card, tick what you’re in the mood for, and I’ll write back.</p>
+        </div>
+        <div class="cn-slip">
         <div class="gcheck">
           <div class="gc-head">
             <div class="gc-grid"><span>Date<b>{{ todayShort }}</b></span><span>Table<b>01</b></span><span>Guests<b>2</b></span><span>Server<b>J.</b></span><em>No 0042</em></div>
@@ -2854,7 +2920,19 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <p class="gc-thanks">Thank you · please come again</p>
           </div>
         </div>
-        </div></div>
+        </div>
+      </div>
+
+      <div class="cn-info">
+        <p class="ci-bio">Jaanvi is a product designer who asks a lot of questions, mostly about AI.<br><br>Trained in textiles at NIFT, now designing AI tools.</p>
+        <div><p class="ci-h">Experience</p><ul class="ci-list"><li><span class="ex-y">2026</span><span class="ex-c"><b>Testsigma</b><i>Product designer</i></span></li><li><span class="ex-y">2025</span><span class="ex-c"><b>Crossbo</b><i>Product designer</i></span></li><li><span class="ex-y">2024–25</span><span class="ex-c"><b>Truflo</b><i>Product design trainee</i></span></li><li><span class="ex-y">2023–24</span><span class="ex-c"><b>Stimuler · Pepper Square · Jewellers.live</b><i>Design and research intern</i></span></li></ul></div>
+        <div><p class="ci-h">Education</p><ul class="ci-list"><li><span class="ex-y">2018–22</span><span class="ex-c"><b>NIFT Hyderabad</b><i>B.Des, Textiles and Communication Design</i></span></li><li><span class="ex-y"></span><span class="ex-c"><b>Growthschool</b><i>UX Mastery course</i></span></li></ul></div>
+      </div>
+      <p class="ci-now">Right now, I’d love a team where I get to talk to real users and design for AI.</p>
+      <div class="ci-btns">
+        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
+        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
+        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
@@ -4779,6 +4857,34 @@ class Component extends DCLogic {
     card.addEventListener('click',e=>{ if(drew){ e.stopPropagation(); e.preventDefault(); drew=false; } },true);
     clr.addEventListener('click',()=>{ strokes=[]; redraw(); clr.hidden=true; });
     new ResizeObserver(fit).observe(cv); fit();
+  }
+  setInterval(setup,500);
+})();
+</script>
+
+<script>
+/* member card printer: pick a colour and it prints again */
+(function(){
+  function setup(){
+    const cd=document.querySelector('.cd'); if(!cd||cd.dataset.on) return; const card=cd.querySelector('.mcard'); if(!card) return; cd.dataset.on='1';
+    const T=['rose','sage','butter','plum','sky']; let cur='rose';
+    const minis=[...cd.querySelectorAll('.cd-mini')], L=cd.querySelector('.cd-side.l'), R=cd.querySelector('.cd-side.r'), ticks=[...cd.querySelectorAll('.cd-tick')];
+    const lay=()=>{ const i=T.indexOf(cur), order=[]; for(let k=1;k<T.length;k++) order.push(T[(i+k)%T.length]);
+      const right=order.slice(0,2), left=order.slice(2).reverse();
+      left.forEach(t=>L.appendChild(minis.find(m=>m.dataset.t===t))); right.forEach(t=>R.appendChild(minis.find(m=>m.dataset.t===t)));
+      ticks.forEach(b=>b.classList.toggle('on',b.dataset.t===cur)); };
+    const deck=cd.querySelector('.cd-deck'); const setT=(t)=>{ deck.dataset.t=t; };
+    const pick=(t)=>{ if(t===cur) return; cur=t; lay(); delete deck.dataset.shown; deck.dataset.reprint='1';
+      setTimeout(()=>{ setT(t); delete deck.dataset.reprint; setTimeout(()=>{deck.dataset.shown='1';},2600); },470); };
+    cd.addEventListener('click',e=>{ const b=e.target.closest('.cd-mini,.cd-tick'); if(b) pick(b.dataset.t); });
+    // swipe sideways on the deck (outside the card) to change colour
+    let sx=null;
+    deck.addEventListener('pointerdown',e=>{ if(e.target.closest('.mcard')) return; sx=e.clientX; });
+    window.addEventListener('pointerup',e=>{ if(sx===null) return; const dx=e.clientX-sx; sx=null; if(Math.abs(dx)<50) return; const i=T.indexOf(cur); pick(T[(i+(dx<0?1:-1)+T.length)%T.length]); });
+    setT(cur); lay();
+    // once it has printed the first time, show the "here's your card" line
+    const mo=new MutationObserver(()=>{ if(cd.classList.contains('printed')&&!cd._p){ cd._p=1; setTimeout(()=>{deck.dataset.shown='1';},2600); } }); mo.observe(cd,{attributes:true,attributeFilter:['class']});
+    if(cd.classList.contains('printed')){ cd._p=1; setTimeout(()=>{deck.dataset.shown='1';},2600); }
   }
   setInterval(setup,500);
 })();
