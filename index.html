@@ -2660,7 +2660,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <span class="foil" style="position: relative; z-index: 1; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; opacity: .85">A field guide</span>
         <span class="foil" style="position: relative; z-index: 1; margin-top: 10px; font-size: 25px; line-height: 1.05; font-weight: 500">The Trail</span>
         <svg style="position: relative; z-index: 1; margin: 12px 0" width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="#E9D49B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24 L20 6 L30 16 L38 9 L56 24"></path><path d="M20 6 L20 1 L26 3 L20 5"></path></svg>
-        <span class="foil" style="position: relative; z-index: 1; font-size: 11px; font-style: italic; opacity: .85">three stops · Jaanvi</span>
+        <span class="foil" style="position: relative; z-index: 1; font-size: 11px; font-style: italic; opacity: .85">four stops · Jaanvi</span>
       </span>
       <span class="ribbon" style="right: 30px; bottom: -22px; height: 40px"></span>
     </span>
@@ -2701,7 +2701,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
     </nav>
     <div class="mnav-panel {{ menuCls }}" aria-hidden="{{ menuHidden }}">
       <a href="#top" onClick="{{ mHome }}"><span>Home</span><i>Back to the top</i></a>
-      <a href="#work" onClick="{{ mWork }}"><span>Work</span><i>Three stops down one hill</i></a>
+      <a href="#work" onClick="{{ mWork }}"><span>Work</span><i>Four stops down one hill</i></a>
       <a href="#personal" onClick="{{ mProjects }}"><span>Side quests</span><i>Off the trail</i></a>
       <a href="#about" onClick="{{ mAbout }}"><span>About</span><i>What I carry</i></a>
       <a href="#contact" onClick="{{ mContact }}"><span>Contact</span><i>The canteen</i></a>
@@ -2765,14 +2765,14 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
       <span style="position: relative; z-index: 1">{{ introText }}</span>
     </button>
     <div class="intro-cap {{ capCls }}" aria-hidden="true"><p ref="{{ capRef }}"></p></div>
-    <button class="guide-cta" ref="{{ guideRef }}" type="button" onClick="{{ toTrail }}" aria-label="Open the trail guide: three projects">
+    <button class="guide-cta" ref="{{ guideRef }}" type="button" onClick="{{ toTrail }}" aria-label="Open the trail guide: four projects">
       <span class="closed" aria-hidden="true">
         <span class="pages"></span>
         <span class="cover">
           <span class="foil" style="position: relative; z-index: 1; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; opacity: .85">A field guide</span>
           <span class="foil" style="position: relative; z-index: 1; margin-top: 10px; font-size: 25px; line-height: 1.05; font-weight: 500">The Trail</span>
           <svg style="position: relative; z-index: 1; margin: 12px 0" width="58" height="26" viewBox="0 0 58 26" fill="none" stroke="#E9D49B" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 24 L20 6 L30 16 L38 9 L56 24"></path><path d="M20 6 L20 1 L26 3 L20 5"></path></svg>
-          <span class="foil" style="position: relative; z-index: 1; font-size: 11px; font-style: italic; opacity: .85">three stops · Jaanvi</span>
+          <span class="foil" style="position: relative; z-index: 1; font-size: 11px; font-style: italic; opacity: .85">four stops · Jaanvi</span>
         </span>
         <span class="ribbon" style="right: 30px; bottom: -22px; height: 40px"></span>
       </span>
@@ -2794,7 +2794,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <div class="swap" key="toc-l">
               <div class="runhead"><span>A field guide</span><span>Contents</span></div>
               <h2 class="serif" style="margin: 22px 0 0; font-size: 38px; line-height: 1; font-weight: 500">The Trail</h2>
-              <p class="serif" style="margin: 8px 0 0; font-style: italic; font-size: 15px; color: var(--ink-soft)">Three stops down one hill, and a few things found off the path.</p>
+              <p class="serif" style="margin: 8px 0 0; font-style: italic; font-size: 15px; color: var(--ink-soft)">Four stops down one hill, and a few things found off the path.</p>
             </div>
             <span class="folio" style="left: 32px">ii</span>
           </div>
@@ -2821,7 +2821,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           </div>
           <div class="leaf r pj {{ pjCls }}" onClick="{{ pjOpen }}">
             <div class="swap" key="{{ keyB }}">
-              <div class="runhead"><span style="color: var(--tomato)">Stop {{ stopNum }} of 3</span><span>{{ cur.company }}</span></div>
+              <div class="runhead"><span style="color: var(--tomato)">Stop {{ stopNum }} of 4</span><span>{{ cur.company }}</span></div>
               <p class="st-co">{{ cur.company }}</p>
               <p class="st-meta">{{ cur.meta }}</p>
               <h2 class="serif" style="margin: 14px 0 0; font-size: 36px; line-height: 1.02; font-weight: 500; letter-spacing: -.01em">{{ cur.title }}</h2>
@@ -2834,7 +2834,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
               <div style="display: flex; flex-wrap: wrap; align-items: center"><sc-if value="{{ cur.hasChapter }}" hint-placeholder-val="{{ true }}"><a class="chapter" href="{{ cur.chapterHref }}" style="margin-top: 16px">{{ cur.chapterText }} <span aria-hidden="true">→</span></a></sc-if>
               <sc-if value="{{ cur.canListen }}" hint-placeholder-val="{{ true }}"><button class="listen-stop" type="button" onClick="{{ listenStop }}" aria-pressed="{{ stopPressed }}"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="{{ stopIcon }}" fill="currentColor"></path></svg>{{ stopListenText }}</button></sc-if></div>
             </div>
-            <ol class="st-index" aria-label="All three stops">
+            <ol class="st-index" aria-label="All four stops">
               <sc-for list="{{ stopIndex }}" as="x" hint-placeholder-count="3"><li><button type="button" class="{{ x.on }}" onClick="{{ x.click }}"><span class="n">{{ x.n }}</span><span class="t">{{ x.title }}</span></button></li></sc-for>
             </ol>
             <div style="position: absolute; left: 30px; right: 32px; bottom: 12px; display: flex; justify-content: space-between; align-items: center">
@@ -2869,7 +2869,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
     <div class="mw-bg" aria-hidden="true"><canvas class="mw-px" ref="{{ mwPxRef }}"></canvas><span class="mw-bgshade"></span></div>
     <div class="mw-head">
       <p class="mw-eye">The trail · my work</p>
-      <h2>Three stops down one hill</h2>
+      <h2>Four stops down one hill</h2>
       <p class="mw-lede">AI tools and service design, from the problem to what shipped.</p>
     </div>
     <div class="mw-map" ref="{{ mwMapRef }}">
@@ -3296,8 +3296,10 @@ class Component extends DCLogic {
         tags: [{ label: 'Research with QA and support' }, { label: 'Proof next to every AI fix' }, { label: 'An approval step for auto-heals' }] },
       { title: 'QI dashboard', meta: 'Shipped 2026 · Dashboard', kicker: 'Information architecture, research, strategy', hasChapter: false, noChapter: true, chapterHref: '', chapterText: '', canListen: true, hasVideo: true, noVideo: false, video: './assets/9db0c90328acf8f2aea083e3e919b1a8.mp4', summary: 'The information architecture, research and strategy behind the QI dashboard on a QA-automation platform.', cover: './assets/ed6b11bd0fb99c3d9d29e851d35d6f0d.jpg', color: '#7A86E0', glyph: '#fff', company: 'Testsigma', role: 'Product designer', terrain: 'Dashboards + IA', caption: 'Halfway down: where a lot of numbers have to make sense at once.',
         tags: [{ label: 'Information architecture' }, { label: 'UX research' }, { label: 'Strategy' }] },
-      { title: 'Spa booking management system', meta: 'Shipped 2025 · Mobile app', kicker: 'At Crossbo, hospitality operations', hasChapter: true, noChapter: false, chapterHref: 'spa-booking.html', chapterText: 'Read the case study', canListen: false, hasVideo: true, noVideo: false, video: './assets/cc9f91578a64dd58963464d92c689eed.mp4', summary: 'One connected space for spa bookings, staff coordination and guest requests, for both spa staff and managers. Coordination delays dropped by about 30%.', cover: './assets/2417ff821622749cfbde5fc994fa04b9.jpg', color: '#2E7D86', glyph: '#fff', company: 'Crossbo', role: 'Product designer', terrain: 'Hospitality operations', caption: 'The foot of the hill: where a spa team’s whole day comes together in one place.',
-        tags: [{ label: 'Bookings, staff and guest requests in one place' }, { label: 'For staff and managers' }, { label: '~30% fewer coordination delays' }] }
+      { title: 'Spa booking management system', meta: 'Shipped 2025 · Mobile app', kicker: 'At Crossbo, hospitality operations', hasChapter: true, noChapter: false, chapterHref: 'spa-booking.html', chapterText: 'Read the case study', canListen: false, hasVideo: true, noVideo: false, video: './assets/cc9f91578a64dd58963464d92c689eed.mp4', summary: 'One connected space for spa bookings, staff coordination and guest requests, for both spa staff and managers. Coordination delays dropped by about 30%.', cover: './assets/2417ff821622749cfbde5fc994fa04b9.jpg', color: '#2E7D86', glyph: '#fff', company: 'Crossbo', role: 'Product designer', terrain: 'Hospitality operations', caption: 'Lower down the hill: where a spa team’s whole day comes together in one place.',
+        tags: [{ label: 'Bookings, staff and guest requests in one place' }, { label: 'For staff and managers' }, { label: '~30% fewer coordination delays' }] },
+      { title: 'TruFlo design system', meta: 'Shipped 2025 · Design system', kicker: 'At TruFlo, analytics dashboards', hasChapter: true, noChapter: false, chapterHref: 'truflo-design-system.html', chapterText: 'Read the case study', canListen: false, hasVideo: false, noVideo: true, video: '', summary: 'TruFlo was rebranding and had no proper design system. I built most of the new one, from colours to components, and the whole product was built with it.', cover: './assets/truflo/cover.jpg', color: '#E7660B', glyph: '#fff', company: 'TruFlo', role: 'Product design trainee', terrain: 'Design systems', caption: 'The foot of the hill: the colours, type and parts every screen is built from.',
+        tags: [{ label: 'Colours, type and components' }, { label: 'Built for dashboards' }, { label: 'Used across the product' }] }
     ];
   }
 
@@ -3325,8 +3327,8 @@ class Component extends DCLogic {
     this.cursor = { x: 0, y: 0, nx: 0.5, ny: 0.5, vx: 0, t: 0, inside: false };
     this.tilt = { x: 0, y: 0 };
     this.trees = []; this.tufts = []; this.clouds = []; this.frontClouds = [];
-    this.STOP_FRAC = [0.2, 0.52, 0.84];
-    this.KEYS = [[0, 0.01], [0.10, 0.2], [0.26, 0.2], [0.40, 0.52], [0.56, 0.52], [0.70, 0.84], [0.90, 0.84], [1, 0.99]];
+    this.STOP_FRAC = [0.18, 0.42, 0.66, 0.88];
+    this.KEYS = [[0, 0.01], [0.08, 0.18], [0.20, 0.18], [0.32, 0.42], [0.44, 0.42], [0.56, 0.66], [0.68, 0.66], [0.80, 0.88], [0.94, 0.88], [1, 0.99]];
     this.walkCur = 0.01; this.vp = 0; this.tp = 0;
   }
   componentWillUnmount() {
@@ -3811,7 +3813,8 @@ class Component extends DCLogic {
       stops: [
         "Stop one, the Analyser Agent. When a test fails, an AI tells the tester why and offers a fix, but testers had stopped trusting it. I redesigned that moment: one plain reason, the proof right under it, and a fix that waits for a person to approve it. The goal: testers decide in seconds instead of re-checking everything by hand, and a wrong fix never quietly breaks a dozen other tests. That approval step is live today.",
         "Stop two, the QI dashboard, where a QA lead starts every sprint. I owned its information architecture, research and strategy. At a glance it shows each sprint's readiness and coverage and what to do next, and it's where you generate test cases from a sprint, which a person reviews before they go in. The goal: a lead knows whether a sprint is ready to ship in one look, and gaps in testing show up before release, not after.",
-        "Stop three, Crossbo's spa management system. Spa teams were juggling bookings, staff schedules and guest requests in different places. I designed one connected space where staff and managers see all of it together. The result: coordination delays dropped by about thirty percent."
+        "Stop three, Crossbo's spa management system. Spa teams were juggling bookings, staff schedules and guest requests in different places. I designed one connected space where staff and managers see all of it together. The result: coordination delays dropped by about thirty percent.",
+        "Stop four, the TruFlo design system. TruFlo was rebranding, and its dashboards had no proper design system. I built most of the new one myself, from the colours and type to every component, and the whole product was built with it."
       ]
     };
   }
@@ -4110,8 +4113,8 @@ class Component extends DCLogic {
     const over = headOn ? head.offsetHeight - 50 : H - vhh;   // phones: the heading sits on top of the map itself
     const svgEl = map.querySelector('svg'), SH = svgEl ? svgEl.clientHeight : H, off = (SH - H) / 2;   // the picture is a little taller than the map so the parallax never shows an edge
     const top = over + 84, bottom = headOn ? 240 : (rail ? rail.offsetHeight : 200) + 40, avail = Math.max(160, H - top - bottom);
-    const P = [0.2, 0.52, 0.84].map((f) => path.getPointAtLength(L * f)), S = path.getPointAtLength(0);
-    const y1 = Math.min(P[0].y, S.y + 40), y2 = P[2].y, xs = P.map((p) => p.x).concat([S.x]), x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs);
+    const P = this.STOP_FRAC.map((f) => path.getPointAtLength(L * f)), S = path.getPointAtLength(0);
+    const y1 = Math.min(P[0].y, S.y + 40), y2 = P[P.length - 1].y, xs = P.map((p) => p.x).concat([S.x]), x1 = Math.min.apply(null, xs), x2 = Math.max.apply(null, xs);
     const padT = 100, padB = 26;                            // room for the photo bubble above stop 1
     const k = Math.max(0.35, Math.min((avail - padT - padB) / Math.max(1, y2 - y1), (W * 0.7) / Math.max(1, x2 - x1), 1.2));
     const kk = Math.max(k, W / 1586);             // the picture always fills the screen: no empty edges
@@ -4146,7 +4149,7 @@ class Component extends DCLogic {
   }
   placePoiDots(v) {
     const map = this.mwMap, svg = map.querySelector('svg'), m = svg.getScreenCTM(), r = map.getBoundingClientRect(); if (!m) return;
-    map.querySelectorAll('.mw-poi').forEach((b, i) => { const pt = v.path.getPointAtLength(v.L * [0.2, 0.52, 0.84][i % 3]); const x = m.a * pt.x + m.c * pt.y + m.e - r.left, y = m.b * pt.x + m.d * pt.y + m.f - r.top; b.style.left = x.toFixed(1) + 'px'; b.style.top = y.toFixed(1) + 'px'; b.classList.toggle('lft', x > r.width * 0.55); });
+    map.querySelectorAll('.mw-poi').forEach((b, i) => { const pt = v.path.getPointAtLength(v.L * this.STOP_FRAC[i % this.STOP_FRAC.length]); const x = m.a * pt.x + m.c * pt.y + m.e - r.left, y = m.b * pt.x + m.d * pt.y + m.f - r.top; b.style.left = x.toFixed(1) + 'px'; b.style.top = y.toFixed(1) + 'px'; b.classList.toggle('lft', x > r.width * 0.55); });
   }
   mwFocus(i, scroll) {
     this.stitchSound && this.stitchSound(0.4);
@@ -4168,10 +4171,10 @@ class Component extends DCLogic {
     const pal = N ? { shade: 'rgba(5,10,20,.55)', edge: '#3E3426', dirt: '#5E4E38', mid: '#6E5C42', light: '#806B4C', rut: 'rgba(30,24,16,.55)', peb: ['#2E2A26', '#4A4238', '#8A7A62'], grass: ['#14301C', '#1E4428', '#2C5A34'], flower: ['#8B6A9A', '#B8A36A', '#9AA6C8'], clear: '#6A5840' }
                 : { shade: 'rgba(30,45,15,.45)', edge: '#9C7446', dirt: '#CFAE78', mid: '#DCC08C', light: '#EBD7A8', rut: 'rgba(120,85,45,.45)', peb: ['#8E8272', '#B3A58E', '#F2E9D6', '#7A6248'], grass: ['#2F5A22', '#4C7A2C', '#6E9A3A', '#9DBB52'], flower: ['#F2A9C6', '#F6D45C', '#FFFFFF', '#E2604A'], clear: '#D9BC86' };
     // waypoints: in through the top, through each clearing, behind each card
-    const stops = [...list.querySelectorAll('.mw-stop')], X = [0.28, 0.70, 0.30];
+    const stops = [...list.querySelectorAll('.mw-stop')], X = [0.28, 0.70, 0.30, 0.68];
     const pts = [[W * 0.62, -10]]; let px = W * 0.62; const flags = [];
     stops.forEach((st, i) => {
-      const t = st.offsetTop, h = st.offsetHeight, sx = W * X[i % 3], swing = sx < W / 2 ? W * 0.80 : W * 0.20;
+      const t = st.offsetTop, h = st.offsetHeight, sx = W * X[i % 4], swing = sx < W / 2 ? W * 0.80 : W * 0.20;
       pts.push([px, t - 4]);
       pts.push([(px + swing) / 2 + (rnd() - 0.5) * 20, t + h * 0.22]);
       pts.push([swing, t + h * 0.42]);
@@ -4432,7 +4435,7 @@ class Component extends DCLogic {
       this.placeCamera(d, q);
 
       // which chapter is open
-      const a = q < 0.33 ? 0 : (q < 0.63 ? 1 : 2);
+      const a = q < 0.26 ? 0 : (q < 0.50 ? 1 : (q < 0.74 ? 2 : 3));
       if (a !== this.state.active) { this.setState({ active: a, toc: false }); if (this.railTarget == null || this.railTarget === a) { this.railTarget = null; this.syncRail(a); } }
       this.sectionTransitions();
       this.tickMusic(t, dt);
@@ -4486,7 +4489,7 @@ class Component extends DCLogic {
     // phone: scrolling only walks you off the summit to the first stop; the cards pick the stop after that, so the page stays short
     if (this.narrow) return 0;
     return raw; }
-  P1N() { return 0.2 + 0.8 * 0.18; }
+  P1N() { return 0.2 + 0.8 * 0.14; }
   // jump the journey to a point: scrolls the page if it can, and the camera follows either way
   goP(P) {
     this.tp = P;
@@ -4502,7 +4505,7 @@ class Component extends DCLogic {
       window.scrollTo({ top: window.scrollY + r.top + P * (r.height - this.sticky.offsetHeight - 700), behavior: this.reduce ? 'auto' : 'smooth' });
     }
   }
-  go(i) { i = Math.max(0, Math.min(2, i)); if (this.narrow) { this.scrollToId('mwork'); this.mwFocus(i, true); return; } this.knotSound(); this.goP(0.2 + 0.8 * [0.18, 0.48, 0.80][i]); }
+  go(i) { i = Math.max(0, Math.min(3, i)); if (this.narrow) { this.scrollToId('mwork'); this.mwFocus(i, true); return; } this.knotSound(); this.goP(0.2 + 0.8 * [0.14, 0.38, 0.62, 0.87][i]); }
   scrollToTrail() { if (this.narrow) { this.scrollToId('mwork'); return; } this.goP(0.2 + 0.8 * 0.2); }
   scrollToId(id) { const el = document.getElementById(id); if (el) window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top, behavior: this.reduce ? 'auto' : 'smooth' }); }
   stopAuto() {
@@ -4907,7 +4910,7 @@ class Component extends DCLogic {
         if (cur && cur.hasChapter && cur.chapterHref) window.location.href = cur.chapterHref; },
       openBook: () => this.setBook(true),
       closeBook: () => this.setBook(false),
-      peekCards: P.map((q, i) => ({ i, n: i + 1, on: (s.mwOn || 0) === i ? 'on' : '', focus: () => this.mwFocus(i, true), x: [26, 70, 30][i], stopName: q.title, pathD: (() => { const px = [50, 26, 70][i], x = [26, 70, 30][i]; return 'M ' + px + ' 0 C ' + px + ' 60, ' + x + ' 40, ' + x + ' 104'; })(), title: q.title, kicker: q.kicker, summary: q.summary, hasChapter: !!q.hasChapter, noChapter: !q.hasChapter, href: q.chapterHref, cta: q.chapterText, kick: 'Stop ' + (i + 1) + ' of 3 · ' + q.company, color: q.color, cover: q.cover, video: q.video, hasVideo: !!q.hasVideo, noVideo: !q.hasVideo, aria: 'Open ' + q.title,
+      peekCards: P.map((q, i) => ({ i, n: i + 1, on: (s.mwOn || 0) === i ? 'on' : '', focus: () => this.mwFocus(i, true), x: [26, 70, 30, 68][i], stopName: q.title, pathD: (() => { const px = [50, 26, 70, 30][i], x = [26, 70, 30, 68][i]; return 'M ' + px + ' 0 C ' + px + ' 60, ' + x + ' 40, ' + x + ' 104'; })(), title: q.title, kicker: q.kicker, summary: q.summary, hasChapter: !!q.hasChapter, noChapter: !q.hasChapter, href: q.chapterHref, cta: q.chapterText, kick: 'Stop ' + (i + 1) + ' of 4 · ' + q.company, color: q.color, cover: q.cover, video: q.video, hasVideo: !!q.hasVideo, noVideo: !q.hasVideo, aria: 'Open ' + q.title,
         open: () => { const far = i !== this.state.active || this.state.autoToc; this.stopAuto(); this.railTarget = i; this.setState({ toc: false }); if (far) this.go(i); setTimeout(() => this.setBook(true), far ? 500 : 0); } })),
       peekRailRef: (el) => {
         this.rail = el;
@@ -4940,7 +4943,7 @@ class Component extends DCLogic {
       tocItems: P.map((p, i) => ({ n: i + 1, title: p.title, kicker: p.kicker, pg: 12 + i * 14, click: () => { this.stopAuto(); this.setState({ toc: false }); this.go(i); } }))
         .concat([{ n: '·', title: 'Off the trail', kicker: 'Personal projects', pg: 54, click: () => this.scrollToId('personal') }, { n: '·', title: 'What I carry', kicker: 'About me', pg: 63, click: () => this.scrollToId('about') }]),
       stopIndex: P.map((p, i) => ({ n: '0' + (i + 1), title: i === 2 ? 'Spa booking' : p.title, on: s.active === i ? 'on' : '', click: () => { this.stopAuto(); this.go(i); } })),
-      prevDisabled: s.active === 0, nextDisabled: s.active === 2,
+      prevDisabled: s.active === 0, nextDisabled: s.active === 3,
       prev: () => { this.stopAuto(); this.go(s.active - 1); },
       next: () => { this.stopAuto(); this.go(s.active + 1); },
       walkText: s.walking ? 'Stop the tour' : 'Take the tour · in my voice',
