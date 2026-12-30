@@ -2361,20 +2361,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .cn-row{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center;margin-top:44px}
 .cn2 .cn-intro{max-width:460px}
 .cn-slip .gcheck{position:relative !important;right:auto !important;top:auto !important;width:100% !important;transform:rotate(2deg) !important;translate:none !important;cursor:default !important}
-.cn-info{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1fr);gap:40px;margin-top:64px;padding-top:30px;border-top:1px solid rgba(251,246,234,.22)}
-.ci-bio{margin:0;font:400 17px/1.5 "Instrument Sans",sans-serif;color:#FBF6EA}
-.ci-h{margin:0 0 14px;font:400 14px "Instrument Sans",sans-serif;color:rgba(251,246,234,.6)}
-.ci-list{margin:0;padding:0;list-style:none}
-.ci-list li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;margin-bottom:16px}
-.ex-y{font:400 15px "Instrument Sans",sans-serif;color:rgba(251,246,234,.6)}
-.ex-c b{display:block;font:500 16px/1.35 "Instrument Sans",sans-serif;color:#FBF6EA}
-.ex-c i{display:block;font:400 15px/1.4 "Instrument Sans",sans-serif;font-style:normal;color:rgba(251,246,234,.66)}
-.ci-now{margin:26px 0 0;padding-top:22px;border-top:1px solid rgba(251,246,234,.22);font:400 17px/1.5 "Instrument Sans",sans-serif;color:rgba(251,246,234,.85)}
-.ci-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ci-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:56px}
 .ci-btn{display:inline-flex;align-items:center;height:46px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(251,246,234,.75);color:#FBF6EA;text-decoration:none;font:500 15px "Instrument Sans",sans-serif;transition:background .2s,color .2s}
 .ci-btn:first-child{background:#FBF6EA;color:#2B3A5C;border-color:#FBF6EA}
 .ci-btn:hover{background:#FBF6EA;color:#2B3A5C}
-@media (max-width:900px){.cn-row{grid-template-columns:1fr;justify-items:center;text-align:left}.cn-slip{width:min(360px,100%)}.cn-info{grid-template-columns:1fr;gap:28px}}
+@media (max-width:900px){.cn-row{grid-template-columns:1fr;justify-items:center;text-align:left}.cn-slip{width:min(360px,100%)}}
 @media (max-width:640px){
   .canteen.cn2{padding:96px 18px 100px !important}
   .cd-side{display:none}
@@ -2399,19 +2390,6 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .cd-tick[data-t="sky"]{--c:linear-gradient(135deg,#A2C1E2 0%,#7499C6 55%,#4F78A8 100%)}
 
 /* WHERE I'VE WORKED: its own white page, before the canteen (after Megan Yap's About) */
-.wk{position:relative;z-index:4;background:#FCFCFA;color:#2B2520;padding:96px 0 90px}
-.wk-in{max-width:1120px;margin:0 auto;padding:0 56px}
-.wk-eye{margin:0 0 26px;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
-.wk .cn-info{margin-top:0;padding-top:28px;border-top:1px solid rgba(43,37,32,.12)}
-.wk .ci-bio{color:#2B2520}
-.wk .ci-h{color:#8A8076}
-.wk .ex-y{color:#8A8076}
-.wk .ex-c b{color:#2B2520}
-.wk .ex-c i{color:#6B625A}
-.wk .ci-now{color:#4E463E;border-top-color:rgba(43,37,32,.12)}
-.wk .ci-btn{border-color:rgba(43,37,32,.35);color:#2B2520}
-.wk .ci-btn:first-child{background:#2B2520;color:#FCFCFA;border-color:#2B2520}
-.wk .ci-btn:hover{background:#2B2520;color:#FCFCFA;border-color:#2B2520}
 .pf.night .wk{background:#0F1730;color:#ECE5D9}
 .pf.night .wk .ci-bio,.pf.night .wk .ex-c b{color:#ECE5D9}
 .pf.night .wk .ex-c i,.pf.night .wk .ci-now{color:#A9B2C8}
@@ -2419,6 +2397,32 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pf.night .wk .ci-btn{border-color:rgba(255,255,255,.4);color:#ECE5D9}
 .pf.night .wk .ci-btn:first-child,.pf.night .wk .ci-btn:hover{background:#ECE5D9;color:#0F1730;border-color:#ECE5D9}
 @media (max-width:640px){.wk{padding:70px 0 64px}.wk-in{padding:0 18px}}
+
+/* WHERE I'VE WORKED (after Megan Yap's About page): plain white page, short lines on the left,
+   a few honest paragraphs, then experience and education as quiet lists */
+.worked{position:relative;z-index:4;background:#FFFFFF;color:#2B2520;padding:120px 0 110px}
+.wk{max-width:1200px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:300px minmax(0,1fr);gap:72px}
+.wk-side{position:relative;align-self:start;position:sticky;top:110px;display:flex;flex-direction:column;gap:22px}
+.wk-side p{margin:0;font:400 18px/1.5 "Instrument Sans",sans-serif;color:#2B2520}
+.wk-side .wk-time{margin-top:30px;font-size:15px;color:#8A8076}
+.wk-main{max-width:760px}
+.wk-main > p{margin:0 0 26px;font:400 18px/1.65 "Instrument Sans",sans-serif;color:#6B625A}
+.wk-main a{color:#2B2520;text-decoration:none;border-bottom:1px solid rgba(43,37,32,.3)}
+.wk-main a:hover{color:var(--tomato);border-bottom-color:var(--tomato)}
+.wk-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;margin:46px 0 40px}
+.wk-h{margin:0 0 22px;font:400 17px "Instrument Sans",sans-serif;color:#8A8076}
+.wk-list{margin:0;padding:0;list-style:none}
+.wk-list li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;margin-bottom:24px}
+.wk-y{font:400 17px/1.45 "Instrument Sans",sans-serif;color:#8A8076}
+.wk-c b{display:block;font:400 17px/1.45 "Instrument Sans",sans-serif;color:#2B2520}
+.wk-c i{display:block;font:400 17px/1.45 "Instrument Sans",sans-serif;font-style:normal;color:#8A8076}
+.wk-cols > div:first-child .wk-list li:first-child .wk-c b{color:var(--tomato)}
+.pf.night .worked{background:#0F1630;color:#F4EFE6}
+.pf.night .wk-side p,.pf.night .wk-c b,.pf.night .wk-main a{color:#F4EFE6}
+.pf.night .wk-main > p{color:#A9B2C8}
+.pf.night .wk-y,.pf.night .wk-c i,.pf.night .wk-h,.pf.night .wk-side .wk-time{color:#7F89A6}
+@media (max-width:900px){.wk{grid-template-columns:1fr;gap:36px}.wk-side{position:relative;top:auto}.wk-side .wk-time{margin-top:6px}}
+@media (max-width:640px){.worked{padding:80px 0 70px}.wk{padding:0 20px}.wk-side p,.wk-main > p{font-size:16px}.wk-cols{grid-template-columns:1fr;gap:24px;margin:30px 0}.wk-list li{grid-template-columns:56px minmax(0,1fr);gap:12px}.wk-y,.wk-c b,.wk-c i{font-size:15px}}
 </style>
 </helmet>
 
@@ -2883,23 +2887,28 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
       </sc-if>
 
   <!-- where I've worked: a quiet white page between the About section and the canteen -->
-  <section class="wk sec" id="worked">
-    <div class="wk-in">
-      <p class="wk-eye">Where I’ve worked</p>
-        <div class="cn-info">
-        <p class="ci-bio">Jaanvi is a product designer who asks a lot of questions, mostly about AI.<br><br>Trained in textiles at NIFT, now designing AI tools.</p>
-        <div><p class="ci-h">Experience</p><ul class="ci-list"><li><span class="ex-y">2026</span><span class="ex-c"><b>Testsigma</b><i>Product designer</i></span></li><li><span class="ex-y">2025</span><span class="ex-c"><b>Crossbo</b><i>Product designer</i></span></li><li><span class="ex-y">2024–25</span><span class="ex-c"><b>Truflo</b><i>Product design trainee</i></span></li><li><span class="ex-y">2023–24</span><span class="ex-c"><b>Stimuler · Pepper Square · Jewellers.live</b><i>Design and research intern</i></span></li></ul></div>
-        <div><p class="ci-h">Education</p><ul class="ci-list"><li><span class="ex-y">2018–22</span><span class="ex-c"><b>NIFT Hyderabad</b><i>B.Des, Textiles and Communication Design</i></span></li><li><span class="ex-y"></span><span class="ex-c"><b>Growthschool</b><i>UX Mastery course</i></span></li></ul></div>
-      </div>
-        <p class="ci-now">Right now, I’d love a team where I get to talk to real users and design for AI.</p>
-        <div class="ci-btns">
-        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
-        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
-        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <!-- FOOTER: the trail canteen. Every hike ends somewhere with chai. Fill in your member card, order a conversation. -->
+  <section class="worked sec" id="worked" aria-label="Where I’ve worked">
+    <div class="wk">
+      <aside class="wk-side">
+        <p>Jaanvi is a product designer who asks a lot of questions, mostly about AI.</p>
+        <p>Currently open to product design roles.</p>
+        <p>Previously at Testsigma, Crossbo, and a few startups.</p>
+        <p class="wk-time" aria-live="off"><span class="wk-clock" aria-hidden="true">◷</span> <span class="wk-now">Bangalore</span></p>
+      </aside>
+      <div class="wk-main">
+        <p>I design the moments where humans and AI make decisions together, turning system complexity into something a person can actually trust and act on.</p>
+        <p>Most recently, at Testsigma, I redesigned the Analyser Agent, so QA testers on a platform used by 10,000+ teams can check an AI’s fix before it changes anything. Before that, at Crossbo, I designed a spa booking app that brought in 18% more revenue and cut WhatsApp calls with supervisors by 55%.</p>
+        <p>Outside of designing, I sketch and paint, write about fashion, style outfits, travel, and plan whole days around food.</p>
+        <div class="wk-cols">
+          <div><p class="wk-h">Experience</p><ul class="wk-list"><li><span class="wk-y">Next</span><span class="wk-c"><b>Your team?</b><i>Product designer</i></span></li><li><span class="wk-y">2026</span><span class="wk-c"><b>Testsigma</b><i>Product designer</i></span></li><li><span class="wk-y">2025</span><span class="wk-c"><b>Crossbo</b><i>Product designer</i></span></li><li><span class="wk-y">2024</span><span class="wk-c"><b>Truflo</b><i>Product design trainee</i></span></li><li><span class="wk-y">2023</span><span class="wk-c"><b>Stimuler, Pepper Square, Jewellers.live</b><i>Design and research intern</i></span></li></ul></div>
+          <div><p class="wk-h">Education</p><ul class="wk-list"><li><span class="wk-y">2022</span><span class="wk-c"><b>NIFT Hyderabad</b><i>B.Des, Textiles and Communication Design</i></span></li><li><span class="wk-y"></span><span class="wk-c"><b>Growthschool</b><i>UX Mastery course</i></span></li></ul></div>
+        </div>
+        <p>Right now, I want to work with a team where I get to talk to real users and design for AI, and keep learning how people decide whether to trust a machine.</p>
+        <p>Feel free to reach out at <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a> if you want to chat. I’m always happy to meet new people and hear about new problems.</p>
       </div>
     </div>
   </section>
-  <!-- FOOTER: the trail canteen. Every hike ends somewhere with chai. Fill in your member card, order a conversation. -->
   <footer class="talk denim" id="contact">
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
     <div class="canteen cn2" ref="{{ canteenRef }}">
@@ -2962,6 +2971,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </div>
       </div>
 
+      <div class="ci-btns">
+        <a class="ci-btn" href="mailto:jaanvi.gulati@outlook.com">Email</a>
+        <a class="ci-btn" href="#" onClick="{{ noLink }}" title="link coming soon">LinkedIn</a>
+        <a class="ci-btn" href="./assets/Jaanvi_Gulati_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      </div>
     </div>
     <div class="catpop {{ catCls }}" aria-live="polite"><figure><img src="./assets/50626977034f61b36e54574f0a95de9b.jpg" alt="A cat in a bib: you deserve the best, that's why I exist"><figcaption>order sent. opening your email…</figcaption></figure></div>
     <div class="talk-foot">
@@ -4916,6 +4930,13 @@ class Component extends DCLogic {
   }
   setInterval(setup,500);
 })();
+</script>
+
+<script>
+/* local time in Bangalore, like a little clock on the page */
+(function(){ const f=()=>{ const el=document.querySelector('.wk-now'); if(!el) return;
+  const t=new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'}).replace(' ','').toLowerCase();
+  el.textContent=t+', Bangalore'; }; setInterval(f,20000); setTimeout(f,600); })();
 </script>
 </body>
 </html>
