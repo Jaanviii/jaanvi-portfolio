@@ -2452,6 +2452,61 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   .mp-city{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.mp-reveal{transition:none;stroke-dashoffset:0}.mp-pin{transition:none;opacity:1}}
+
+/* HOW I GOT HERE as a wall calendar: the years on the top page (logos, joined by red string),
+   the spiral, and the painted Bangalore map hanging below, like a calendar's picture page */
+.mp{grid-template-columns:360px minmax(0,1fr) !important;align-items:start !important}
+.mp-text{position:sticky;top:110px}
+.cal{position:relative;width:100%;max-width:660px;margin-left:auto;filter:drop-shadow(0 2px 3px rgba(43,37,32,.1)) drop-shadow(0 22px 40px rgba(43,37,32,.14))}
+.cal-top{position:relative;padding:22px 22px 26px;border-radius:10px 10px 0 0;background:#FBF7EF;background-image:linear-gradient(rgba(43,37,32,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(43,37,32,.05) 1px,transparent 1px);background-size:22px 22px}
+.cal-ttl{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 16px}
+.cal-ttl span{font:italic 400 30px "Newsreader",Georgia,serif;color:var(--tomato)}
+.cal-ttl em{font:500 12px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;color:#8A8076}
+.cal-grid{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(43,37,32,.14);border-left:1px solid rgba(43,37,32,.14)}
+.cal-c{position:relative;height:112px;padding:8px;border:0;border-right:1px solid rgba(43,37,32,.14);border-bottom:1px solid rgba(43,37,32,.14);background:rgba(255,255,255,.55);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .25s}
+.cal-c:hover{background:#fff}
+.cal-c.on{background:#fff;box-shadow:inset 0 0 0 2px var(--tomato)}
+.cal-y{position:absolute;left:8px;top:6px;font:600 12px "Instrument Sans",sans-serif;color:#2B2520}
+.cal-c:not(.job) .cal-y{color:#A0968B}
+.cal-c:not(.job){background:rgba(239,232,220,.6)}
+.cal-note{font:italic 400 14px/1.2 "Newsreader",Georgia,serif;color:#8A8076;text-align:center}
+.cal-note.big{font-size:16px;color:var(--tomato)}
+.cal-word{display:block;font:500 22px "Newsreader",Georgia,serif;letter-spacing:.06em;color:#2B2520}
+.cal-c:first-child{flex-direction:column;gap:2px}
+.cal-logo{max-width:86%;max-height:40px;object-fit:contain}
+.cal-logos{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.cal-logos img{width:30px;height:30px;object-fit:contain}
+.cal-mini{font:600 9.5px/1.05 "Instrument Sans",sans-serif;color:#2B2520;text-align:left}
+.cal-chip{display:flex;align-items:center;justify-content:center;padding:7px 8px;border-radius:7px}
+.cal-chip.dark{background:#141E2A}
+.cal-chip img{max-width:96px;max-height:24px;object-fit:contain}
+.cal-c.nx{background:repeating-linear-gradient(135deg,rgba(226,74,43,.05) 0 8px,transparent 8px 16px)}
+.cal-c.nx .cal-y{color:var(--tomato)}
+.cal-dot{position:absolute;right:9px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--tomato);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.cal-c.nx .cal-dot{background:#fff;box-shadow:inset 0 0 0 2px var(--tomato)}
+.cal-string{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cal-string polyline{fill:none;stroke:var(--tomato);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,2000);stroke-dashoffset:var(--len,2000);transition:stroke-dashoffset 2.4s cubic-bezier(.45,.05,.4,1)}
+.cal.go .cal-string polyline{stroke-dashoffset:0}
+.cal-rings{position:relative;z-index:2;height:26px;margin:-9px 6% -9px;background:radial-gradient(circle at 50% 50%,transparent 4px,transparent 4px),repeating-linear-gradient(90deg,transparent 0 9px,#3A3530 9px 13px,transparent 13px 22px);-webkit-mask:linear-gradient(#000 0 0);border-radius:6px}
+.cal-rings::before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;margin-top:-3px;background:repeating-linear-gradient(90deg,transparent 0 6px,#1E1A17 6px 16px,transparent 16px 22px);opacity:.35}
+.cal-bottom{position:relative;padding:16px;border-radius:0 0 10px 10px;background:#F7F1E6}
+.cal-bottom .mp-map{max-width:none;max-height:none;margin:0 auto;width:min(100%,560px)}
+.mp-map.go .mp-pin{opacity:1}
+.pf.night .cal-top{background-color:#1A2447;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)}
+.pf.night .cal-c{background:rgba(255,255,255,.04)}.pf.night .cal-c:not(.job){background:rgba(255,255,255,.02)}.pf.night .cal-c.on,.pf.night .cal-c:hover{background:rgba(255,255,255,.1)}
+.pf.night .cal-y,.pf.night .cal-word,.pf.night .cal-mini{color:#F4EFE6}.pf.night .cal-bottom{background:#141D3D}
+.pf.night .cal-grid,.pf.night .cal-c{border-color:rgba(255,255,255,.12)}
+@media (max-width:1000px){.mp-text{position:relative;top:auto}.cal{margin:0 auto}}
+@media (max-width:640px){
+  .cal{order:3}
+  .cal-top{padding:14px 10px 16px}.cal-ttl span{font-size:22px}
+  .cal-c{height:78px;padding:4px}.cal-y{font-size:10px;left:5px;top:4px}
+  .cal-note{font-size:11px}.cal-word{font-size:15px}
+  .cal-logos{gap:3px}.cal-logos img{width:20px;height:20px}.cal-mini{font-size:7px}
+  .cal-chip{padding:4px 5px}.cal-chip img{max-width:54px;max-height:16px}.cal-logo{max-height:24px}
+  .cal-dot{width:7px;height:7px;right:5px;top:5px}
+  .cal-bottom{padding:8px}
+}
 </style>
 </helmet>
 
@@ -2923,7 +2978,14 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <div class="mp-nav"><button type="button" class="mp-prev" aria-label="Previous stop">←</button><button type="button" class="mp-next" aria-label="Next stop">→</button><span>tap a pin, or use the arrows</span></div>
         <p class="mp-end">Could your team be stop 6? Write to me at <a href="mailto:jaanvi.gulati@outlook.com">jaanvi.gulati@outlook.com</a>.</p>
       </div>
-      <div class="mp-map">
+      <div class="cal">
+        <div class="cal-top">
+          <p class="cal-ttl"><span>My years</span><em>2018 – now</em></p>
+          <div class="cal-grid"><button type="button" class="cal-c job" data-s="0" aria-label="2018"><span class="cal-y">2018</span><span class="cal-word">NIFT</span><span class="cal-note">started</span><i class=cal-dot></i></button><button type="button" class="cal-c" data-s="0" aria-label="2019"><span class="cal-y">2019</span><span class="cal-note">at NIFT</span></button><button type="button" class="cal-c" data-s="0" aria-label="2020"><span class="cal-y">2020</span><span class="cal-note">at NIFT</span></button><button type="button" class="cal-c" data-s="0" aria-label="2021"><span class="cal-y">2021</span><span class="cal-note">at NIFT</span></button><button type="button" class="cal-c" data-s="0" aria-label="2022"><span class="cal-y">2022</span><span class="cal-note">graduated</span></button><button type="button" class="cal-c job" data-s="1" aria-label="2023"><span class="cal-y">2023</span><span class="cal-logos"><img src="./assets/logos/stimuler.png" alt="Stimuler" title="Stimuler"><img src="./assets/logos/redmark.png" alt="Pepper Square" title="Pepper Square"><span class="cal-mini" title="Jewellers.live">Jewellers<br>.live</span></span><i class=cal-dot></i></button><button type="button" class="cal-c job" data-s="2" aria-label="2024"><span class="cal-y">2024</span><img class="cal-logo wide" src="./assets/logos/truflo.png" alt="TruFlo"><i class=cal-dot></i></button><button type="button" class="cal-c job" data-s="3" aria-label="2025"><span class="cal-y">2025</span><span class="cal-chip dark"><img src="./assets/logos/crossbo.png" alt="Crossbo"></span><i class=cal-dot></i></button><button type="button" class="cal-c job" data-s="4" aria-label="2026"><span class="cal-y">2026</span><span class="cal-chip dark"><img src="./assets/logos/testsigma.png" alt="Testsigma"></span><i class=cal-dot></i></button><button type="button" class="cal-c job nx" data-s="5" aria-label="Next"><span class="cal-y">Next</span><span class="cal-note big">your logo<br>here?</span><i class=cal-dot></i></button><svg class="cal-string" aria-hidden="true"><polyline points=""/></svg></div>
+        </div>
+        <div class="cal-rings" aria-hidden="true"></div>
+        <div class="cal-bottom">
+        <div class="mp-map">
         <img class="mp-img" src="./assets/blr-map.jpg" alt="A painted map of Bangalore with my career stops marked on it" loading="lazy">
         <span class="mp-city" aria-hidden="true">Bangalore</span>
         <svg class="mp-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -2932,6 +2994,8 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </svg>
         <button type="button" class="mp-pin far on" data-i="0" style="left:41%;top:4%" aria-label="Stop 1: NIFT Hyderabad, 2018"><span class="mp-n">1</span><span class="mp-tag"><em>2018</em> NIFT Hyderabad</span></button><button type="button" class="mp-pin" data-i="1" style="left:30%;top:31%" aria-label="Stop 2: First design jobs, 2023"><span class="mp-n">2</span><span class="mp-tag"><em>2023</em> First design jobs</span></button><button type="button" class="mp-pin" data-i="2" style="left:53%;top:41%" aria-label="Stop 3: Truflo, 2024"><span class="mp-n">3</span><span class="mp-tag"><em>2024</em> Truflo</span></button><button type="button" class="mp-pin home" data-i="3" style="left:37%;top:58%" aria-label="Stop 4: Crossbo, 2025"><span class="mp-n">4</span><span class="mp-tag"><em>2025</em> Crossbo</span></button><button type="button" class="mp-pin" data-i="4" style="left:61%;top:67%" aria-label="Stop 5: Testsigma, 2026"><span class="mp-n">5</span><span class="mp-tag"><em>2026</em> Testsigma</span></button><button type="button" class="mp-pin next" data-i="5" style="left:85%;top:83%" aria-label="Stop 6: Your team?, Next"><span class="mp-n">6</span><span class="mp-tag"><em>Next</em> Your team?</span></button>
         <div class="mp-data" hidden><span data-y="2018" data-n="NIFT Hyderabad" data-l="Studied textiles and communication design, then moved to Bangalore." data-k="from Hyderabad"></span><span data-y="2023" data-n="First design jobs" data-l="Interned at Stimuler, Pepper Square and Jewellers.live, and took a UX course at Growthschool." data-k="Bangalore"></span><span data-y="2024" data-n="Truflo" data-l="Product design trainee, on my first real product team." data-k="Bangalore"></span><span data-y="2025" data-n="Crossbo" data-l="Designed a spa booking app from home: 18% more revenue, 55% fewer WhatsApp calls." data-k="remote, from Bangalore"></span><span data-y="2026" data-n="Testsigma" data-l="Learned QA testing from zero, then redesigned how testers check an AI’s fix." data-k="Bangalore"></span><span data-y="Next" data-n="Your team?" data-l="Somewhere I get to talk to real users and design for AI." data-k="anywhere"></span></div>
+      </div>
+        </div>
       </div>
     </div>
   </section>
@@ -4960,18 +5024,27 @@ class Component extends DCLogic {
 
 
 <script>
-/* How I got here: draw the route when the map comes into view, then tour the stops */
-(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; const map=sec.querySelector('.mp-map'); if(!map) return; sec.dataset.on='1';
-  const pins=[...sec.querySelectorAll('.mp-pin')], data=[...sec.querySelectorAll('.mp-data span')], card=sec.querySelector('.mp-card'), N=pins.length;
+/* How I got here: a calendar of years with logos, red string between them, and the map below */
+(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; const map=sec.querySelector('.mp-map'), cal=sec.querySelector('.cal'); if(!map||!cal) return; sec.dataset.on='1';
+  const pins=[...sec.querySelectorAll('.mp-pin')], data=[...sec.querySelectorAll('.mp-data span')], card=sec.querySelector('.mp-card'), cells=[...sec.querySelectorAll('.cal-c')], N=pins.length;
   const q=(c)=>card.querySelector(c); let cur=0, timer=null, user=false;
-  const show=(i)=>{ cur=(i+N)%N; pins.forEach((p,j)=>p.classList.toggle('on',j===cur)); card.classList.add('swap');
+  const show=(i)=>{ cur=(i+N)%N; pins.forEach((p,j)=>p.classList.toggle('on',j===cur));
+    let first=true; cells.forEach(c=>{ const on=(+c.dataset.s===cur)&&(c.classList.contains('job')||false); c.classList.toggle('on',on&&first); if(on&&first) first=false; });
+    card.classList.add('swap');
     setTimeout(()=>{ const d=data[cur].dataset; q('.mp-cn').textContent='0'+(cur+1); q('.mp-kind').textContent=d.k; q('.mp-yr').textContent=d.y; q('.mp-name').textContent=d.n; q('.mp-line').textContent=d.l; card.classList.remove('swap'); },200); };
-  const pick=(i)=>{ user=true; clearInterval(timer); timer=null; show(i); };
+  const pick=(i)=>{ user=true; clearTimeout(timer); timer=null; show(i); };
   pins.forEach((p,i)=>p.addEventListener('click',()=>pick(i)));
+  cells.forEach(c=>c.addEventListener('click',()=>pick(+c.dataset.s)));
   sec.querySelector('.mp-prev').addEventListener('click',()=>pick(cur-1)); sec.querySelector('.mp-next').addEventListener('click',()=>pick(cur+1));
+  // red string from dot to dot, in order
+  const grid=sec.querySelector('.cal-grid'), pl=sec.querySelector('.cal-string polyline');
+  const string=()=>{ const g=grid.getBoundingClientRect(); const pts=[...grid.querySelectorAll('.cal-c.job .cal-dot')].map(d=>{ const r=d.getBoundingClientRect(); return [(r.left+r.width/2-g.left),(r.top+r.height/2-g.top)]; });
+    pl.setAttribute('points',pts.map(p=>p.join(',')).join(' ')); let L=0; for(let i=1;i<pts.length;i++) L+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); pl.style.setProperty('--len',Math.ceil(L)+10); };
+  string(); new ResizeObserver(string).observe(grid);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  new IntersectionObserver((es,o)=>es.forEach(e=>{ if(e.isIntersecting){ map.classList.add('go'); if(!user&&!reduce&&!timer) timer=setTimeout(function tick(){ if(user) return; if(cur<N-1){ show(cur+1); timer=setTimeout(tick,3000); } else timer=null; },3000); } }),{threshold:.35}).observe(map);
-  if(reduce) map.classList.add('go'); };
+  new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ cal.classList.add('go'); map.classList.add('go'); if(!user&&!reduce&&!timer) timer=setTimeout(function tick(){ if(user) return; if(cur<N-1){ show(cur+1); timer=setTimeout(tick,3000); } else timer=null; },3000); } }),{threshold:.25}).observe(cal);
+  if(reduce){ cal.classList.add('go'); map.classList.add('go'); }
+  show(0); };
   setInterval(f,600); })();
 </script>
 </body>
