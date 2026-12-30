@@ -2539,6 +2539,25 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 #contact .talk-foot{background:none;box-shadow:none}
 @media (max-width:900px){#contact .cn3-row{grid-template-columns:1fr;justify-items:center}#contact .cn3-head,#contact .cn-love{width:min(360px,100%)}}
 @media (max-width:640px){.cn-dot{width:30px;height:30px}.cn-dot:not(.cn-dm){display:none}#contact .cn3-head .cn-eye,#contact .cn3-head .cn-h,#contact .cn3-head .cn-sub,#contact .cn-love{font-size:12.5px}}
+/* phones: a simpler member card and order slip */
+.cst-hint .h-m,.cn-sub .h-m{display:none}
+@media (max-width:640px){
+  #contact .cc-card{width:min(270px,74vw) !important}
+  #contact .cc-note,#contact .cc-box,#contact .cc .cc-hint:not(.cst-hint){display:none}
+  #contact .cc-draw{pointer-events:none}
+  #contact .cc-title{font-size:28px;top:8%}#contact .cc-kind{font-size:8.5px;top:17%}
+  #contact .cc-from{top:auto;bottom:18%;font-size:19px}
+  #contact .cc-sign{bottom:7%}#contact .cc-sign span{font-size:12px}#contact .cc-input.mc-input{font-size:18px !important}
+  .cst-hint .h-d,.cn-sub .h-d{display:none}.cst-hint .h-m,.cn-sub .h-m{display:inline}
+  #contact .cn-slip .cst-tray{margin-top:4px;gap:10px 12px}
+  #contact .cn-slip .cst{scale:.86}
+  #contact .cn3-row{gap:28px}
+  #contact .cn-slip{flex-direction:column-reverse !important}
+  #contact .gc-grid,#contact .gc-blank,#contact .gc-foot p:first-child,#contact .gc-thanks{display:none !important}
+  #contact .gc-head{padding:12px 14px 8px}#contact .gc-title{margin:0;font-size:24px}
+  #contact .gc-lines li{height:40px;padding-top:12px}
+  #contact .gc-send{margin:14px auto 4px;transform:none}
+}
 /* stickers to paste on the member card */
 .tk{--r:16px;-webkit-mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom right;
   -webkit-mask-size:51% 51%;-webkit-mask-repeat:no-repeat;mask:radial-gradient(circle var(--r) at 0 0,#0000 98%,#000) top left,radial-gradient(circle var(--r) at 100% 0,#0000 98%,#000) top right,radial-gradient(circle var(--r) at 0 100%,#0000 98%,#000) bottom left,radial-gradient(circle var(--r) at 100% 100%,#0000 98%,#000) bottom right;mask-size:51% 51%;mask-repeat:no-repeat}
@@ -3082,7 +3101,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <div class="cn-intro cn3-head">
           <p class="cn-eye">End of the trail</p>
           <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
-          <p class="cn-sub">Doodle on your card, tick what you’re in the mood for, and I’ll write back.</p>
+          <p class="cn-sub"><span class="h-d">Doodle on your card, tick what you’re in the mood for, and I’ll write back.</span><span class="h-m">Stick a few stickers on your card, tick what you’re in the mood for, and I’ll write back.</span></p>
         </div>
       <div class="cn-row cn3-row">
         <div class="cc">
@@ -3131,7 +3150,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <div class="cst" data-s="pass" style="--rot:-3deg"><div class="tk tk-o"><div class="tk tk-red"><div class="tk tk-in tk-lav"><span class="cst-pass">GOOD FOR ONE<br><s>COFFEE</s> HONEST CHAT</span></div></div></div></div>
             <div class="cst" data-s="tree" style="--rot:7deg"><svg viewBox="0 0 100 106"><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round"/><path d="M50,96 L44,96 L44,88 L14,88 L26,74 L20,74 L32,58 L26,58 L38,40 L33,40 L50,10 L67,40 L62,40 L74,58 L68,58 L80,74 L74,74 L86,88 L56,88 L56,96 Z" fill="none" stroke="#E24A2B" stroke-width="3.4" stroke-linejoin="round"/><circle cx="40" cy="62" r="3" fill="#E24A2B"/><circle cx="58" cy="44" r="3" fill="#E24A2B"/><circle cx="62" cy="76" r="3" fill="#E24A2B"/></svg></div>
           </div>
-          <p class="cc-hint cst-hint">drag stickers onto your card · drag them off to remove</p>
+          <p class="cc-hint cst-hint"><span class="h-d">drag stickers onto your card · drag them off to remove</span><span class="h-m">tap a sticker to stick it on your card</span></p>
         </div>
       </div>
       <p class="cn-love">With love,<br>Jaanvi</p>
@@ -5104,13 +5123,15 @@ class Component extends DCLogic {
   function setup(){
     const tray=document.querySelector('.cst-tray'), card=document.querySelector('.cc-card'); if(!tray||!card||tray.dataset.on) return; tray.dataset.on='1';
     const layer=card.querySelector('.cc-stk');
-    const startDrag=(e,el,fromCard)=>{ e.preventDefault(); const b=el.getBoundingClientRect(); const w=b.width/(fromCard?.82:1);
+    const tapPlace=(el)=>{ const fly=el.cloneNode(true); fly.style.left=(18+Math.random()*64)+'%'; fly.style.top=(14+Math.random()*58)+'%'; fly.style.setProperty('--rot',(Math.random()*24-12).toFixed(1)+'deg'); fly.style.rotate='var(--rot)'; layer.appendChild(fly); fly.classList.add('pop'); bind(fly,true); };
+    const startDrag=(e,el,fromCard)=>{ e.preventDefault(); const sx0=e.clientX, sy0=e.clientY; let moved=false; const b=el.getBoundingClientRect(); const w=b.width/(fromCard?.82:1);
       const fly=fromCard?el:el.cloneNode(true); const ox=e.clientX-b.left-(b.width-w)/2*0, oy=e.clientY-b.top;
       if(fromCard){ layer.removeChild(el); }
       fly.classList.add('flying'); fly.style.width=w+'px'; fly.style.left=(e.clientX-w/2)+'px'; fly.style.top=(e.clientY-b.height/2)+'px'; fly.style.translate='0 0'; document.body.appendChild(fly);
-      const mv=ev=>{ fly.style.left=(ev.clientX-w/2)+'px'; fly.style.top=(ev.clientY-fly.offsetHeight/2)+'px'; };
+      const mv=ev=>{ if(Math.hypot(ev.clientX-sx0,ev.clientY-sy0)>6) moved=true; fly.style.left=(ev.clientX-w/2)+'px'; fly.style.top=(ev.clientY-fly.offsetHeight/2)+'px'; };
       const up=ev=>{ window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up);
         const c=card.getBoundingClientRect();
+        if(!moved&&!fromCard){ fly.remove(); tapPlace(el); return; }
         if(ev.clientX>c.left&&ev.clientX<c.right&&ev.clientY>c.top&&ev.clientY<c.bottom){
           fly.classList.remove('flying'); fly.style.left=((ev.clientX-c.left)/c.width*100)+'%'; fly.style.top=((ev.clientY-c.top)/c.height*100)+'%'; fly.style.translate='';
           if(!fromCard) fly.style.setProperty('--rot',(Math.random()*24-12).toFixed(1)+'deg'); fly.style.rotate='var(--rot)';
