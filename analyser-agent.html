@@ -834,7 +834,11 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .cs-foot .cf-links a,.cs-foot .cf-links button,.pf.night .cs-foot .cf-links a,.pf.night .cs-foot .cf-links button{background:#F6EFE2 !important;border-color:#1D3A25 !important;box-shadow:4px 4px 0 #1D3A25 !important;color:#1D3A25 !important}
 .cs-foot .cf-links a:hover,.cs-foot .cf-links button:hover{box-shadow:2px 2px 0 #1D3A25 !important;background:#F3CF5A !important}
 .cs-foot .cf-credit{color:#CFE0C4 !important;text-shadow:none !important;left:max(40px,calc((100% - 1120px) / 2 + 40px)) !important;right:auto !important;text-align:left !important}
-@media (max-width:760px){.cs-foot,.pf.night .cs-foot{background:#2F5B3A url("./assets/trail-dots.svg") 84% bottom / auto 300px no-repeat !important}.cs-foot .cf-credit{left:22px !important;text-align:left !important;right:auto !important;max-width:60%}}
+@media (max-width:760px){.cs-foot,.pf.night .cs-foot{background:#2F5B3A url("./assets/trail-dots.svg") 84% bottom / auto 300px no-repeat !important}.cs-foot .cf-credit{left:22px !important;text-align:left !important;right:auto !important;max-width:42%}}
+/* footer door: plain deep green, the dots are drawn on a canvas */
+.cs-foot,.pf.night .cs-foot{background:#2F5B3A !important}
+@media (max-width:760px){.cs-foot,.pf.night .cs-foot{background:#2F5B3A !important}}
+.cs-foot .cf-dots{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
 </style>
 </helmet>
 
@@ -1356,6 +1360,63 @@ class Component extends DCLogic {
     var p=document.querySelector('.pf');if(p)new MutationObserver(kick).observe(p,{attributes:true,attributeFilter:['class']});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+<script>
+/* footer: a dotted door, left ajar with light spilling out; the dots scatter around the cursor and drift back */
+(function(){
+  function build(){
+    var P=[], add=function(x,y,r,c){P.push([x,y,r,c]);};
+    var C={frame:'#A9CBA0',leaf:'#5E8E66',light:'#F3CF5A',soft:'#F6E3A0',floor:'#7FAE84',plant:'#8FBF83',pot:'#D98C6A'};
+    // the doorway: arched top, straight sides (box is 520 x 470)
+    var L=150,R=370,T=210,B=440,cx=(L+R)/2,rad=(R-L)/2;
+    function frameLine(off){ var s=7,y,a;
+      for(y=B;y>T;y-=s){add(L-off,y,2.2,C.frame);add(R+off,y,2.2,C.frame);}
+      var n=Math.round(Math.PI*(rad+off)/s); for(var i=0;i<=n;i++){a=Math.PI+Math.PI*i/n;add(cx+Math.cos(a)*(rad+off),T+Math.sin(a)*(rad+off),2.2,C.frame);} }
+    frameLine(0); frameLine(12);
+    function inArch(x,y){ return x>L+3&&x<R-3&&y<B&&(y>T||Math.hypot(x-cx,y-T)<rad-3); }
+    // the door leaf swings open on the left hinge; the gap on the right is lit
+    var open=0.42, leafR=L+(R-L)*(1-open);
+    for(var y=T-rad+6;y<B;y+=7){ for(var x=L+5;x<R;x+=7){ if(!inArch(x,y)) continue;
+      if(x<leafR){ var k=(x-L)/(leafR-L), top=T-rad+ (1-k)*0 ; add(x,y,1.6+0.5*((x/7|0)+(y/7|0))%2*0, C.leaf); }
+      else add(x,y,2.1,(x+y)%3? C.light:C.soft); } }
+    // panels and knob on the leaf
+    for(var py=250;py<=420;py+=170){ for(var px=L+18;px<leafR-14;px+=6){add(px,py-30,1.8,C.frame);add(px,py+40,1.8,C.frame);} }
+    for(var a=0;a<6.28;a+=0.7){add(leafR-16+Math.cos(a)*4,335+Math.sin(a)*4,1.8,C.light);} add(leafR-16,335,2.2,C.light);
+    // floor line and the light spilling out onto it
+    for(var x2=20;x2<510;x2+=8) add(x2,B+2,2,C.floor);
+    for(var y2=B+10;y2<470;y2+=7){ var t=(y2-B)/30, w0=leafR+ (y2-B)*0.2, w1=R+ (y2-B)*3.2;
+      for(var x3=w0;x3<w1&&x3<515;x3+=7){ if(Math.random()<0.85-t*0.5) add(x3,y2,1.9,C.soft);} }
+    // a small plant by the door
+    for(var y4=B-34;y4<B;y4+=6){ var hw=12+(y4-(B-34))*0.25; for(var x4=80-hw;x4<=80+hw;x4+=6) add(x4,y4,2,C.pot); }
+    [[80,B-40,0],[80,B-40,-0.9],[80,B-40,0.9],[80,B-40,-0.45],[80,B-40,0.45]].forEach(function(l){ for(var s=0;s<44;s+=6){ var a2=-Math.PI/2+l[2]; add(l[0]+Math.cos(a2)*s+Math.sin(s/9)*3*(l[2]||1),l[1]+Math.sin(a2)*s,2,C.plant);} });
+    // a welcome mat
+    for(var y5=B+8;y5<=B+20;y5+=6) for(var x5=L+30;x5<=R-70;x5+=6) add(x5,y5,1.7,'#C9785E');
+    return P;
+  }
+  function setup(){
+    var f=document.querySelector('.cs-foot'); if(!f||f.dataset.door) return; f.dataset.door='1';
+    var cv=document.createElement('canvas'); cv.className='cf-dots'; cv.setAttribute('aria-hidden','true'); f.insertBefore(cv,f.firstChild);
+    var ctx=cv.getContext('2d'), pts=build(), D=[], W=0,H=0,dpr=1, mx=-999,my=-999, running=false, still=0;
+    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function layout(){ dpr=window.devicePixelRatio||1; W=f.clientWidth; H=f.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+      var phone=W<760, s=phone? Math.min((W*0.56)/520,240/470) : Math.min(H*0.92/470,(W*0.5)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.06), oy=H-470*s;
+      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s),c:p[3]}; }); draw(); }
+    function draw(){ ctx.clearRect(0,0,W,H); var last=null; for(var i=0;i<D.length;i++){ var d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill(); } }
+    function step(){ var moving=false;
+      for(var i=0;i<D.length;i++){ var d=D[i], dx=d.x-mx, dy=d.y-my, dist=Math.hypot(dx,dy);
+        if(dist<80&&dist>0.1){ var p=(80-dist)/80*2.6; d.vx+=dx/dist*p; d.vy+=dy/dist*p; }
+        d.vx+=(d.hx-d.x)*0.05; d.vy+=(d.hy-d.y)*0.05; d.vx*=0.84; d.vy*=0.84; d.x+=d.vx; d.y+=d.vy;
+        if(Math.abs(d.vx)+Math.abs(d.vy)>0.03||Math.abs(d.x-d.hx)+Math.abs(d.y-d.hy)>0.3) moving=true; }
+      draw(); if(moving||mx>-900) requestAnimationFrame(step); else running=false; }
+    function kick(){ if(calm) return; if(!running){ running=true; requestAnimationFrame(step); } }
+    f.addEventListener('pointermove',function(e){ var b=f.getBoundingClientRect(); mx=e.clientX-b.left; my=e.clientY-b.top; kick(); });
+    f.addEventListener('pointerleave',function(){ mx=-999; my=-999; kick(); });
+    f.addEventListener('touchmove',function(e){ var t=e.touches[0], b=f.getBoundingClientRect(); mx=t.clientX-b.left; my=t.clientY-b.top; kick(); },{passive:true});
+    f.addEventListener('touchend',function(){ mx=-999; my=-999; kick(); });
+    new ResizeObserver(layout).observe(f); layout();
+  }
+  setInterval(setup,600);
 })();
 </script>
 </body>
