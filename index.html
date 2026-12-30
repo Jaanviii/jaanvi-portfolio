@@ -2399,7 +2399,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 @media (max-width:640px){.wk{padding:70px 0 64px}.wk-in{padding:0 18px}}
 
 /* HOW I GOT HERE: my stops as numbered pins on a painted map of Bangalore, joined by a dotted route */
-.worked{position:relative;z-index:4;background:#FFFFFF;color:#2B2520;padding:110px 0 100px}
+.worked{position:relative;z-index:4;background:#FFFFFF;color:#2B2520;padding:110px 0 70px}
 .mp{max-width:1240px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:380px minmax(0,1fr);gap:56px;align-items:center}
 .mp-text{position:sticky;top:110px;align-self:start}
 .mp-eye{margin:0;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
@@ -2456,46 +2456,61 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 
 
 
-/* HOW I GOT HERE, simple: years along the top, one block per place, as wide as the time I spent there */
+/* HOW I GOT HERE: a line-drawn Christmas tree. Each place is an ornament, tied by a thread to its name. No fills. */
 .tl{max-width:1160px;margin:0 auto;padding:0 56px}
 .tl-eye{margin:0;font:500 12px "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tomato)}
-.tl-h{margin:14px 0 0;font:400 clamp(34px,4vw,52px)/1.05 "Newsreader",Georgia,serif;letter-spacing:-.015em;color:#2B2520}
+.tl-h{margin:14px 0 0;font:400 clamp(32px,3.8vw,50px)/1.08 "Newsreader",Georgia,serif;letter-spacing:-.015em;color:inherit}
 .tl-h i{color:var(--tomato)}
-.tl-scroll{margin-top:54px}
-.tl-track{position:relative}
-.tl-axis{position:relative;height:28px;border-bottom:1px solid rgba(43,37,32,.16)}
-.tl-t{position:absolute;bottom:8px;font:500 12px "IBM Plex Mono",ui-monospace,monospace;color:#8A8076}
-.tl-t::after{content:"";position:absolute;left:0;top:22px;width:1px;height:150px;background:rgba(43,37,32,.07)}
-.tl-brk{position:absolute;bottom:4px;translate:-50% 0;font:400 16px "Newsreader",Georgia,serif;color:#B5B0A9}
-.tl-lanes{position:relative;height:150px}
-.tl-ln{position:absolute;left:-2px;font:italic 400 13px "Newsreader",Georgia,serif;color:#A0968B}
-.tl-ln[data-lane="0"]{top:18px}.tl-ln[data-lane="1"]{top:84px}
-.tl-b{position:absolute;height:52px;padding:0 6px;border:0;border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer;display:flex;align-items:center;justify-content:center;overflow:hidden;
-  box-shadow:inset 0 0 0 1px rgba(43,37,32,.06);transition:transform .25s cubic-bezier(.2,.8,.3,1.3),box-shadow .25s,opacity .25s}
-.tl-b[data-lane="0"]{top:40px;height:40px}.tl-b[data-lane="1"]{top:90px}
-.tl-b img{max-width:30px;max-height:30px;object-fit:contain}
-.tl-b img.wide{max-width:86%;max-height:24px}
-.tl-word{font:500 15px "Newsreader",Georgia,serif;letter-spacing:.06em;white-space:nowrap}
-.tl-word.sm{font:600 11px "Instrument Sans",sans-serif;letter-spacing:0}
-.tl-jl .tl-word.sm{font-size:9.5px}
-.tl-nx{box-shadow:inset 0 0 0 1.5px rgba(226,74,43,.55);background:repeating-linear-gradient(135deg,#FFF5F1 0 6px,#fff 6px 12px)}
-.tl-b:hover,.tl-b.on{transform:translateY(-5px);box-shadow:0 2px 4px rgba(43,37,32,.12),0 12px 22px rgba(43,37,32,.16);z-index:2}
-.tl-lanes:hover .tl-b:not(:hover){opacity:.6}
-.tl-info{min-height:118px;margin-top:20px;padding-top:24px;border-top:1px solid rgba(43,37,32,.1)}
-.tl-meta{margin:0;font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;color:#8A8076}
-.tl-name{margin:8px 0 0;font:400 30px/1.15 "Newsreader",Georgia,serif;color:#2B2520}
-.tl-name em{font-size:20px;color:#8A8076}
-.tl-line{margin:8px 0 0;max-width:640px;font:400 17px/1.55 "Instrument Sans",sans-serif;color:#5E564E}
-.tl-hint{margin:22px 0 0;font:italic 400 15px "Newsreader",Georgia,serif;color:#A0968B}
-.pf.night .tl-h,.pf.night .tl-name{color:#F4EFE6}.pf.night .tl-line{color:#C2C9DA}
-.pf.night .tl-axis,.pf.night .tl-info{border-color:rgba(255,255,255,.14)}.pf.night .tl-t::after{background:rgba(255,255,255,.06)}
+.xt{position:relative;margin:40px auto 0;max-width:1000px;aspect-ratio:1000/720;color:#2B2520}
+.xt-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.xt-svg *{vector-effect:non-scaling-stroke}
+.xt-tree path,.xt-star>path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.4,.1,.2,1)}
+.xt-tree path:nth-child(2){transition-delay:.35s}.xt-tree path:nth-child(3){transition-delay:.7s}.xt-tree path:nth-child(4){transition-delay:1s}
+.xt-star>path{transition-delay:1.5s}
+.xt-th{stroke-width:1;opacity:.55;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease,opacity .25s,stroke .25s}
+.xt-knot{stroke-width:1;opacity:0;transition:opacity .4s}
+.xt-orn,.xt-lights,.xt-star .xt-ray,.xt-labs .xt-lab{opacity:0;transition:opacity .6s}
+.xt[data-on="1"] .xt-tree path,.xt[data-on="1"] .xt-star>path,.xt[data-on="1"] .xt-th{stroke-dashoffset:0}
+.xt[data-on="1"] .xt-orn,.xt[data-on="1"] .xt-lights,.xt[data-on="1"] .xt-lab,.xt[data-on="1"] .xt-knot{opacity:1}
+.xt-orn{transition-delay:calc(1.6s + var(--i,0) * .12s)}
+.xt-th{transition-delay:2.2s}.xt-lab{transition-delay:2.6s}
+.xt-hit{stroke:none;fill:transparent;pointer-events:all;cursor:pointer}
+.xt-orn{cursor:pointer;outline:none}
+.xt-orn .xt-shine{opacity:.6}
+.xt-orn .xt-dot{fill:currentColor;stroke:none}
+.xt[data-on="1"] .xt-orn{animation:xtSway 4.5s ease-in-out var(--sd) infinite}
+@keyframes xtSway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.xt-orn.on{animation:xtSwing 1.4s cubic-bezier(.3,.6,.3,1) 1}
+@keyframes xtSwing{0%{transform:rotate(0)}20%{transform:rotate(14deg)}45%{transform:rotate(-9deg)}70%{transform:rotate(5deg)}100%{transform:rotate(0)}}
+.xt-orn.on,.xt-orn.on *:not(.xt-hit):not(.xt-dot){stroke:var(--tomato)}
+.xt-orn.on .xt-dot{fill:var(--tomato);stroke:none}
+.xt-th.on{opacity:1;stroke:var(--tomato);stroke-width:1.4}.xt-knot.on{stroke:var(--tomato)}
+.xt-star{cursor:pointer}.xt-star.on>path{stroke:var(--tomato)}
+.xt-light .xt-ray,.xt-star .xt-ray{stroke-width:1.1}
+.xt[data-on="1"] .xt-light .xt-ray{animation:xtTw 2.2s ease-in-out var(--d) infinite}
+.xt[data-on="1"] .xt-star .xt-ray{animation:xtTw 2.6s ease-in-out .3s infinite}
+@keyframes xtTw{0%,100%{opacity:0}50%{opacity:1}}
+.xt-labs{position:absolute;inset:0;pointer-events:none}
+.xt-lab{position:absolute;pointer-events:auto;background:none;border:0;padding:0;margin:0;cursor:pointer;color:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;translate:10px -50%;width:max-content;max-width:24%}
+.xt-lab.l{translate:calc(-100% - 10px) -50%;text-align:right;align-items:flex-end}
+.xt-y{font:500 11.5px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.04em;color:#8A8076}
+.xt-n{font:400 21px/1.15 "Newsreader",Georgia,serif;transition:color .2s}
+.xt-r{font:400 13px/1.35 "Instrument Sans",sans-serif;color:#6E665E}
+.xt-lab.on .xt-n,.xt-lab:hover .xt-n,.xt-mi.on .xt-n{color:var(--tomato)}
+.xt-next .xt-n{font-style:italic}
+.xt-mlist{display:none}
+.pf.night .xt{color:#F4EFE6}.pf.night .xt-r{color:#B9C0D2}.pf.night .xt-y{color:#98A0B5}
 @media (max-width:640px){
   .tl{padding:0 20px}
-  .tl-scroll{margin:36px -20px 0;padding:0 20px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .tl-track{width:820px}
-  .tl-name{font-size:25px}.tl-line{font-size:15.5px}
-  .tl-hint::before{content:"Swipe the timeline sideways. "}
+  .xt{aspect-ratio:560/660;margin-top:24px}
+  .xt-labs,.xt-threads{display:none}
+  .xt-mlist{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid rgba(43,37,32,.12)}
+  .xt-mi{display:grid;grid-template-columns:74px 1fr;column-gap:12px;text-align:left;background:none;border:0;border-bottom:1px solid rgba(43,37,32,.12);padding:12px 0;color:inherit;cursor:pointer}
+  .xt-mi .xt-y{grid-row:1 / span 2;padding-top:4px}
+  .xt-mi .xt-n{font-size:19px}
+  .pf.night .xt-mlist,.pf.night .xt-mi{border-color:rgba(255,255,255,.14)}
 }
+@media (prefers-reduced-motion:reduce){.xt *{animation:none !important;transition:none !important}}
 </style>
 </helmet>
 
@@ -2956,20 +2971,12 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   <section class="worked sec" id="worked" aria-label="How I got here">
     <div class="tl">
       <p class="tl-eye">How I got here</p>
-      <h2 class="tl-h">From textiles to <i>AI tools.</i></h2>
-      <div class="tl-scroll">
-        <div class="tl-track">
-          <div class="tl-axis"><span class="tl-t" style="left:0.00%">2018</span><span class="tl-t" style="left:20.00%">2022</span><span class="tl-t" style="left:36.00%">2023</span><span class="tl-t" style="left:52.00%">2024</span><span class="tl-t" style="left:68.00%">2025</span><span class="tl-t" style="left:84.00%">2026</span><span class="tl-brk" style="left:10%" aria-hidden="true">≈</span></div>
-          <div class="tl-lanes"><span class="tl-ln" data-lane="0">Study</span><span class="tl-ln" data-lane="1">Work</span><button type="button" class="tl-b tl-nift" data-i="0" style="left:0.00%;width:26.67%;--bg:#F2E6CF;--fg:#5E4A2A" data-lane="0" aria-label="NIFT, 2018 – 2022"><b class="tl-word">NIFT</b></button><button type="button" class="tl-b tl-gs" data-i="1" style="left:26.67%;width:16.00%;--bg:#EDE7DD;--fg:#5E564E" data-lane="0" aria-label="Growthschool, 2022 – 2023"><b class="tl-word sm">Growthschool</b></button><button type="button" class="tl-b tl-jl" data-i="2" style="left:44.00%;width:5.33%;--bg:#EFE7F6;--fg:#4A3460" data-lane="1" aria-label="Jewellers.live, Jul 2023 – Nov 2023"><b class="tl-word sm">Jewellers.live</b></button><button type="button" class="tl-b tl-ps" data-i="3" style="left:49.33%;width:5.33%;--bg:#FDECEA;--fg:#8A2B1C" data-lane="1" aria-label="Pepper Square, Nov 2023 – Mar 2024"><img src="./assets/logos/redmark.png" alt=""></button><button type="button" class="tl-b tl-st" data-i="4" style="left:54.67%;width:2.67%;--bg:#ECEAE6;--fg:#2B2520" data-lane="1" aria-label="Stimuler, Mar 2024 – May 2024"><img src="./assets/logos/stimuler.png" alt=""></button><button type="button" class="tl-b tl-tf" data-i="5" style="left:62.67%;width:9.33%;--bg:#FFF1E4;--fg:#8A4A10" data-lane="1" aria-label="TruFlo, Sep 2024 – Apr 2025"><img class="wide" src="./assets/logos/truflo.png" alt=""></button><button type="button" class="tl-b tl-cb" data-i="6" style="left:72.00%;width:4.00%;--bg:#141E2A;--fg:#FBF7EF" data-lane="1" aria-label="Crossbo, Apr 2025 – Jul 2025"><img class="wide" src="./assets/logos/crossbo.png" alt=""></button><button type="button" class="tl-b tl-ts on" data-i="7" style="left:84.00%;width:10.67%;--bg:#141E2A;--fg:#FBF7EF" data-lane="1" aria-label="Testsigma, Jan 2026 – Aug 2026"><img class="wide" src="./assets/logos/testsigma.png" alt=""></button><button type="button" class="tl-b tl-nx" data-i="8" style="left:96.00%;width:4.00%;--bg:#FFFFFF;--fg:#E24A2B" data-lane="1" aria-label="Your team?, Next"><b class="tl-word sm">you?</b></button></div>
-        </div>
+      <h2 class="tl-h">From textiles to <i>AI tools,</i> one ornament at a time.</h2>
+      <div class="xt" data-on="">
+        <svg class="xt-svg" viewBox="0 0 1000 720" aria-hidden="true"><g class="xt-tree"><path pathLength="1" d="M500.0,95.0 Q465.5,195.8 385.0,235.0 Q413.8,252.0 442.5,235.0 Q471.2,252.0 500.0,235.0 Q528.8,252.0 557.5,235.0 Q586.2,252.0 615.0,235.0 Q534.5,195.8 500.0,95.0"/><path pathLength="1" d="M425.0,228.0 Q392.0,348.2 315.0,395.0 Q345.8,412.0 376.7,395.0 Q407.5,412.0 438.3,395.0 Q469.2,412.0 500.0,395.0 Q530.8,412.0 561.7,395.0 Q592.5,412.0 623.3,395.0 Q654.2,412.0 685.0,395.0 Q608.0,348.2 575.0,228.0"/><path pathLength="1" d="M375.0,388.0 Q336.0,515.4 245.0,565.0 Q276.9,582.0 308.8,565.0 Q340.6,582.0 372.5,565.0 Q404.4,582.0 436.2,565.0 Q468.1,582.0 500.0,565.0 Q531.9,582.0 563.8,565.0 Q595.6,582.0 627.5,565.0 Q659.4,582.0 691.2,565.0 Q723.1,582.0 755.0,565.0 Q664.0,515.4 625.0,388.0"/><path pathLength="1" d="M470,574 L470,612 M530,574 L530,612 M436,612 L564,612 L552,664 L448,664 Z M444,628 L556,628"/></g><g class="xt-star" data-i="8" style="transform-origin:500px 72px"><path pathLength="1" d="M500.0,48.0 L505.9,63.9 L522.8,64.6 L509.5,75.1 L514.1,91.4 L500.0,82.0 L485.9,91.4 L490.5,75.1 L477.2,64.6 L494.1,63.9 Z"/><g class="xt-ray"><line x1="531.0" y1="72.0" x2="540.0" y2="72.0"/><line x1="521.9" y1="93.9" x2="528.3" y2="100.3"/><line x1="500.0" y1="103.0" x2="500.0" y2="112.0"/><line x1="478.1" y1="93.9" x2="471.7" y2="100.3"/><line x1="469.0" y1="72.0" x2="460.0" y2="72.0"/><line x1="478.1" y1="50.1" x2="471.7" y2="43.7"/><line x1="500.0" y1="41.0" x2="500.0" y2="32.0"/><line x1="521.9" y1="50.1" x2="528.3" y2="43.7"/></g><circle class="xt-hit" cx="500" cy="72" r="34"/></g><g class="xt-lights"><g class="xt-light" style="--d:0.00s"><line x1="442.5" y1="235.0" x2="442.5" y2="240.0"/><ellipse cx="442.5" cy="247.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="451.5" y1="247.0" x2="455.5" y2="247.0"/><line x1="442.5" y1="256.0" x2="442.5" y2="260.0"/><line x1="433.5" y1="247.0" x2="429.5" y2="247.0"/><line x1="442.5" y1="238.0" x2="442.5" y2="234.0"/></g></g><g class="xt-light" style="--d:0.37s"><line x1="500.0" y1="235.0" x2="500.0" y2="240.0"/><ellipse cx="500.0" cy="247.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="509.0" y1="247.0" x2="513.0" y2="247.0"/><line x1="500.0" y1="256.0" x2="500.0" y2="260.0"/><line x1="491.0" y1="247.0" x2="487.0" y2="247.0"/><line x1="500.0" y1="238.0" x2="500.0" y2="234.0"/></g></g><g class="xt-light" style="--d:0.74s"><line x1="557.5" y1="235.0" x2="557.5" y2="240.0"/><ellipse cx="557.5" cy="247.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="566.5" y1="247.0" x2="570.5" y2="247.0"/><line x1="557.5" y1="256.0" x2="557.5" y2="260.0"/><line x1="548.5" y1="247.0" x2="544.5" y2="247.0"/><line x1="557.5" y1="238.0" x2="557.5" y2="234.0"/></g></g><g class="xt-light" style="--d:1.11s"><line x1="376.7" y1="395.0" x2="376.7" y2="400.0"/><ellipse cx="376.7" cy="407.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="385.7" y1="407.0" x2="389.7" y2="407.0"/><line x1="376.7" y1="416.0" x2="376.7" y2="420.0"/><line x1="367.7" y1="407.0" x2="363.7" y2="407.0"/><line x1="376.7" y1="398.0" x2="376.7" y2="394.0"/></g></g><g class="xt-light" style="--d:1.48s"><line x1="438.3" y1="395.0" x2="438.3" y2="400.0"/><ellipse cx="438.3" cy="407.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="447.3" y1="407.0" x2="451.3" y2="407.0"/><line x1="438.3" y1="416.0" x2="438.3" y2="420.0"/><line x1="429.3" y1="407.0" x2="425.3" y2="407.0"/><line x1="438.3" y1="398.0" x2="438.3" y2="394.0"/></g></g><g class="xt-light" style="--d:1.85s"><line x1="500.0" y1="395.0" x2="500.0" y2="400.0"/><ellipse cx="500.0" cy="407.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="509.0" y1="407.0" x2="513.0" y2="407.0"/><line x1="500.0" y1="416.0" x2="500.0" y2="420.0"/><line x1="491.0" y1="407.0" x2="487.0" y2="407.0"/><line x1="500.0" y1="398.0" x2="500.0" y2="394.0"/></g></g><g class="xt-light" style="--d:0.02s"><line x1="561.7" y1="395.0" x2="561.7" y2="400.0"/><ellipse cx="561.7" cy="407.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="570.7" y1="407.0" x2="574.7" y2="407.0"/><line x1="561.7" y1="416.0" x2="561.7" y2="420.0"/><line x1="552.7" y1="407.0" x2="548.7" y2="407.0"/><line x1="561.7" y1="398.0" x2="561.7" y2="394.0"/></g></g><g class="xt-light" style="--d:0.39s"><line x1="623.3" y1="395.0" x2="623.3" y2="400.0"/><ellipse cx="623.3" cy="407.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="632.3" y1="407.0" x2="636.3" y2="407.0"/><line x1="623.3" y1="416.0" x2="623.3" y2="420.0"/><line x1="614.3" y1="407.0" x2="610.3" y2="407.0"/><line x1="623.3" y1="398.0" x2="623.3" y2="394.0"/></g></g><g class="xt-light" style="--d:0.76s"><line x1="308.8" y1="565.0" x2="308.8" y2="570.0"/><ellipse cx="308.8" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="317.8" y1="577.0" x2="321.8" y2="577.0"/><line x1="308.8" y1="586.0" x2="308.8" y2="590.0"/><line x1="299.8" y1="577.0" x2="295.8" y2="577.0"/><line x1="308.8" y1="568.0" x2="308.8" y2="564.0"/></g></g><g class="xt-light" style="--d:1.13s"><line x1="372.5" y1="565.0" x2="372.5" y2="570.0"/><ellipse cx="372.5" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="381.5" y1="577.0" x2="385.5" y2="577.0"/><line x1="372.5" y1="586.0" x2="372.5" y2="590.0"/><line x1="363.5" y1="577.0" x2="359.5" y2="577.0"/><line x1="372.5" y1="568.0" x2="372.5" y2="564.0"/></g></g><g class="xt-light" style="--d:1.50s"><line x1="436.2" y1="565.0" x2="436.2" y2="570.0"/><ellipse cx="436.2" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="445.2" y1="577.0" x2="449.2" y2="577.0"/><line x1="436.2" y1="586.0" x2="436.2" y2="590.0"/><line x1="427.2" y1="577.0" x2="423.2" y2="577.0"/><line x1="436.2" y1="568.0" x2="436.2" y2="564.0"/></g></g><g class="xt-light" style="--d:1.87s"><line x1="500.0" y1="565.0" x2="500.0" y2="570.0"/><ellipse cx="500.0" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="509.0" y1="577.0" x2="513.0" y2="577.0"/><line x1="500.0" y1="586.0" x2="500.0" y2="590.0"/><line x1="491.0" y1="577.0" x2="487.0" y2="577.0"/><line x1="500.0" y1="568.0" x2="500.0" y2="564.0"/></g></g><g class="xt-light" style="--d:0.04s"><line x1="563.8" y1="565.0" x2="563.8" y2="570.0"/><ellipse cx="563.8" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="572.8" y1="577.0" x2="576.8" y2="577.0"/><line x1="563.8" y1="586.0" x2="563.8" y2="590.0"/><line x1="554.8" y1="577.0" x2="550.8" y2="577.0"/><line x1="563.8" y1="568.0" x2="563.8" y2="564.0"/></g></g><g class="xt-light" style="--d:0.41s"><line x1="627.5" y1="565.0" x2="627.5" y2="570.0"/><ellipse cx="627.5" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="636.5" y1="577.0" x2="640.5" y2="577.0"/><line x1="627.5" y1="586.0" x2="627.5" y2="590.0"/><line x1="618.5" y1="577.0" x2="614.5" y2="577.0"/><line x1="627.5" y1="568.0" x2="627.5" y2="564.0"/></g></g><g class="xt-light" style="--d:0.78s"><line x1="691.2" y1="565.0" x2="691.2" y2="570.0"/><ellipse cx="691.2" cy="577.0" rx="3.6" ry="5.4"/><g class="xt-ray"><line x1="700.2" y1="577.0" x2="704.2" y2="577.0"/><line x1="691.2" y1="586.0" x2="691.2" y2="590.0"/><line x1="682.2" y1="577.0" x2="678.2" y2="577.0"/><line x1="691.2" y1="568.0" x2="691.2" y2="564.0"/></g></g></g><g class="xt-threads"><path class="xt-th" data-i="0" pathLength="1" d="M372,528 Q317,544 262,532"/><circle class="xt-knot" data-i="0" cx="262" cy="532" r="2.2"/><path class="xt-th" data-i="1" pathLength="1" d="M623,505 Q680,521 738,509"/><circle class="xt-knot" data-i="1" cx="738" cy="509" r="2.2"/><path class="xt-th" data-i="2" pathLength="1" d="M405,458 Q334,474 262,462"/><circle class="xt-knot" data-i="2" cx="262" cy="462" r="2.2"/><path class="xt-th" data-i="3" pathLength="1" d="M601,440 Q670,456 738,444"/><circle class="xt-knot" data-i="3" cx="738" cy="444" r="2.2"/><path class="xt-th" data-i="4" pathLength="1" d="M415,352 Q338,368 262,356"/><circle class="xt-knot" data-i="4" cx="262" cy="356" r="2.2"/><path class="xt-th" data-i="5" pathLength="1" d="M585,330 Q662,346 738,334"/><circle class="xt-knot" data-i="5" cx="738" cy="334" r="2.2"/><path class="xt-th" data-i="6" pathLength="1" d="M449,272 Q356,288 262,276"/><circle class="xt-knot" data-i="6" cx="262" cy="276" r="2.2"/><path class="xt-th" data-i="7" pathLength="1" d="M553,192 Q646,208 738,196"/><circle class="xt-knot" data-i="7" cx="738" cy="196" r="2.2"/></g><g class="xt-orns"><g class="xt-orn" data-i="0" style="transform-origin:385px 501px;--sd:0.00s" tabindex="0" role="button" aria-label="NIFT Hyderabad, 2018 – 22"><line x1="385" y1="501" x2="385" y2="510"/><rect x="381" y="510" width="8" height="5" rx="1"/><circle cx="385" cy="528" r="13"/><line x1="373" y1="525" x2="397" y2="525"/><line x1="373" y1="531" x2="397" y2="531"/><path class="xt-shine" d="M377,523 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="385" cy="528" r="24"/></g><g class="xt-orn" data-i="1" style="transform-origin:610px 478px;--sd:2.47s" tabindex="0" role="button" aria-label="Growthschool, 2022 – 23"><line x1="610" y1="478" x2="610" y2="487"/><rect x="606" y="487" width="8" height="5" rx="1"/><circle cx="610" cy="505" r="13"/><circle class="xt-dot" cx="603" cy="505" r="1.3"/><circle class="xt-dot" cx="610" cy="505" r="1.3"/><circle class="xt-dot" cx="617" cy="505" r="1.3"/><path class="xt-shine" d="M602,500 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="610" cy="505" r="24"/></g><g class="xt-orn" data-i="2" style="transform-origin:418px 431px;--sd:1.94s" tabindex="0" role="button" aria-label="Jewellers.live, 2023"><line x1="418" y1="431" x2="418" y2="440"/><rect x="414" y="440" width="8" height="5" rx="1"/><circle cx="418" cy="458" r="13"/><path d="M407,458 l4,-4 l4,4 l4,-4 l4,4 l4,-4 l2,2"/><path class="xt-shine" d="M410,453 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="418" cy="458" r="24"/></g><g class="xt-orn" data-i="3" style="transform-origin:588px 413px;--sd:1.41s" tabindex="0" role="button" aria-label="Pepper Square, 2023 – 24"><line x1="588" y1="413" x2="588" y2="422"/><rect x="584" y="422" width="8" height="5" rx="1"/><circle cx="588" cy="440" r="13"/><line x1="576" y1="437" x2="600" y2="437"/><line x1="576" y1="443" x2="600" y2="443"/><path class="xt-shine" d="M580,435 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="588" cy="440" r="24"/></g><g class="xt-orn" data-i="4" style="transform-origin:428px 325px;--sd:0.88s" tabindex="0" role="button" aria-label="Stimuler, 2024"><line x1="428" y1="325" x2="428" y2="334"/><rect x="424" y="334" width="8" height="5" rx="1"/><circle cx="428" cy="352" r="13"/><circle class="xt-dot" cx="421" cy="352" r="1.3"/><circle class="xt-dot" cx="428" cy="352" r="1.3"/><circle class="xt-dot" cx="435" cy="352" r="1.3"/><path class="xt-shine" d="M420,347 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="428" cy="352" r="24"/></g><g class="xt-orn" data-i="5" style="transform-origin:572px 303px;--sd:0.35s" tabindex="0" role="button" aria-label="TruFlo, 2024 – 25"><line x1="572" y1="303" x2="572" y2="312"/><rect x="568" y="312" width="8" height="5" rx="1"/><circle cx="572" cy="330" r="13"/><path d="M561,330 l4,-4 l4,4 l4,-4 l4,4 l4,-4 l2,2"/><path class="xt-shine" d="M564,325 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="572" cy="330" r="24"/></g><g class="xt-orn" data-i="6" style="transform-origin:462px 245px;--sd:2.82s" tabindex="0" role="button" aria-label="Crossbo, 2025"><line x1="462" y1="245" x2="462" y2="254"/><rect x="458" y="254" width="8" height="5" rx="1"/><circle cx="462" cy="272" r="13"/><line x1="450" y1="269" x2="474" y2="269"/><line x1="450" y1="275" x2="474" y2="275"/><path class="xt-shine" d="M454,267 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="462" cy="272" r="24"/></g><g class="xt-orn" data-i="7" style="transform-origin:540px 165px;--sd:2.29s" tabindex="0" role="button" aria-label="Testsigma, 2026"><line x1="540" y1="165" x2="540" y2="174"/><rect x="536" y="174" width="8" height="5" rx="1"/><circle cx="540" cy="192" r="13"/><circle class="xt-dot" cx="533" cy="192" r="1.3"/><circle class="xt-dot" cx="540" cy="192" r="1.3"/><circle class="xt-dot" cx="547" cy="192" r="1.3"/><path class="xt-shine" d="M532,187 a9,9 0 0 1 5,-5"/><circle class="xt-hit" cx="540" cy="192" r="24"/></g></g></svg>
+        <div class="xt-labs"><button type="button" class="xt-lab l" data-i="0" style="left:26.2%;top:73.89%"><span class="xt-y">2018 – 22</span><span class="xt-n">NIFT Hyderabad</span><span class="xt-r">B.Des, Textiles &amp; Communication Design</span></button><button type="button" class="xt-lab r" data-i="1" style="left:73.8%;top:70.69%"><span class="xt-y">2022 – 23</span><span class="xt-n">Growthschool</span><span class="xt-r">UX Mastery course</span></button><button type="button" class="xt-lab l" data-i="2" style="left:26.2%;top:64.17%"><span class="xt-y">2023</span><span class="xt-n">Jewellers.live</span><span class="xt-r">Product Design Intern</span></button><button type="button" class="xt-lab r" data-i="3" style="left:73.8%;top:61.67%"><span class="xt-y">2023 – 24</span><span class="xt-n">Pepper Square</span><span class="xt-r">UX Design Intern</span></button><button type="button" class="xt-lab l" data-i="4" style="left:26.2%;top:49.44%"><span class="xt-y">2024</span><span class="xt-n">Stimuler</span><span class="xt-r">UX Research Intern</span></button><button type="button" class="xt-lab r" data-i="5" style="left:73.8%;top:46.39%"><span class="xt-y">2024 – 25</span><span class="xt-n">TruFlo</span><span class="xt-r">Product Design Trainee</span></button><button type="button" class="xt-lab l" data-i="6" style="left:26.2%;top:38.33%"><span class="xt-y">2025</span><span class="xt-n">Crossbo</span><span class="xt-r">Product Designer</span></button><button type="button" class="xt-lab r" data-i="7" style="left:73.8%;top:27.22%"><span class="xt-y">2026</span><span class="xt-n">Testsigma</span><span class="xt-r">Product Designer</span></button><button type="button" class="xt-lab r xt-next" data-i="8" style="left:57%;top:10.00%"><span class="xt-y">Next</span><span class="xt-n">Your team?</span><span class="xt-r">Write to me at jaanvi.gulati@outlook.com</span></button></div>
       </div>
-      <div class="tl-info" aria-live="polite">
-        <p class="tl-meta"><span class="tl-d"></span> · <span class="tl-p"></span></p>
-        <p class="tl-name"><span class="tl-n"></span> <em class="tl-r"></em></p>
-        <p class="tl-line"></p>
-      </div>
-      <p class="tl-hint">Hover or tap a block. Each one is as wide as the time I spent there.</p>
-      <div class="tl-data" hidden><span data-n="NIFT" data-r="B.Des, Textiles &amp; Communication Design" data-d="2018 – 2022" data-p="Hyderabad" data-l="Where it started: textiles and communication design."></span><span data-n="Growthschool" data-r="UX Mastery course" data-d="2022 – 2023" data-p="Remote" data-l="Switched from fabric to screens."></span><span data-n="Jewellers.live" data-r="Product Design Intern" data-d="Jul 2023 – Nov 2023" data-p="Bengaluru" data-l="My first product design internship."></span><span data-n="Pepper Square" data-r="UX Design Intern" data-d="Nov 2023 – Mar 2024" data-p="Bengaluru" data-l="UX design for client projects."></span><span data-n="Stimuler" data-r="UX Research Intern" data-d="Mar 2024 – May 2024" data-p="Bengaluru" data-l="UX research on a speaking-practice app."></span><span data-n="TruFlo" data-r="Product Design Trainee" data-d="Sep 2024 – Apr 2025" data-p="Bengaluru" data-l="My first real product team."></span><span data-n="Crossbo" data-r="Product Designer" data-d="Apr 2025 – Jul 2025" data-p="Remote" data-l="Designed a spa booking app: 18% more revenue, 55% fewer WhatsApp calls."></span><span data-n="Testsigma" data-r="Product Designer" data-d="Jan 2026 – Aug 2026" data-p="Bengaluru" data-l="Redesigned how QA testers check an AI’s fix, on a platform used by 10,000+ teams."></span><span data-n="Your team?" data-r="Product designer" data-d="Next" data-p="Anywhere" data-l="A team where I get to talk to real users and design for AI."></span></div>
+      <div class="xt-mlist"><button type="button" class="xt-mi xt-next" data-i="8"><span class="xt-y">Next</span><span class="xt-n">Your team?</span><span class="xt-r">Write to me at jaanvi.gulati@outlook.com</span></button><button type="button" class="xt-mi" data-i="7"><span class="xt-y">2026</span><span class="xt-n">Testsigma</span><span class="xt-r">Product Designer</span></button><button type="button" class="xt-mi" data-i="6"><span class="xt-y">2025</span><span class="xt-n">Crossbo</span><span class="xt-r">Product Designer</span></button><button type="button" class="xt-mi" data-i="5"><span class="xt-y">2024 – 25</span><span class="xt-n">TruFlo</span><span class="xt-r">Product Design Trainee</span></button><button type="button" class="xt-mi" data-i="4"><span class="xt-y">2024</span><span class="xt-n">Stimuler</span><span class="xt-r">UX Research Intern</span></button><button type="button" class="xt-mi" data-i="3"><span class="xt-y">2023 – 24</span><span class="xt-n">Pepper Square</span><span class="xt-r">UX Design Intern</span></button><button type="button" class="xt-mi" data-i="2"><span class="xt-y">2023</span><span class="xt-n">Jewellers.live</span><span class="xt-r">Product Design Intern</span></button><button type="button" class="xt-mi" data-i="1"><span class="xt-y">2022 – 23</span><span class="xt-n">Growthschool</span><span class="xt-r">UX Mastery course</span></button><button type="button" class="xt-mi" data-i="0"><span class="xt-y">2018 – 22</span><span class="xt-n">NIFT Hyderabad</span><span class="xt-r">B.Des, Textiles &amp; Communication Design</span></button></div>
     </div>
   </section>
   <footer class="talk denim" id="contact">
@@ -4997,13 +5004,21 @@ class Component extends DCLogic {
 
 
 <script>
-/* How I got here: hover or tap a block to read about that place */
-(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; const bl=[...sec.querySelectorAll('.tl-b')]; if(!bl.length) return; sec.dataset.on='1';
-  const data=[...sec.querySelectorAll('.tl-data span')], q=c=>sec.querySelector(c); let locked=bl.findIndex(b=>b.classList.contains('on'));
-  const show=(i)=>{ bl.forEach((b,j)=>b.classList.toggle('on',j===i)); const d=data[i].dataset; q('.tl-d').textContent=d.d; q('.tl-p').textContent=d.p; q('.tl-n').textContent=d.n; q('.tl-r').textContent=d.r; q('.tl-line').textContent=d.l; };
-  bl.forEach((b,i)=>{ b.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') show(i); }); b.addEventListener('click',()=>{ locked=i; show(i); }); });
-  q('.tl-lanes').addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') show(locked); });
-  show(locked); };
+/* How I got here: the tree draws itself when it comes into view; hover or tap an ornament, its name, or the star */
+(function(){ const f=()=>{ const sec=document.getElementById('worked'); if(!sec||sec.dataset.on) return; const xt=sec.querySelector('.xt'); if(!xt) return; sec.dataset.on='1';
+  const svg=xt.querySelector('.xt-svg'); const mq=matchMedia('(max-width:640px)');
+  const fit=()=>svg.setAttribute('viewBox', mq.matches ? '220 30 560 660' : '0 0 1000 720'); fit(); mq.addEventListener('change',fit);
+  sec.querySelectorAll('.xt-orn').forEach((o,i)=>o.style.setProperty('--i',i));
+  const all=()=>[...sec.querySelectorAll('[data-i]')];
+  const pick=(i)=>{ all().forEach(el=>{ const on=el.dataset.i===String(i); if(el.classList.contains('xt-orn')&&on){ el.classList.remove('on'); void el.getBBox(); } el.classList.toggle('on',on); }); };
+  const clear=()=>all().forEach(el=>el.classList.remove('on'));
+  sec.querySelectorAll('.xt-orn,.xt-star,.xt-lab,.xt-mi').forEach(el=>{ const i=el.dataset.i;
+    el.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') pick(i); });
+    el.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') clear(); });
+    el.addEventListener('click',()=>pick(i));
+    el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(i); } }); });
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ xt.dataset.on='1'; io.disconnect(); } }),{threshold:.25}); io.observe(xt);
+  };
   setInterval(f,600); })();
 </script>
 </body>
