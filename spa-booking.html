@@ -1442,7 +1442,7 @@ if(document.readyState!=='loading')wire();else document.addEventListener('DOMCon
     var calm=false;
     function layout(){ dpr=window.devicePixelRatio||1; W=f.clientWidth; H=f.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
       var phone=W<760, s=phone? Math.min(W/560,300/470) : Math.min(H*0.92/470,(W*0.5)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.06), oy=H-470*s;
-      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s)*0.62,c:p[3],w:0}; }); draw(); }
+      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s)*0.42,c:p[3],w:0}; }); draw(); }
     function draw(){ ctx.clearRect(0,0,W,H); var last=null, i, d;
       for(i=0;i<D.length;i++){ d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r,0,6.283); ctx.fill(); }
       ctx.fillStyle='#FFFFFF';
