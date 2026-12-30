@@ -825,6 +825,16 @@ details.more .in{border-left:2px solid var(--line);padding:6px 0 6px 20px;font:4
 .why1{margin:6px 0 16px;padding-left:14px;border-left:3px solid #E24A2B;font:400 19px/1.45 "Newsreader",serif;color:var(--ink)}
 .why1 b{font-weight:500;background:linear-gradient(transparent 58%,rgba(242,161,121,.45) 58%)}
 .pf.night .why1 b{background:linear-gradient(transparent 58%,rgba(240,122,92,.35) 58%)}
+
+/* footer: a dotted drawing of the hill and trail on deep green, instead of the photo */
+.cs-foot,.pf.night .cs-foot{background:#2F5B3A url("./assets/trail-dots.svg") right bottom / auto 100% no-repeat !important;color:#F6EFE2 !important}
+.cs-foot .cf-cv,.cs-foot .cf-fade{display:none !important}
+.cs-foot .cf-k,.pf.night .cs-foot .cf-k{color:#F3CF5A !important}
+.cs-foot .cf-line{color:#F6EFE2 !important}
+.cs-foot .cf-links a,.cs-foot .cf-links button,.pf.night .cs-foot .cf-links a,.pf.night .cs-foot .cf-links button{background:#F6EFE2 !important;border-color:#1D3A25 !important;box-shadow:4px 4px 0 #1D3A25 !important;color:#1D3A25 !important}
+.cs-foot .cf-links a:hover,.cs-foot .cf-links button:hover{box-shadow:2px 2px 0 #1D3A25 !important;background:#F3CF5A !important}
+.cs-foot .cf-credit{color:#CFE0C4 !important;text-shadow:none !important;left:max(40px,calc((100% - 1120px) / 2 + 40px)) !important;right:auto !important;text-align:left !important}
+@media (max-width:760px){.cs-foot,.pf.night .cs-foot{background:#2F5B3A url("./assets/trail-dots.svg") 84% bottom / auto 300px no-repeat !important}.cs-foot .cf-credit{left:22px !important;text-align:left !important;right:auto !important;max-width:60%}}
 </style>
 </helmet>
 
