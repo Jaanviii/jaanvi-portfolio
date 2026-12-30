@@ -1404,7 +1404,7 @@ if(document.readyState!=='loading')wire();else document.addEventListener('DOMCon
 })();
 </script>
 <script>
-/* footer: a dotted door, left ajar with light spilling out; the dots scatter around the cursor and drift back */
+/* footer: a dotted door, left ajar with light spilling out; dots near the cursor light up white */
 (function(){
   function build(){
     var P=[], add=function(x,y,r,c){P.push([x,y,r,c]);};
@@ -1439,17 +1439,19 @@ if(document.readyState!=='loading')wire();else document.addEventListener('DOMCon
     var f=document.querySelector('.cs-foot'); if(!f||f.dataset.door) return; f.dataset.door='1';
     var cv=document.createElement('canvas'); cv.className='cf-dots'; cv.setAttribute('aria-hidden','true'); f.insertBefore(cv,f.firstChild);
     var ctx=cv.getContext('2d'), pts=build(), D=[], W=0,H=0,dpr=1, mx=-999,my=-999, running=false, still=0;
-    var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var calm=false;
     function layout(){ dpr=window.devicePixelRatio||1; W=f.clientWidth; H=f.clientHeight; cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
-      var phone=W<760, s=phone? Math.min((W*0.56)/520,240/470) : Math.min(H*0.92/470,(W*0.5)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.06), oy=H-470*s;
-      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s),c:p[3]}; }); draw(); }
-    function draw(){ ctx.clearRect(0,0,W,H); var last=null; for(var i=0;i<D.length;i++){ var d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill(); } }
-    function step(){ var moving=false;
-      for(var i=0;i<D.length;i++){ var d=D[i], dx=d.x-mx, dy=d.y-my, dist=Math.hypot(dx,dy);
-        if(dist<36&&dist>0.1){ var p=(36-dist)/36*0.7; d.vx+=dx/dist*p; d.vy+=dy/dist*p; }
-        d.vx+=(d.hx-d.x)*0.09; d.vy+=(d.hy-d.y)*0.09; d.vx*=0.84; d.vy*=0.84; d.x+=d.vx; d.y+=d.vy;
-        if(Math.abs(d.vx)+Math.abs(d.vy)>0.03||Math.abs(d.x-d.hx)+Math.abs(d.y-d.hy)>0.3) moving=true; }
-      draw(); if(moving||mx>-900) requestAnimationFrame(step); else running=false; }
+      var phone=W<760, s=phone? Math.min(W/560,300/470) : Math.min(H*0.92/470,(W*0.5)/520), ox=phone? W-520*s-6 : W-520*s-Math.max(24,W*0.06), oy=H-470*s;
+      D=pts.map(function(p,i){ var o=D[i]; var hx=ox+p[0]*s, hy=oy+p[1]*s; return {hx:hx,hy:hy,x:o?o.x:hx,y:o?o.y:hy,vx:0,vy:0,r:p[2]*Math.max(.7,s)*0.62,c:p[3],w:0}; }); draw(); }
+    function draw(){ ctx.clearRect(0,0,W,H); var last=null, i, d;
+      for(i=0;i<D.length;i++){ d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r,0,6.283); ctx.fill(); }
+      ctx.fillStyle='#FFFFFF';
+      for(i=0;i<D.length;i++){ d=D[i]; if(d.w<0.02) continue; ctx.globalAlpha=d.w; ctx.beginPath(); ctx.arc(d.hx,d.hy,d.r,0,6.283); ctx.fill(); }
+      ctx.globalAlpha=1; }
+    function step(){ var busy=false;
+      for(var i=0;i<D.length;i++){ var d=D[i], dist=Math.hypot(d.hx-mx,d.hy-my), t=dist<46?1-dist/46:0;
+        d.w+=(t-d.w)*0.22; if(Math.abs(t-d.w)>0.01) busy=true; }
+      draw(); if(busy||mx>-900) requestAnimationFrame(step); else running=false; }
     function kick(){ if(calm) return; if(!running){ running=true; requestAnimationFrame(step); } }
     f.addEventListener('pointermove',function(e){ var b=f.getBoundingClientRect(); mx=e.clientX-b.left; my=e.clientY-b.top; kick(); });
     f.addEventListener('pointerleave',function(){ mx=-999; my=-999; kick(); });
