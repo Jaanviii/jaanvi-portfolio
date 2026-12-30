@@ -5250,8 +5250,8 @@ class Component extends DCLogic {
     function draw(){ ctx.clearRect(0,0,W,H); var last=null; for(var i=0;i<D.length;i++){ var d=D[i]; if(d.c!==last){ctx.fillStyle=d.c;last=d.c;} ctx.beginPath(); ctx.arc(d.x,d.y,d.r,0,6.283); ctx.fill(); } }
     function step(){ var moving=false;
       for(var i=0;i<D.length;i++){ var d=D[i], dx=d.x-mx, dy=d.y-my, dist=Math.hypot(dx,dy);
-        if(dist<80&&dist>0.1){ var p=(80-dist)/80*2.6; d.vx+=dx/dist*p; d.vy+=dy/dist*p; }
-        d.vx+=(d.hx-d.x)*0.05; d.vy+=(d.hy-d.y)*0.05; d.vx*=0.84; d.vy*=0.84; d.x+=d.vx; d.y+=d.vy;
+        if(dist<36&&dist>0.1){ var p=(36-dist)/36*0.7; d.vx+=dx/dist*p; d.vy+=dy/dist*p; }
+        d.vx+=(d.hx-d.x)*0.09; d.vy+=(d.hy-d.y)*0.09; d.vx*=0.84; d.vy*=0.84; d.x+=d.vx; d.y+=d.vy;
         if(Math.abs(d.vx)+Math.abs(d.vy)>0.03||Math.abs(d.x-d.hx)+Math.abs(d.y-d.hy)>0.3) moving=true; }
       draw(); if(moving||mx>-900) requestAnimationFrame(step); else running=false; }
     function kick(){ if(calm) return; if(!running){ running=true; requestAnimationFrame(step); } }
