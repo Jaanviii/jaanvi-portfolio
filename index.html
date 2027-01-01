@@ -2290,11 +2290,13 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-hub::before{content:"";width:20px;height:20px;margin-bottom:10px;border-radius:50%;background:var(--tomato)}
 .pw-hub b{font:italic 400 26px/1 "Newsreader",Georgia,serif;color:var(--tomato)}
 .pw-hub em{margin-top:6px;font:400 10px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#8A8076}
-.pw-reel{margin-bottom:64px}
-.pw-spin{position:absolute;left:50%;bottom:-66px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#2B2520;color:#FBF7EF;font:600 14px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(43,37,32,.6);white-space:nowrap}
+.pw-hub::before{visibility:hidden}
+.pw-spin{position:absolute;z-index:4;left:50%;top:calc(50% - 27px);width:34px;height:34px;margin:-17px 0 0 -17px;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--tomato);color:#fff;cursor:pointer;box-shadow:0 4px 10px -3px rgba(226,74,43,.6)}
 .pw-spin svg{width:18px;height:18px;transition:transform .6s}
-.pw-spin:hover{background:var(--tomato)}.pw-spin:hover svg{transform:rotate(300deg)}
-.pf.night .pw-spin{background:#F4EFE6;color:#2B2520}
+.pw-spin:hover svg{transform:rotate(300deg)}
+.pw-spin:disabled{cursor:default}.pw-spin:disabled svg{animation:pwSpinI .8s linear infinite}
+@keyframes pwSpinI{to{transform:rotate(360deg)}}
+@media (max-width:640px){ .pw-spin{top:calc(50% - 22px);width:28px;height:28px;margin:-14px 0 0 -14px}.pw-spin svg{width:15px;height:15px} }
 .pw-ph{position:relative}
 .pw-arw{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:rgba(251,247,239,.92);color:#2B2520;font:400 30px/40px "Newsreader",Georgia,serif;cursor:pointer;box-shadow:0 6px 16px -6px rgba(43,37,32,.5)}
 .pw-arw:hover{background:var(--tomato);color:#fff}
@@ -2993,7 +2995,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <div class="pw-reel">
           <span class="pw-mark" aria-hidden="true">V</span>
           <div class="pw-disc"><button type="button" class="pw-slot" data-i="0" style="--a:0.000deg" aria-label="I sketch and create art"><img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="" loading="lazy"><i>1</i></button><button type="button" class="pw-slot" data-i="1" style="--a:45.000deg" aria-label="write about fashion"><img src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" alt="" loading="lazy"><i>2</i></button><button type="button" class="pw-slot" data-i="2" style="--a:90.000deg" aria-label="style outfits"><img src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" alt="" loading="lazy"><i>3</i></button><button type="button" class="pw-slot" data-i="3" style="--a:135.000deg" aria-label="travel"><img src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" alt="" loading="lazy"><i>4</i></button><button type="button" class="pw-slot" data-i="4" style="--a:180.000deg" aria-label="chase sunsets"><img src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" alt="" loading="lazy"><i>5</i></button><button type="button" class="pw-slot" data-i="5" style="--a:225.000deg" aria-label="plan days around food"><img src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" alt="" loading="lazy"><i>6</i></button><button type="button" class="pw-slot" data-i="6" style="--a:270.000deg" aria-label="walk Stella and Leo"><img src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" alt="" loading="lazy"><i>7</i></button><button type="button" class="pw-slot" data-i="7" style="--a:315.000deg" aria-label="make rooms feel like someone"><img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="" loading="lazy"><i>8</i></button><span class="pw-hub" aria-hidden="true"><b>Jaanvi</b><em>disc 1 · 2026</em></span></div>
-          <button type="button" class="pw-spin" aria-label="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Spin the wheel</button>
+          <button type="button" class="pw-spin" aria-label="Spin the wheel" title="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <figure class="pw-big">
           <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"></div>
