@@ -2493,9 +2493,20 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 #contact .cn3-row{display:grid;grid-template-columns:auto 360px;justify-content:center;gap:80px;align-items:start;margin-top:56px}
 #contact .talk-foot{padding:8px 16px;background:#FBF3E6;color:#6E665E;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}#contact .talk-foot a{color:#2B2520;border-color:rgba(43,37,32,.35)}
 .cc{display:flex;flex-direction:column;align-items:center;gap:14px}
+/* member card designs: swipe or tap the arrows to pick one */
+.cc-pick{display:flex;align-items:center;gap:12px;margin-top:2px}
+.cc-arw{width:34px;height:34px;padding:0;border:1px solid rgba(43,37,32,.18);border-radius:50%;background:#FFFDF8;color:#2B2520;font:400 24px/30px "Newsreader",Georgia,serif;cursor:pointer;box-shadow:0 4px 10px -6px rgba(43,37,32,.5)}
+.cc-arw:hover{background:var(--tomato,#E24A2B);border-color:transparent;color:#fff}
+.cc-dots{display:flex;gap:7px}
+.cc-dots button{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:var(--dc);opacity:.45;cursor:pointer;box-shadow:0 0 0 1px rgba(43,37,32,.25);transition:transform .2s,opacity .2s}
+.cc-dots button.on{opacity:1;transform:scale(1.35)}
+.cc-card.cc-in{animation:ccIn .45s cubic-bezier(.2,.8,.25,1)}
+@keyframes ccIn{from{opacity:.35;transform:translateX(var(--dx,30px)) rotate(calc(var(--dx,30px) / 20px * 1deg))}to{opacity:1;transform:none}}
+.cc-card{touch-action:pan-y}
+
 .cc-cw{filter:drop-shadow(0 2px 2px rgba(0,0,0,.28)) drop-shadow(0 18px 26px rgba(0,0,0,.35));rotate:-1.8deg}
 .cc-card{position:relative;width:min(360px,86vw);aspect-ratio:360/500;--r:9px}
-.cc-card::before{content:"";position:absolute;inset:18px;background:#FCE3E6 url(./assets/8f257142f3025c918627c151d2ff2694.svg);background-blend-mode:multiply}
+.cc-card::before{content:"";position:absolute;inset:18px;background:var(--ccbg,#FCE3E6) url(./assets/8f257142f3025c918627c151d2ff2694.svg);background-blend-mode:multiply;transition:background-color .45s ease}
 .cc-frame{display:none !important}
 .cc-yr{position:absolute;right:34px;top:30px;font:400 22px/1 "Gochi Hand","Caveat",cursive;color:#B4323A}
 .cc-frame{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#1E1B18;stroke-width:1.5;vector-effect:non-scaling-stroke;pointer-events:none}
@@ -3122,6 +3133,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
             <div class="cc-stk"></div>
           </div>
           </div>
+          <div class="cc-pick" role="group" aria-label="Choose a card design"><button type="button" class="cc-arw cc-prev" aria-label="Previous card design">‹</button><span class="cc-dots"></span><button type="button" class="cc-arw cc-next" aria-label="Next card design">›</button></div>
           <div class="cc-box" role="group" aria-label="Pick a crayon"><button type="button" class="cc-cray on" data-c="#D9342B" style="--c:#D9342B" aria-label="Red crayon"><span></span></button><button type="button" class="cc-cray" data-c="#2E9E4F" style="--c:#2E9E4F" aria-label="Green crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F2B705" style="--c:#F2B705" aria-label="Yellow crayon"><span></span></button><button type="button" class="cc-cray" data-c="#6C9BD8" style="--c:#6C9BD8" aria-label="Blue crayon"><span></span></button><button type="button" class="cc-cray" data-c="#F28AB3" style="--c:#F28AB3" aria-label="Pink crayon"><span></span></button><button type="button" class="cc-clear" hidden>clear</button></div>
           <p class="cc-hint">pick a crayon and draw on the card</p>
 
@@ -5097,19 +5109,85 @@ class Component extends DCLogic {
     ['#2E9E4F',4,wob([[96,250],[104,242],[96,234],[104,226]],1,R0)],
     ['#D9342B',4,wob([[262,250],[270,256],[278,250],[286,256]],1,R0)],
   ];
+  // more card designs: each is a paper colour and a crayon drawing
+  const R1=rng(23), O=Math.PI*2, P=Math.PI;
+  const circ=(cx,cy,r,n)=>arc(cx,cy,r,r,0,O,n||22);
+  const star=(cx,cy,r)=>{ const o=[]; for(let i=0;i<=10;i++){ const a=-P/2+i*P/5, q=i%2?r*.45:r; o.push([cx+q*Math.cos(a),cy+q*Math.sin(a)]); } return o; };
+  const heart=(cx,cy,k)=>{ const o=[]; for(let i=0;i<=28;i++){ const t=i/28*O; o.push([cx+k*16*Math.pow(Math.sin(t),3),cy-k*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]); } return o; };
+  const TRAIL=[
+    ['#F08A24',5,wob(circ(262,140,22),1.5,R1)],
+    ...[0,1,2,3,4,5,6,7].map(i=>{ const a=i*P/4; return ['#F08A24',4,wob([[262+31*Math.cos(a),140+31*Math.sin(a)],[262+40*Math.cos(a),140+40*Math.sin(a)]],.8,R1)]; }),
+    ['#2E9E4F',5,wob([[62,300],[150,166],[188,222],[224,182],[304,300]],2,R1)],
+    ['#8FBF6A',5,wob([[58,302],[306,302]],2,R1)],
+    ...[[186,296,178,280],[172,268,182,254],[186,242,172,228],[166,216,174,202],[162,190,154,178]].map(q=>['#D9342B',4,wob([[q[0],q[1]],[q[2],q[3]]],.8,R1)]),
+    ['#2B2520',3.5,wob([[150,168],[150,132]],.6,R1)],
+    ['#D9342B',4,wob([[150,132],[172,140],[150,148]],.8,R1)],
+    ['#2E9E4F',4,wob([[92,292],[102,266],[112,292],[92,292]],1,R1)],
+    ['#2E9E4F',4,wob([[262,292],[272,262],[282,292],[262,292]],1,R1)],
+    ['#F2B705',4,wob(star(96,150,13),.8,R1)],
+  ];
+  const R2=rng(37);
+  const RECORD=[
+    ['#2B2520',6,wob(circ(172,222,80,30),2,R2)],
+    ['#7A6F66',3,wob(arc(172,222,64,64,-.4,2.6,20),1.2,R2)],
+    ['#7A6F66',3,wob(arc(172,222,50,50,2.9,5.9,18),1.2,R2)],
+    ['#D9342B',5,wob(circ(172,222,22,16),1,R2)],
+    ['#F2B705',4,wob(circ(172,222,8,10),.6,R2)],
+    ['#8A8076',5,wob([[282,128],[276,196],[236,236]],1.5,R2)],
+    ['#8A8076',4,wob(circ(282,128,9,10),.8,R2)],
+    ...[['#6C9BD8',4,[[92,108],[92,140]]],['#6C9BD8',5,arc(85,142,8,6,0,O,12)],['#6C9BD8',4,[[92,108],[104,116]]],['#F28AB3',4,[[118,92],[118,120],[134,114],[134,86],[118,92]]],['#F28AB3',5,arc(112,121,7,5,0,O,12)],['#F28AB3',5,arc(128,115,7,5,0,O,12)]]
+      .map(q=>[q[0],q[1],wob(q[2].map(pt=>[pt[0]+165,pt[1]+176]),.6,R2)]),
+    ['#F2B705',4,wob(star(92,146,12),.8,R2)],
+  ];
+  const R3=rng(51);
+  const SUNSET=[
+    ['#F08A24',6,wob(arc(180,252,66,66,P,O,24),1.5,R3)],
+    ['#F2B705',5,wob(arc(180,252,44,44,P,O,18),1.2,R3)],
+    ['#D9342B',5,wob([[66,254],[294,254]],1.5,R3)],
+    ['#6C9BD8',4,wob([[96,274],[114,268],[132,274],[150,268],[168,274]],1,R3)],
+    ['#6C9BD8',4,wob([[186,284],[204,278],[222,284],[240,278],[258,284]],1,R3)],
+    ['#6C9BD8',4,wob([[120,300],[138,294],[156,300],[174,294],[192,300],[210,294],[228,300]],1,R3)],
+    ['#2B2520',3.5,wob([[102,150],[111,142],[120,150],[129,142],[138,150]],.6,R3)],
+    ['#2B2520',3,wob([[226,124],[232,119],[238,124],[244,119],[250,124]],.5,R3)],
+    ['#F28AB3',4,wob([[230,166],[246,158],[262,164],[276,156],[290,162]],1,R3)],
+  ];
+  const R4=rng(67);
+  const pawP=(cx,cy,k,c)=>[[c,5,wob(arc(cx,cy,24*k,19*k,0,O,20),1.2,R4)],...[[-26,-22],[-9,-36],[10,-36],[27,-22]].map(t=>[c,4,wob(circ(cx+t[0]*k,cy+t[1]*k,7.5*k,10),.6,R4)])];
+  const PAWS=[
+    ...pawP(128,262,1,'#8A5A3C'),
+    ...pawP(232,176,.82,'#C98A4B'),
+    ['#D9342B',5,wob(heart(230,272,1.5),.8,R4)],
+    ['#F2B705',4,wob(star(104,150,12),.8,R4)],
+    ['#F2B705',4,wob(star(286,246,9),.6,R4)],
+    ['#6C9BD8',4,wob([[86,208],[94,200],[86,192],[94,184]],1,R4)],
+  ];
+  const DESIGNS=[{bg:'#FCE3E6',art:ART,name:'Chai'},{bg:'#FBEDB9',art:TRAIL,name:'The trail'},{bg:'#DDE9D3',art:RECORD,name:'On repeat'},{bg:'#E6DFF6',art:SUNSET,name:'Sunset'},{bg:'#DCEAF6',art:PAWS,name:'Stella and Leo'}];
+  let CUR=ART;
   function setup(){
     const card=document.querySelector('.cc-card'); if(!card||card.dataset.on) return; const art=card.querySelector('.cc-art'), cv=card.querySelector('.cc-draw'); card.dataset.on='1';
     const box=document.querySelector('.cc-box'), clr=box.querySelector('.cc-clear'); let col=box.querySelector('.cc-cray.on').dataset.c;
     const ax=art.getContext('2d'), dx=cv.getContext('2d'); let strokes=[], artT=0, cur=null, down=false;
     const fit=()=>{ const r=window.devicePixelRatio||1, w=card.offsetWidth, h=card.offsetHeight; if(!w) return; [art,cv].forEach(c=>{ c.width=w*r; c.height=h*r; }); ax.setTransform(r,0,0,r,0,0); dx.setTransform(r,0,0,r,0,0); drawArt(artT); redraw(); };
     const S=()=>card.offsetWidth/360;
-    function drawArt(t){ ax.clearRect(0,0,art.width,art.height); const s=S(), r=rng(5); const total=ART.length;
-      ART.forEach((st,i)=>{ const pts=st[2], upto=Math.min(1,Math.max(0,t*total-i)); if(upto<=0) return; const m=Math.max(1,Math.floor((pts.length-1)*upto));
+    function drawArt(t){ ax.clearRect(0,0,art.width,art.height); const s=S(), r=rng(5); const total=CUR.length;
+      CUR.forEach((st,i)=>{ const pts=st[2], upto=Math.min(1,Math.max(0,t*total-i)); if(upto<=0) return; const m=Math.max(1,Math.floor((pts.length-1)*upto));
         for(let k=0;k<m;k++) crayonSeg(ax,[pts[k][0]*s,pts[k][1]*s],[pts[k+1][0]*s,pts[k+1][1]*s],st[0],st[1]*s,r); }); }
     function redraw(){ dx.clearRect(0,0,cv.width,cv.height); const w=card.offsetWidth,h=card.offsetHeight;
       strokes.forEach(st=>{ const r=rng(st.seed); for(let k=0;k<st.p.length-1;k++) crayonSeg(dx,[st.p[k][0]*w,st.p[k][1]*h],[st.p[k+1][0]*w,st.p[k+1][1]*h],st.c,5,r); }); }
-    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); const t0=performance.now();
-      const step=(t)=>{ artT=Math.min(1,(t-t0)/2600); drawArt(artT); if(artT<1) requestAnimationFrame(step); }; requestAnimationFrame(step); }),{threshold:.4}); io.observe(card);
+    let anim=0; const play=(ms)=>{ const id=++anim, t0=performance.now();
+      const step=(t)=>{ if(id!==anim) return; artT=Math.min(1,(t-t0)/ms); drawArt(artT); if(artT<1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); play(2600); }),{threshold:.4}); io.observe(card);
+    // pick a design: arrows, dots, or a sideways swipe on the card
+    const pick=document.querySelector('.cc-pick'), dots=pick.querySelector('.cc-dots'); let di=0;
+    DESIGNS.forEach((d,i)=>{ const b=document.createElement('button'); b.type='button'; b.style.setProperty('--dc',d.bg); b.setAttribute('aria-label','Card design: '+d.name); if(!i) b.className='on'; b.addEventListener('click',()=>setD(i,i>di?1:-1)); dots.appendChild(b); });
+    const setD=(i,dir)=>{ i=(i+DESIGNS.length)%DESIGNS.length; if(i===di) return; di=i; CUR=DESIGNS[i].art; card.style.setProperty('--ccbg',DESIGNS[i].bg);
+      [...dots.children].forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i?'true':'false'); });
+      card.style.setProperty('--dx',(dir>0?36:-36)+'px'); card.classList.remove('cc-in'); void card.offsetWidth; card.classList.add('cc-in');
+      drawArt(0); play(1500); };
+    pick.querySelector('.cc-prev').addEventListener('click',()=>setD(di-1,-1));
+    pick.querySelector('.cc-next').addEventListener('click',()=>setD(di+1,1));
+    let tx=null, ty=0; card.addEventListener('touchstart',e=>{ if(e.target.closest('.cst,.cc-sign')) { tx=null; return; } tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+    card.addEventListener('touchend',e=>{ if(tx===null) return; const dxs=e.changedTouches[0].clientX-tx, dys=e.changedTouches[0].clientY-ty; tx=null; if(Math.abs(dxs)>40&&Math.abs(dxs)>Math.abs(dys)*1.3) setD(di+(dxs<0?1:-1),dxs<0?1:-1); });
     const pt=e=>{ const b=cv.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]; };
     cv.addEventListener('pointerdown',e=>{ down=true; cur={c:col,seed:(Math.random()*1e6)|0,p:[pt(e)]}; cur.r=rng(cur.seed); strokes.push(cur); cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove',e=>{ if(!down) return; const a=cur.p[cur.p.length-1], b=pt(e), w=card.offsetWidth,h=card.offsetHeight; if(Math.hypot((b[0]-a[0])*w,(b[1]-a[1])*h)<2) return; cur.p.push(b);
