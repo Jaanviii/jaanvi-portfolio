@@ -1611,10 +1611,9 @@ html body .jn,html.vf-on body .woven.jname .jn{font:400 40px/1 "Sacramento","Bru
 html.night-theme body .jn{color:#F3D98B !important}
 @media (min-width: 641px){ html body .woven.jname{top:18px !important} }
 @media (max-width: 640px){ html body .jn,html.vf-on body .woven.jname .jn{font-size:32px !important} html body .woven.jname,html.vf-on body .woven.jname{top:26px !important} }
-/* PHONES: the project cards move sideways as you scroll down; no sideways swiping needed */
+/* PHONES: swipe left and right through the projects */
 @media (max-width: 640px){
-  .mwork::after{height:calc(55vh + 120vh) !important}
-  .mwork .mw-rail{scroll-snap-type:none !important;overflow-x:hidden !important;scroll-behavior:auto !important}
+  .mwork .mw-rail{scroll-snap-type:x mandatory !important;overflow-x:auto !important;touch-action:pan-x pan-y}
   .mwork .mw-rail .mw-card{opacity:1 !important}
 }
 /* CANTEEN: one machine prints both — your member card pops up out of the top slot, the order slip feeds out of the bottom */
@@ -2291,6 +2290,17 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-hub::before{content:"";width:20px;height:20px;margin-bottom:10px;border-radius:50%;background:var(--tomato)}
 .pw-hub b{font:italic 400 26px/1 "Newsreader",Georgia,serif;color:var(--tomato)}
 .pw-hub em{margin-top:6px;font:400 10px "IBM Plex Mono",ui-monospace,monospace;font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#8A8076}
+.pw-reel{margin-bottom:64px}
+.pw-spin{position:absolute;left:50%;bottom:-66px;translate:-50% 0;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#2B2520;color:#FBF7EF;font:600 14px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(43,37,32,.6);white-space:nowrap}
+.pw-spin svg{width:18px;height:18px;transition:transform .6s}
+.pw-spin:hover{background:var(--tomato)}.pw-spin:hover svg{transform:rotate(300deg)}
+.pf.night .pw-spin{background:#F4EFE6;color:#2B2520}
+.pw-ph{position:relative}
+.pw-arw{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;padding:0;border:0;border-radius:50%;background:rgba(251,247,239,.92);color:#2B2520;font:400 30px/40px "Newsreader",Georgia,serif;cursor:pointer;box-shadow:0 6px 16px -6px rgba(43,37,32,.5)}
+.pw-arw:hover{background:var(--tomato);color:#fff}
+.pw-prev{left:12px}.pw-next{right:12px}
+.pw-disc.spinning{transition:transform 2.4s cubic-bezier(.15,.75,.15,1) !important}
+.pw-hub.spinning{transition:transform 2.4s cubic-bezier(.15,.75,.15,1) !important}
 .pw-big{margin:0}
 .pw-ph{aspect-ratio:4/3;max-height:470px;border-radius:6px;overflow:hidden;background:#EFE8DC;box-shadow:0 2px 4px rgba(43,37,32,.1),0 22px 50px rgba(43,37,32,.16)}
 .pw-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
@@ -2983,9 +2993,10 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         <div class="pw-reel">
           <span class="pw-mark" aria-hidden="true">V</span>
           <div class="pw-disc"><button type="button" class="pw-slot" data-i="0" style="--a:0.000deg" aria-label="I sketch and create art"><img src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="" loading="lazy"><i>1</i></button><button type="button" class="pw-slot" data-i="1" style="--a:45.000deg" aria-label="write about fashion"><img src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" alt="" loading="lazy"><i>2</i></button><button type="button" class="pw-slot" data-i="2" style="--a:90.000deg" aria-label="style outfits"><img src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" alt="" loading="lazy"><i>3</i></button><button type="button" class="pw-slot" data-i="3" style="--a:135.000deg" aria-label="travel"><img src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" alt="" loading="lazy"><i>4</i></button><button type="button" class="pw-slot" data-i="4" style="--a:180.000deg" aria-label="chase sunsets"><img src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" alt="" loading="lazy"><i>5</i></button><button type="button" class="pw-slot" data-i="5" style="--a:225.000deg" aria-label="plan days around food"><img src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" alt="" loading="lazy"><i>6</i></button><button type="button" class="pw-slot" data-i="6" style="--a:270.000deg" aria-label="walk Stella and Leo"><img src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" alt="" loading="lazy"><i>7</i></button><button type="button" class="pw-slot" data-i="7" style="--a:315.000deg" aria-label="make rooms feel like someone"><img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="" loading="lazy"><i>8</i></button><span class="pw-hub" aria-hidden="true"><b>Jaanvi</b><em>disc 1 · 2026</em></span></div>
+          <button type="button" class="pw-spin" aria-label="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Spin the wheel</button>
         </div>
         <figure class="pw-big">
-          <div class="pw-ph"><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"></div>
+          <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"></div>
           <figcaption><span class="pw-n">01 / 08</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn and painted since I was little.</span><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></figcaption>
         </figure>
       </div>
@@ -4259,13 +4270,7 @@ class Component extends DCLogic {
       const y = window.scrollY, vh = window.innerHeight || 800;
       if (stage && y < vh * 1.6) stage.style.transform = 'translate3d(0,' + (y * 0.35).toFixed(1) + 'px,0)';
       if (this.narrow && work) { const mp = work.querySelector('.mw-map'); if (mp) { const rr = work.getBoundingClientRect(); if (rr.bottom > 0 && rr.top < vh) { const st = vh - mp.offsetHeight, G = vh * 0.55; const g = Math.max(0, Math.min(1, (st - rr.top) / G)); const gs = (g * g * (3 - 2 * g)).toFixed(3); if (gs !== this.mwG) { this.mwG = gs; work.style.setProperty('--g', gs); this.placePois(false); }
-            // then keep scrolling down and the cards slide sideways, one project at a time
-            const rl = this.mwRail; if (rl) { const cs = rl.querySelectorAll('.mw-card'); if (cs.length > 1) {
-              const h = Math.max(0, Math.min(cs.length - 1, (st - rr.top - G) / (vh * 0.6))), k = Math.min(cs.length - 2, Math.floor(h)), f = h - k;
-              const e = Math.max(0, Math.min(1, (f - 0.2) / 0.6)), pos = h >= cs.length - 1 ? cs.length - 1 : k + e * e * (3 - 2 * e);
-              const c0 = cs[0], step = cs[1].offsetLeft - c0.offsetLeft, base = c0.offsetLeft - (rl.clientWidth - c0.offsetWidth) / 2;
-              rl.scrollLeft = base + pos * step;
-              const on = Math.round(pos); if (on !== (this.state.mwOn || 0)) { this.setState({ mwOn: on }, () => this.placePois(false)); } } } } } }
+ } } }
       const msvg = work.querySelector('.mw-mapsvg'); if (msvg) { const r2 = work.getBoundingClientRect(); if (r2.bottom > 0 && r2.top < vh) { const tf = 'translate3d(0,' + (Math.max(-40, Math.min(40, r2.top * 0.08))).toFixed(1) + 'px,0)'; msvg.style.transform = tf; work.querySelectorAll('.mw-poi').forEach((pp) => { pp.style.transform = tf; }); } }
       if (tbg) { const r = tbg.parentNode.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) tbg.style.transform = 'translate3d(0,' + (-r.top * 0.25).toFixed(1) + 'px,0) scale(1.25)'; }
     };
@@ -5006,23 +5011,34 @@ class Component extends DCLogic {
     const root=document.getElementById('pwheel'); if(!root||root.dataset.on) return; root.dataset.on='1';
     const disc=root.querySelector('.pw-disc'), hub=root.querySelector('.pw-hub'), words=[...root.querySelectorAll('.pw-w')], mores=[...root.querySelectorAll('.pw-more')];
     const data=[...root.querySelectorAll('.pw-data span')], img=root.querySelector('.pw-img'), cap=root.querySelector('.pw-cap'), num=root.querySelector('.pw-n');
-    const N=data.length, step=360/N; let cur=0, turn=0, timer=null, user=false;
+    const N=data.length, step=360/N; let cur=0, turn=0;
     const go=(i)=>{ if(i===cur&&turn!==0) return; let d=((i-cur)%N+N)%N; if(d>N/2) d-=N; turn-=d*step; cur=i;
-      disc.style.transform='rotate('+turn+'deg)'; hub.style.transform='rotate('+(-turn)+'deg)';
+      disc.style.transform='rotate('+turn+'deg)'; hub.style.transform='rotate('+(-turn)+'deg)'; paint(i); };
+    const paint=(i)=>{
       words.forEach((w,j)=>{w.classList.toggle('on',j===i); w.setAttribute('aria-pressed',j===i?'true':'false');});
       mores.forEach((m,j)=>m.classList.toggle('on',j===i));
       img.classList.add('fade'); setTimeout(()=>{ img.src=data[i].dataset.src; img.alt=words[i].textContent; img.classList.remove('fade'); },220);
       cap.textContent=data[i].dataset.cap; num.textContent='0'+(i+1)+' / 0'+N; };
-    const pick=(i)=>{ user=true; clearInterval(timer); timer=null; go(i); };
+    const pick=(i)=>{ hold=performance.now()+2500; go(i); };
     words.forEach((w,i)=>w.addEventListener('click',()=>pick(i)));
     root.querySelectorAll('.pw-slot').forEach(sl=>sl.addEventListener('click',()=>pick(+sl.dataset.i)));
-    // left alone, the wheel turns by itself while it is on screen
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const startAuto=()=>{ if(user||reduce||timer) return; timer=setInterval(()=>go((cur+1)%N),3200); };
-    const stopAuto=()=>{ clearInterval(timer); timer=null; };
-    new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?startAuto():stopAuto()),{threshold:.35}).observe(root);
-    root.addEventListener('pointerenter',e=>{ if(e.pointerType==='mouse') stopAuto(); });
-    root.addEventListener('pointerleave',e=>{ if(e.pointerType==='mouse') startAuto(); });
+    // as you scroll through, the highlighted words move on one by one (a click takes over for a moment)
+    let hold=0;
+    const onScroll=()=>{ if(performance.now()<hold) return; const r=root.getBoundingClientRect(), vh=innerHeight||800;
+      if(r.bottom<0||r.top>vh) return; const p=Math.max(0,Math.min(0.999,(vh*0.85-r.top)/(r.height+vh*0.2))); const i=Math.floor(p*N); if(i!==cur) go(i); };
+    addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
+    // spin the wheel: a few full turns, then it lands on a photo
+    const spinBtn=root.querySelector('.pw-spin');
+    if(spinBtn) spinBtn.addEventListener('click',()=>{ let i=Math.floor(Math.random()*(N-1)); if(i>=cur) i++; let d=((i-cur)%N+N)%N;
+      hold=performance.now()+3200; disc.classList.add('spinning'); hub.classList.add('spinning');
+      turn-=360*3+d*step; cur=i; disc.style.transform='rotate('+turn+'deg)'; hub.style.transform='rotate('+(-turn)+'deg)';
+      spinBtn.disabled=true; setTimeout(()=>{ disc.classList.remove('spinning'); hub.classList.remove('spinning'); spinBtn.disabled=false; paint(i); },2400); });
+    // arrows and swipes on the big photo
+    root.querySelector('.pw-prev').addEventListener('click',()=>pick((cur-1+N)%N));
+    root.querySelector('.pw-next').addEventListener('click',()=>pick((cur+1)%N));
+    let sx=null; const ph=root.querySelector('.pw-ph');
+    ph.addEventListener('touchstart',e=>{ sx=e.touches[0].clientX; },{passive:true});
+    ph.addEventListener('touchend',e=>{ if(sx===null) return; const dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>40) pick(dx<0?(cur+1)%N:(cur-1+N)%N); });
     // all 8 drawings, opened big
     const draw=[...root.querySelectorAll('.pw-drawings span')];
     root.addEventListener('click',e=>{ const b=e.target.closest('[data-lb="drawings"]'); if(!b) return; let i=0;
