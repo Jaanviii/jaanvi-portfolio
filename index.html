@@ -939,6 +939,14 @@ button.plate .zoomhint{z-index:2;position:absolute;right:16px;bottom:16px;displa
   .mw-poi.on .mw-poi-ph::before{border-color:#E24A2B}
   .mw-poi.on .mw-poi-lb{background:#E24A2B;color:#fff}
   .mw-poi.on{z-index:3}
+  /* simple location pins instead of photo thumbnails */
+  .mw-poi-dot,.mw-poi-ph img,.mw-poi-ph::after,.mw-poi-ph::before{display:none}
+  .mw-poi-ph{left:-15px;top:-37px;width:30px;height:30px;border:2.5px solid #E24A2B;border-radius:50% 50% 50% 0;background:#fff;transform:rotate(-45deg);transform-origin:50% 50%;box-shadow:-2px 4px 8px rgba(0,0,0,.35)}
+  .mw-poi-ph b{position:absolute;inset:0;right:auto;top:auto;width:100%;height:100%;display:grid;place-items:center;border-radius:0;background:none;box-shadow:none;color:#E24A2B;font:700 13px/1 "Instrument Sans",sans-serif;transform:rotate(45deg)}
+  .mw-poi.on .mw-poi-ph{background:#E24A2B;transform:rotate(-45deg) scale(1.22);transform-origin:50% 50%}
+  .mw-poi.on .mw-poi-ph b{color:#fff}
+  .mw-poi-lb{left:20px;top:-34px;padding:3px 9px;font-size:12px}
+  .mw-poi.lft .mw-poi-lb{right:20px}
   .mw-rail{display:flex;gap:12px;margin-top:-70px;position:relative;z-index:3;padding:0 0 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .mw-rail::-webkit-scrollbar{display:none}
   .mw-rail::before,.mw-rail::after{content:"";flex:0 0 calc(10vw - 12px)}
