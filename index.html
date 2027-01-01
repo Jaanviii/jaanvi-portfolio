@@ -2493,6 +2493,26 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 #contact .cn3-row{display:grid;grid-template-columns:auto 360px;justify-content:center;gap:80px;align-items:start;margin-top:56px}
 #contact .talk-foot{padding:8px 16px;background:#FBF3E6;color:#6E665E;box-shadow:0 6px 14px -6px rgba(0,0,0,.4)}#contact .talk-foot a{color:#2B2520;border-color:rgba(43,37,32,.35)}
 .cc{display:flex;flex-direction:column;align-items:center;gap:14px}
+/* member card carousel: a smaller card, with the designs either side peeking out */
+@media (min-width:641px){
+  #contact .cc-card{width:300px}
+  #contact .cc-title{font-size:37px}#contact .cc-kind{font-size:9px}
+  #contact .cc-note{font-size:11.5px;left:11%;right:11%}#contact .cc-from{font-size:19px}
+  #contact .cc-yr{font-size:19px;right:28px;top:25px}
+}
+#contact .cc-cw{position:relative;touch-action:pan-y}
+.cc-ghost{position:absolute;inset:0;z-index:-1;background:#FFFDF8;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.25,1),opacity .3s;--s:9px;
+  -webkit-mask:radial-gradient(circle var(--s),#000 97%,#0000) 0 0/calc(2*var(--s)) calc(2*var(--s)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--s)) calc(100% - 2*var(--s)) no-repeat;
+  mask:radial-gradient(circle var(--s),#000 97%,#0000) 0 0/calc(2*var(--s)) calc(2*var(--s)) round,linear-gradient(#000 0 0) center/calc(100% - 2*var(--s)) calc(100% - 2*var(--s)) no-repeat}
+.cc-ghost::before{content:"";position:absolute;inset:20px;background:var(--gbg,#FCE3E6) url(./assets/8f257142f3025c918627c151d2ff2694.svg);background-blend-mode:multiply}
+.cc-ghost::after{content:"";position:absolute;inset:0;background:rgba(240,235,226,.38);transition:background .2s}
+.cc-ghost:hover::after{background:rgba(240,235,226,.12)}
+.cc-ghost canvas{position:absolute;inset:0;width:100%;height:100%}
+.cc-ghost p{position:absolute;left:0;right:0;top:9%;margin:0;text-align:center;font:400 37px/1 "Cabin Sketch","Gochi Hand",cursive;color:#1E1B18}
+.cc-gl{transform:translateX(-31%) scale(.84) rotate(-4deg)}
+.cc-gr{transform:translateX(31%) scale(.84) rotate(4deg)}
+.cc-ghost.flip{opacity:0}
+@media (max-width:640px){ .cc-ghost p{font-size:24px;top:8%} }
 /* member card designs: swipe or tap the arrows to pick one */
 .cc-pick{display:flex;align-items:center;gap:12px;margin-top:2px}
 .cc-arw{width:34px;height:34px;padding:0;border:1px solid rgba(43,37,32,.18);border-radius:50%;background:#FFFDF8;color:#2B2520;font:400 24px/30px "Newsreader",Georgia,serif;cursor:pointer;box-shadow:0 4px 10px -6px rgba(43,37,32,.5)}
@@ -2573,12 +2593,12 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 /* phones: a simpler member card and order slip */
 .cst-hint .h-m,.cn-sub .h-m{display:none}
 @media (max-width:640px){
-  #contact .cc-card{width:min(270px,74vw) !important}
+  #contact .cc-card{width:min(228px,60vw) !important}
   #contact .cc-note,#contact .cc-box,#contact .cc .cc-hint:not(.cst-hint){display:none}
   #contact .cc-draw{pointer-events:none}
-  #contact .cc-title{font-size:28px;top:8%}#contact .cc-kind{font-size:8.5px;top:17%}
-  #contact .cc-from{top:auto;bottom:18%;font-size:19px}
-  #contact .cc-sign{bottom:7%}#contact .cc-sign span{font-size:12px}#contact .cc-input.mc-input{font-size:18px !important}
+  #contact .cc-title{font-size:24px;top:8%}#contact .cc-kind{font-size:7.5px;top:17%}
+  #contact .cc-from{top:auto;bottom:18%;font-size:16px}
+  #contact .cc-sign{bottom:7%}#contact .cc-sign span{font-size:11px}#contact .cc-input.mc-input{font-size:15px !important}
   .cst-hint .h-d,.cn-sub .h-d{display:none}.cst-hint .h-m,.cn-sub .h-m{display:inline}
   #contact .cn-slip .cst-tray{margin-top:4px;gap:10px 12px}
   #contact .cn-slip .cst{scale:.86}
@@ -5180,14 +5200,23 @@ class Component extends DCLogic {
     // pick a design: arrows, dots, or a sideways swipe on the card
     const pick=document.querySelector('.cc-pick'), dots=pick.querySelector('.cc-dots'); let di=0;
     DESIGNS.forEach((d,i)=>{ const b=document.createElement('button'); b.type='button'; b.style.setProperty('--dc',d.bg); b.setAttribute('aria-label','Card design: '+d.name); if(!i) b.className='on'; b.addEventListener('click',()=>setD(i,i>di?1:-1)); dots.appendChild(b); });
+    const wrap=card.parentElement, N=DESIGNS.length;
+    const mkG=(cls,dir)=>{ const g=document.createElement('div'); g.className='cc-ghost '+cls; g.setAttribute('aria-hidden','true'); g.innerHTML='<canvas></canvas><p>The Trail Club</p>'; g.addEventListener('click',()=>setD(di+dir,dir)); wrap.insertBefore(g,card); return g; };
+    const gL=mkG('cc-gl',-1), gR=mkG('cc-gr',1);
+    const paintG=(g,d)=>{ const c=g.querySelector('canvas'), r=window.devicePixelRatio||1, w=card.offsetWidth, h=card.offsetHeight; if(!w) return; c.width=w*r; c.height=h*r;
+      const x=c.getContext('2d'); x.setTransform(r,0,0,r,0,0); const s=w/360, rr=rng(5); g.style.setProperty('--gbg',d.bg);
+      d.art.forEach(st=>{ const pts=st[2]; for(let k=0;k<pts.length-1;k++) crayonSeg(x,[pts[k][0]*s,pts[k][1]*s],[pts[k+1][0]*s,pts[k+1][1]*s],st[0],st[1]*s,rr); }); };
+    const ghosts=()=>{ paintG(gL,DESIGNS[(di-1+N)%N]); paintG(gR,DESIGNS[(di+1)%N]); };
     const setD=(i,dir)=>{ i=(i+DESIGNS.length)%DESIGNS.length; if(i===di) return; di=i; CUR=DESIGNS[i].art; card.style.setProperty('--ccbg',DESIGNS[i].bg);
+      [gL,gR].forEach(g=>g.classList.add('flip')); setTimeout(()=>{ ghosts(); [gL,gR].forEach(g=>g.classList.remove('flip')); },220);
       [...dots.children].forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i?'true':'false'); });
       card.style.setProperty('--dx',(dir>0?36:-36)+'px'); card.classList.remove('cc-in'); void card.offsetWidth; card.classList.add('cc-in');
       drawArt(0); play(1500); };
     pick.querySelector('.cc-prev').addEventListener('click',()=>setD(di-1,-1));
     pick.querySelector('.cc-next').addEventListener('click',()=>setD(di+1,1));
-    let tx=null, ty=0; card.addEventListener('touchstart',e=>{ if(e.target.closest('.cst,.cc-sign')) { tx=null; return; } tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
-    card.addEventListener('touchend',e=>{ if(tx===null) return; const dxs=e.changedTouches[0].clientX-tx, dys=e.changedTouches[0].clientY-ty; tx=null; if(Math.abs(dxs)>40&&Math.abs(dxs)>Math.abs(dys)*1.3) setD(di+(dxs<0?1:-1),dxs<0?1:-1); });
+    ghosts(); new ResizeObserver(ghosts).observe(card);
+    let tx=null, ty=0; wrap.addEventListener('touchstart',e=>{ if(e.target.closest('.cst,.cc-sign')) { tx=null; return; } tx=e.touches[0].clientX; ty=e.touches[0].clientY; },{passive:true});
+    wrap.addEventListener('touchend',e=>{ if(tx===null) return; const dxs=e.changedTouches[0].clientX-tx, dys=e.changedTouches[0].clientY-ty; tx=null; if(Math.abs(dxs)>40&&Math.abs(dxs)>Math.abs(dys)*1.3) setD(di+(dxs<0?1:-1),dxs<0?1:-1); });
     const pt=e=>{ const b=cv.getBoundingClientRect(); return [(e.clientX-b.left)/b.width,(e.clientY-b.top)/b.height]; };
     cv.addEventListener('pointerdown',e=>{ down=true; cur={c:col,seed:(Math.random()*1e6)|0,p:[pt(e)]}; cur.r=rng(cur.seed); strokes.push(cur); cv.setPointerCapture(e.pointerId); });
     cv.addEventListener('pointermove',e=>{ if(!down) return; const a=cur.p[cur.p.length-1], b=pt(e), w=card.offsetWidth,h=card.offsetHeight; if(Math.hypot((b[0]-a[0])*w,(b[1]-a[1])*h)<2) return; cur.p.push(b);
