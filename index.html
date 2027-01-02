@@ -2348,8 +2348,12 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-now:hover .pw-play{background:#C8381C}
 .pf.night .pw-now{background:#1B2238;border-color:rgba(255,255,255,.12)}.pf.night .pw-nt span{color:#F4EFE6}
 @media (min-width:1100px){
-  .pw-vinyl{display:block;position:absolute;z-index:1;top:7%;right:-104px;width:min(46%,240px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 14px 22px rgba(43,37,32,.35))}
-  .pw-vinyl:hover,.pw-vinyl:focus-visible{transform:translateX(34px) rotate(8deg)}
+  .pw-vinyl{display:block;position:absolute;z-index:1;top:50%;right:calc(min(46%,240px) / -2);width:min(46%,240px);margin-top:calc(min(46%,240px) / -2);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 14px 22px rgba(43,37,32,.35))}
+  .pw-vinyl.in-wait{transform:translateX(-50%)}
+  .pw-vinyl.in-wait .pw-vtag{opacity:0}
+  .pw-vinyl{transition:transform .9s cubic-bezier(.2,.8,.25,1)}
+  .pw-vinyl .pw-vtag{transition:opacity .3s .7s}
+  .pw-vinyl:hover,.pw-vinyl:focus-visible{transform:translateX(24px)}
   .pw-vinyl .pw-vd i{font-size:13px}
   .pw-vtag{position:absolute;right:-6px;bottom:-6px;padding:7px 11px;border-radius:999px;background:var(--tomato);color:#FFF8F0;font:600 12.5px/1 "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(43,37,32,.6);rotate:-4deg}
   .pw-foot{display:none !important}
@@ -5545,6 +5549,14 @@ class Component extends DCLogic {
 (function(){ let n=0; const t=setInterval(()=>{ const el=document.querySelector('#contact .cn-lvl1'); if(!el){ if(++n>200) clearInterval(t); return; } clearInterval(t); if(el.dataset.lv) return; el.dataset.lv='1';
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.classList.add('lv1-wait');
   const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); el.classList.remove('lv1-wait'); el.classList.add('lv1-go'); }),{threshold:.3}); io.observe(el); },60); })();
+</script>
+<script>
+(function(){ let n=0; const t=setInterval(()=>{ const v=document.querySelector('.pw-vinyl'); if(!v){ if(++n>200) clearInterval(t); return; } clearInterval(t); if(v.dataset.in) return; v.dataset.in='1';
+  const fig=v.closest('.pw-big'), ph=fig&&fig.querySelector('.pw-ph');
+  const place=()=>{ if(!fig||!ph||getComputedStyle(v).display==='none') return; const f=fig.getBoundingClientRect(), r=ph.getBoundingClientRect(), w=v.offsetWidth; v.style.right=((f.right-r.right)-w/2)+'px'; v.style.top=((r.top-f.top)+r.height/2)+'px'; };
+  place(); new ResizeObserver(place).observe(fig); addEventListener('resize',place);
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; v.classList.add('in-wait');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); setTimeout(()=>v.classList.remove('in-wait'),250); }),{threshold:.5}); io.observe(v.closest('.pw-big')||v); },60); })();
 </script>
 </body>
 </html>
