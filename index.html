@@ -2329,6 +2329,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-strip button.on{opacity:1;outline-color:var(--tomato);transform:translateY(-2px)}
 @media (max-width:640px){ .pw-strip button{width:52px;height:40px} .pw-more{height:34px;padding:0 13px;font-size:13px} .pw-acts{left:10px;bottom:10px} }
 .pw-big{margin:0}
+/* the photo is the album cover: tucked into a frosted glass pocket, with the record peeking out behind it */
+.pw-pocket{position:absolute;left:0;right:0;bottom:0;z-index:2;height:26%;pointer-events:none;background:linear-gradient(180deg,rgba(255,252,248,.30),rgba(255,244,248,.18));-webkit-backdrop-filter:blur(10px) saturate(1.25);backdrop-filter:blur(10px) saturate(1.25);border-top:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -14px 24px -18px rgba(255,255,255,.6)}
+.pw-pocket::before{content:"";position:absolute;left:10%;right:10%;top:10px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent)}
+.pw-ph .pw-arw{z-index:3}
+.pw-ph::after{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,.28),rgba(255,255,255,0) 60%),linear-gradient(90deg,rgba(0,0,0,.10),transparent)}
 /* playlist: a spinning record instead of a small text link */
 .pw-big{position:relative}
 .pw-big .pw-ph{z-index:2}
@@ -2348,19 +2353,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-now:hover .pw-play{background:#C8381C}
 .pf.night .pw-now{background:#1B2238;border-color:rgba(255,255,255,.12)}.pf.night .pw-nt span{color:#F4EFE6}
 @media (min-width:1100px){
-  .pw-vinyl{display:block;position:absolute;z-index:3;padding:0;border:0;background:none;cursor:pointer;text-align:left;--s:180px;width:var(--s);height:calc(var(--s) * 1.5)}
-  .pw-album .pw-vd{inset:auto;top:0;left:calc(var(--s) * .06);width:calc(var(--s) * .88);height:calc(var(--s) * .88);transition:top .6s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 10px 16px rgba(43,37,32,.35))}
-  .pw-album:hover .pw-vd,.pw-album:focus-visible .pw-vd{top:calc(var(--s) * -.1)}
-  .pw-album .pw-vd i{font-size:12px}
-  .pw-sleeve{position:absolute;left:0;top:calc(var(--s) * .44);z-index:2;display:block;width:var(--s);height:var(--s);border-radius:8px;overflow:hidden;background:#2B2520;box-shadow:0 2px 4px rgba(43,37,32,.2),0 18px 34px -12px rgba(43,37,32,.6);outline:1px solid rgba(255,255,255,.55);outline-offset:-1px}
-  .pw-sleeve img{display:block;width:100%;height:100%;object-fit:cover}
-  .pw-glass{position:absolute;left:0;right:0;bottom:0;height:46%;box-sizing:border-box;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;background:linear-gradient(180deg,rgba(255,250,246,.34),rgba(255,240,245,.22));-webkit-backdrop-filter:blur(9px) saturate(1.3);backdrop-filter:blur(9px) saturate(1.3);border-top:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
-  .pw-glass b{font:600 10px/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#FFF3F6}
-  .pw-glass em{font:italic 500 17px/1.1 "Newsreader",serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35)}
-  .pw-glass small{font:500 11.5px/1.2 "Instrument Sans",sans-serif;color:rgba(255,255,255,.88)}
-  .pw-vinyl .pw-vtag{font-size:13px;padding:8px 12px}
-  .pw-vtag{position:absolute;z-index:3;right:calc(var(--s) * -.1);bottom:calc(var(--s) * -.17);padding:7px 11px;border-radius:999px;background:var(--tomato);color:#FFF8F0;font:600 12.5px/1 "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(43,37,32,.6);rotate:-4deg}
-  .pw-vinyl:hover .pw-vtag,.pw-vinyl:focus-visible .pw-vtag{background:#C8381C}
+  .pw-vinyl{display:block;position:absolute;z-index:1;top:50%;right:calc(min(46%,240px) / -2);width:min(46%,240px);margin-top:calc(min(46%,240px) / -2);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 14px 22px rgba(43,37,32,.35))}
+
+  .pw-vinyl .pw-vd i{font-size:15px}
+  .pw-vinyl .pw-vtag{font-size:14px;padding:8px 13px}
+  .pw-vtag{position:absolute;right:-6px;bottom:-6px;padding:7px 11px;border-radius:999px;background:var(--tomato);color:#FFF8F0;font:600 12.5px/1 "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(43,37,32,.6);rotate:-4deg}
   .pw-foot{display:none !important}
   #pwheel.no-rec .pw-vinyl{display:none !important}
   #pwheel.no-rec .pw-foot{display:flex !important}
@@ -3160,8 +3157,8 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           <button type="button" class="pw-spin" aria-label="Spin the wheel" title="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <figure class="pw-big">
-          <button type="button" class="pw-vinyl pw-album" onClick="{{ winOpen.music }}" aria-label="Play my playlist. On repeat: Sweet Disposition, The Temper Trap"><span class="pw-vd" aria-hidden="true"><i>on repeat</i></span><span class="pw-sleeve" aria-hidden="true"><img src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" alt="" loading="lazy"><span class="pw-glass"><b>On repeat</b><em>Sweet Disposition</em><small>The Temper Trap</small></span></span><span class="pw-vtag" aria-hidden="true">▶ play my playlist</span></button>
-          <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"><div class="pw-acts"><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></div></div>
+          <button type="button" class="pw-vinyl" onClick="{{ winOpen.music }}" aria-label="Play my playlist. On repeat: Sweet Disposition, The Temper Trap"><span class="pw-vd" aria-hidden="true"><i>on repeat</i></span><span class="pw-vtag" aria-hidden="true">▶ my playlist</span></button>
+          <div class="pw-ph"><span class="pw-pocket" aria-hidden="true"></span><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"><div class="pw-acts"><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></div></div>
           <div class="pw-strip" role="group" aria-label="Jump to a photo"></div>
           <figcaption><span class="pw-n">01 / 08</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn and painted since I was little.</span></figcaption>
         </figure>
@@ -5211,6 +5208,7 @@ class Component extends DCLogic {
       mores.forEach((m,j)=>m.classList.toggle('on',j===i));
       img.classList.add('fade'); setTimeout(()=>{ img.src=data[i].dataset.src; img.alt=words[i].textContent; img.classList.remove('fade'); },220);
       cap.textContent=data[i].dataset.cap; num.textContent='0'+(i+1)+' / 0'+N;
+      const mini=document.querySelector('.pw-mini img'); if(mini) mini.src=data[i].dataset.src;
       if(strip){ [...strip.children].forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i?'true':'false'); }); const t=strip.children[i]; if(t&&strip.scrollWidth>strip.clientWidth) strip.scrollTo({left:t.offsetLeft-strip.clientWidth/2+t.offsetWidth/2,behavior:'smooth'}); } };
     const strip=root.querySelector('.pw-strip');
     if(strip) data.forEach((d,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(i+1)+': '+words[i].textContent); b.innerHTML='<img alt="" loading="lazy" src="'+d.dataset.src+'">'; b.addEventListener('click',()=>pick(i)); strip.appendChild(b); });
@@ -5562,10 +5560,10 @@ class Component extends DCLogic {
   const fig=v.closest('.pw-big'), ph=fig&&fig.querySelector('.pw-ph');
   const host=document.getElementById('pwheel')||document.body;
   const place=()=>{ if(!fig||!ph) return; host.classList.remove('no-rec'); if(getComputedStyle(v).display==='none') return;
-    const phR=ph.offsetLeft+ph.offsetWidth, gap=22, room=document.documentElement.clientWidth-28-(fig.getBoundingClientRect().left+phR)-gap;
-    const S=Math.round(Math.min(230,room,ph.offsetHeight/1.5));
-    if(S<140){ host.classList.add('no-rec'); return; }
-    v.style.setProperty('--s',S+'px'); v.style.left=(phR+gap)+'px'; v.style.right='auto'; v.style.marginTop='0'; v.style.width=''; v.style.top=(ph.offsetTop+ph.offsetHeight/2-S*0.75)+'px'; };
+    const phR=ph.offsetLeft+ph.offsetWidth, room=document.documentElement.clientWidth-16-(fig.getBoundingClientRect().left+phR);
+    if(room<110){ host.classList.add('no-rec'); return; }
+    const w=Math.round(Math.min(380,room*2,ph.offsetHeight*1.05));
+    v.style.width=w+'px'; v.style.marginTop=(-w/2)+'px'; v.style.right=(fig.clientWidth-phR-w/2)+'px'; v.style.top=(ph.offsetTop+ph.offsetHeight/2)+'px'; };
   place(); new ResizeObserver(place).observe(fig); addEventListener('resize',place);
  },60); })();
 </script>
