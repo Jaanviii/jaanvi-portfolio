@@ -2332,9 +2332,9 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 /* playlist: a spinning record instead of a small text link */
 .pw-big{position:relative}
 .pw-big .pw-ph{z-index:2}
-.pw-vd{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#F4EFE6 0 3%,#E24A2B 3.5% 24%,#1C1916 24.5% 26%,transparent 26.5%),repeating-radial-gradient(circle,#191613 0 2px,#27231F 2px 3.5px);box-shadow:inset 0 0 0 3px #110F0D;display:grid;place-items:center}
+.pw-vd{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#FBF7EF 0 3%,#F6C9D6 3.5% 24%,#1C1916 24.5% 26%,transparent 26.5%),repeating-radial-gradient(circle,#191613 0 2px,#27231F 2px 3.5px);box-shadow:inset 0 0 0 3px #110F0D;display:grid;place-items:center}
 .pw-vd::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.14) 16%,transparent 21% 62%,rgba(255,255,255,.1) 66%,transparent 71%)}
-.pw-vd i{position:relative;z-index:1;margin-top:-34%;font:italic 500 11px/1 "Newsreader",serif;letter-spacing:.04em;color:#FFF3E8}
+.pw-vd i{position:relative;z-index:1;margin-top:-34%;font:italic 500 11px/1 "Newsreader",serif;letter-spacing:.04em;color:#7A3350}
 @media (prefers-reduced-motion:no-preference){ .pw-vd{animation:pwSpinRec 5s linear infinite} .pw-vd::after{animation:pwSpinRec 5s linear infinite reverse} }
 @keyframes pwSpinRec{to{transform:rotate(360deg)}}
 .pw-vinyl{display:none}
@@ -5553,7 +5553,11 @@ class Component extends DCLogic {
 (function(){ let n=0; const t=setInterval(()=>{ const v=document.querySelector('.pw-vinyl'); if(!v){ if(++n>200) clearInterval(t); return; } clearInterval(t); if(v.dataset.in) return; v.dataset.in='1';
   const fig=v.closest('.pw-big'), ph=fig&&fig.querySelector('.pw-ph');
   const host=document.getElementById('pwheel')||document.body;
-  const place=()=>{ if(!fig||!ph) return; host.classList.remove('no-rec'); if(getComputedStyle(v).display==='none') return; const f=fig.getBoundingClientRect(), r=ph.getBoundingClientRect(), room=document.documentElement.clientWidth-16-r.right; if(room<110){ host.classList.add('no-rec'); return; } const w=Math.min(380,room*2,r.height*1.05); v.style.width=w+'px'; v.style.right=((f.right-r.right)-w/2)+'px'; v.style.top=((r.top-f.top)+r.height/2)+'px'; v.style.marginTop=(-w/2)+'px'; };
+  const place=()=>{ if(!fig||!ph) return; host.classList.remove('no-rec'); if(getComputedStyle(v).display==='none') return;
+    const phR=ph.offsetLeft+ph.offsetWidth, room=document.documentElement.clientWidth-16-(fig.getBoundingClientRect().left+phR);
+    if(room<110){ host.classList.add('no-rec'); return; }
+    const w=Math.round(Math.min(380,room*2,ph.offsetHeight*1.05));
+    v.style.width=w+'px'; v.style.marginTop=(-w/2)+'px'; v.style.right=(fig.clientWidth-phR-w/2)+'px'; v.style.top=(ph.offsetTop+ph.offsetHeight/2)+'px'; };
   place(); new ResizeObserver(place).observe(fig); addEventListener('resize',place);
  },60); })();
 </script>
