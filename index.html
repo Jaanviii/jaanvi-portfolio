@@ -2329,6 +2329,33 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-strip button.on{opacity:1;outline-color:var(--tomato);transform:translateY(-2px)}
 @media (max-width:640px){ .pw-strip button{width:52px;height:40px} .pw-more{height:34px;padding:0 13px;font-size:13px} .pw-acts{left:10px;bottom:10px} }
 .pw-big{margin:0}
+/* playlist: a spinning record instead of a small text link */
+.pw-big{position:relative}
+.pw-big .pw-ph{z-index:2}
+.pw-vd{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#F4EFE6 0 3%,#E24A2B 3.5% 24%,#1C1916 24.5% 26%,transparent 26.5%),repeating-radial-gradient(circle,#191613 0 2px,#27231F 2px 3.5px);box-shadow:inset 0 0 0 3px #110F0D;display:grid;place-items:center}
+.pw-vd::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.14) 16%,transparent 21% 62%,rgba(255,255,255,.1) 66%,transparent 71%)}
+.pw-vd i{position:relative;z-index:1;margin-top:-34%;font:italic 500 11px/1 "Newsreader",serif;letter-spacing:.04em;color:#FFF3E8}
+@media (prefers-reduced-motion:no-preference){ .pw-vd{animation:pwSpinRec 5s linear infinite} .pw-vd::after{animation:pwSpinRec 5s linear infinite reverse} }
+@keyframes pwSpinRec{to{transform:rotate(360deg)}}
+.pw-vinyl{display:none}
+.pw-foot{display:block}
+.pw-now{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border:1px solid rgba(43,37,32,.14);border-radius:999px;background:#FFFBF3;cursor:pointer;text-align:left;box-shadow:0 8px 20px -14px rgba(43,37,32,.6)}
+.pw-now .pw-vd-s{position:relative;flex:0 0 auto;width:46px;height:46px}
+.pw-nt{flex:1 1 auto;display:grid;gap:2px;min-width:0}
+.pw-nt b{font:600 11px/1 "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--tomato)}
+.pw-nt span{font:italic 400 16px/1.2 "Newsreader",serif;color:#2B2520;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pw-play{flex:0 0 auto;padding:9px 14px;border-radius:999px;background:var(--tomato);color:#FFF8F0;font:600 13px/1 "Instrument Sans",sans-serif}
+.pw-now:hover .pw-play{background:#C8381C}
+.pf.night .pw-now{background:#1B2238;border-color:rgba(255,255,255,.12)}.pf.night .pw-nt span{color:#F4EFE6}
+@media (min-width:1100px){
+  .pw-vinyl{display:block;position:absolute;z-index:1;top:7%;right:-104px;width:min(46%,240px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.25,1);filter:drop-shadow(0 14px 22px rgba(43,37,32,.35))}
+  .pw-vinyl:hover,.pw-vinyl:focus-visible{transform:translateX(34px) rotate(8deg)}
+  .pw-vinyl .pw-vd i{font-size:13px}
+  .pw-vtag{position:absolute;right:-6px;bottom:-6px;padding:7px 11px;border-radius:999px;background:var(--tomato);color:#FFF8F0;font:600 12.5px/1 "Instrument Sans",sans-serif;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(43,37,32,.6);rotate:-4deg}
+  .pw-foot{display:none !important}
+}
+@media (max-width:640px){ .pw-now{gap:10px;padding:8px 8px 8px 10px} .pw-now .pw-vd-s{width:40px;height:40px} .pw-nt span{font-size:14.5px} .pw-play{padding:8px 11px;font-size:12px} }
+
 .pw-ph{aspect-ratio:4/3;max-height:470px;border-radius:6px;overflow:hidden;background:#EFE8DC;box-shadow:0 2px 4px rgba(43,37,32,.1),0 22px 50px rgba(43,37,32,.16)}
 .pw-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
 .pw-img.fade{opacity:0}
@@ -3122,13 +3149,14 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           <button type="button" class="pw-spin" aria-label="Spin the wheel" title="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <figure class="pw-big">
+          <button type="button" class="pw-vinyl" onClick="{{ winOpen.music }}" aria-label="Play my playlist. On repeat: Sweet Disposition, The Temper Trap"><span class="pw-vd" aria-hidden="true"><i>on repeat</i></span><span class="pw-vtag" aria-hidden="true">▶ my playlist</span></button>
           <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"><div class="pw-acts"><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></div></div>
           <div class="pw-strip" role="group" aria-label="Jump to a photo"></div>
           <figcaption><span class="pw-n">01 / 08</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn and painted since I was little.</span></figcaption>
         </figure>
       </div>
       <div class="pw-rule"></div>
-      <p class="pw-foot"><span>On repeat: Sweet Disposition, The Temper Trap</span><button type="button" class="pw-music" onClick="{{ winOpen.music }}">play my playlist →</button></p>
+      <p class="pw-foot"><button type="button" class="pw-now" onClick="{{ winOpen.music }}"><span class="pw-vd pw-vd-s" aria-hidden="true"></span><span class="pw-nt"><b>On repeat</b><span>Sweet Disposition, The Temper Trap</span></span><span class="pw-play">▶ Play my playlist</span></button></p>
       <div class="pw-data" hidden><span data-src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" data-cap="Ink on paper. I’ve drawn and painted since I was little."></span><span data-src="./assets/17b44b578a627d7d100fcfa64df2862d.jpg" data-cap="“The clothes we want vs. the clothes we’re allowed to wear”, an essay of mine."></span><span data-src="./assets/b7134718ed1d9ceaa2ccd1751f4dc56d.jpg" data-cap="Styling, for fun. Look 01."></span><span data-src="./assets/ec9d9e507acf1dd188e91ab4e63368f4.jpg" data-cap="A window in Majnu ka Tila."></span><span data-src="./assets/38a902f076946ed8f5a078a5e0ed23b5.jpg" data-cap="Varkala. Cliffs, salt air, slow mornings."></span><span data-src="./assets/b99c1ee56fd641a94cc0d25c8392dbc1.jpg" data-cap="Ramen, dosa, dumplings. In that order, usually."></span><span data-src="./assets/2bc0936c8d1074e676be525bed71ef06.jpg" data-cap="A stubborn beagle and a shih tzu who follows me everywhere."></span><span data-src="./assets/5772c0a9318452e8f9401940ee71c5d9.jpg" data-cap="My corner, at night."></span></div>
       <div class="pw-drawings" hidden><span data-src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" data-cap="ink, on paper"></span><span data-src="./assets/385a157700e14fe2414bd81e5022e54a.jpg" data-cap="ink, again"></span><span data-src="./assets/c6a45737caa19bead02ad4fc58667425.jpg" data-cap="fruit, in colour pencil"></span><span data-src="./assets/bfa502176598f4f31f37a5352840304a.jpg" data-cap="a rose"></span><span data-src="./assets/541ddbf43ea7b2db4b00d9a1c2a54865.jpg" data-cap="an eye, in pencil"></span><span data-src="./assets/572ffceaaa3f3e4d377318c32ae99962.jpg" data-cap="lips, in colour pencil"></span><span data-src="./assets/bc7d925d22f32218ce524bd75db18922.jpg" data-cap="an owl, in ink"></span><span data-src="./assets/7287c6899b3a3bdfcfb273c8ce5f79a4.jpg" data-cap="a face, in pencil"></span><span data-src="./assets/c3940479fbc3ca29c802958e79ff22b8.jpg" data-cap="a hill, painted (day)"></span><span data-src="./assets/6a3733d45c318e0c733142dcdceb8197.jpg" data-cap="the same hill, at night"></span></div>
     </div>
