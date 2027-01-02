@@ -2526,6 +2526,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
   #contact .cn-mat .cn-slip{width:100%}
 }
 @media (prefers-reduced-motion: reduce){ #contact .cn-canteen.lv-go .cn-sign,#contact .cn-canteen.lv-go .cn-mat{animation:none;opacity:1;transform:none} }
+#contact .cn-lvl1{margin:0 0 12px;max-width:none !important;font:600 15px/1 "Pixelify Sans",var(--mono),monospace !important;letter-spacing:.06em;color:#2B2520 !important;opacity:1 !important}
+#contact .cn-lvl1.lv1-wait{opacity:0 !important;transform:scale(.6);transform-origin:left center}
+#contact .cn-lvl1.lv1-go{animation:lvSign .5s cubic-bezier(.3,1.6,.5,1) both;transform-origin:left center}
+@media (max-width:640px){ #contact .cn-lvl1{font-size:13px !important} }
+@media (prefers-reduced-motion: reduce){ #contact .cn-lvl1.lv1-go{animation:none} }
 /* member card carousel: a smaller card, with the designs either side peeking out */
 @media (min-width:641px){
   #contact .cc-card{width:300px}
@@ -3166,7 +3171,7 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
     <svg class="topstitch" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1000 20"><path d="M0 6 H1000 M0 14 H1000"></path></svg>
     <div class="canteen cn2" ref="{{ canteenRef }}">
         <div class="cn-intro cn3-head">
-          <p class="cn-eye">End of the trail</p>
+          <p class="cn-lvl cn-lvl1"><span>Level 01</span> complete</p>
           <h2 class="cn-h">You made it. Here’s your <i>member card.</i></h2>
           <p class="cn-sub"><span class="h-d">Pick a design, doodle on it, add stickers and sign your name.</span><span class="h-m">Pick a design, add stickers and sign your name.</span></p>
         </div>
@@ -5444,6 +5449,11 @@ class Component extends DCLogic {
     new ResizeObserver(()=>{ if(done) draw(); }).observe(band);
   },60);
 })();
+</script>
+<script>
+(function(){ let n=0; const t=setInterval(()=>{ const el=document.querySelector('#contact .cn-lvl1'); if(!el){ if(++n>200) clearInterval(t); return; } clearInterval(t); if(el.dataset.lv) return; el.dataset.lv='1';
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return; el.classList.add('lv1-wait');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); el.classList.remove('lv1-wait'); el.classList.add('lv1-go'); }),{threshold:.3}); io.observe(el); },60); })();
 </script>
 </body>
 </html>
