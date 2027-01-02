@@ -2315,6 +2315,19 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-prev{left:12px}.pw-next{right:12px}
 .pw-disc.spinning{transition:transform 2.4s cubic-bezier(.15,.75,.15,1) !important}
 .pw-hub.spinning{transition:transform 2.4s cubic-bezier(.15,.75,.15,1) !important}
+/* About photos: the action sits on the photo, and a strip of thumbnails lets people flip through quickly */
+.pw-acts{position:absolute;left:14px;bottom:14px;z-index:3}
+.pw-more{display:none;align-items:center;gap:6px;height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--tomato);color:#FFF8F0 !important;font:600 14px "Instrument Sans",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 20px -8px rgba(43,37,32,.7)}
+.pw-more.on{display:inline-flex}
+.pw-more:hover{background:#C8381C;color:#fff !important}
+.pw-big{min-width:0;max-width:100%}
+.pw-strip{display:flex;gap:8px;margin-top:12px;overflow-x:auto;max-width:100%;scrollbar-width:none;padding:2px 2px 4px}
+.pw-strip::-webkit-scrollbar{display:none}
+.pw-strip button{flex:0 0 auto;width:64px;height:48px;padding:0;border:0;border-radius:6px;overflow:hidden;cursor:pointer;opacity:.55;background:#EFE8DC;outline:2px solid transparent;outline-offset:2px;transition:opacity .2s,outline-color .2s,transform .2s}
+.pw-strip button img{display:block;width:100%;height:100%;object-fit:cover}
+.pw-strip button:hover{opacity:.85}
+.pw-strip button.on{opacity:1;outline-color:var(--tomato);transform:translateY(-2px)}
+@media (max-width:640px){ .pw-strip button{width:52px;height:40px} .pw-more{height:34px;padding:0 13px;font-size:13px} .pw-acts{left:10px;bottom:10px} }
 .pw-big{margin:0}
 .pw-ph{aspect-ratio:4/3;max-height:470px;border-radius:6px;overflow:hidden;background:#EFE8DC;box-shadow:0 2px 4px rgba(43,37,32,.1),0 22px 50px rgba(43,37,32,.16)}
 .pw-img{display:block;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
@@ -2323,10 +2336,8 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 .pw-n{font:500 11px "IBM Plex Mono",ui-monospace,monospace;color:var(--tomato)}
 .pw-cap{flex:1 1 260px;font:italic 400 18px/1.4 "Newsreader",Georgia,serif;color:#4E463E}
 .pf.night .pw-cap{color:#D9D2C3}
-.pw-more{display:none;padding:0;border:0;background:none;cursor:pointer;font:500 14px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px}
-.pw-more.on{display:inline}
-.pw-more:hover,.pw-music:hover{color:var(--tomato)}
-.pf.night .pw-more,.pf.night .pw-music{color:#F4EFE6}
+.pw-music:hover{color:var(--tomato)}
+.pf.night .pw-music{color:#F4EFE6}
 .pw-foot{display:flex;justify-content:space-between;gap:12px;margin:0;padding:16px 0 0;font:400 13px "Instrument Sans",sans-serif;color:#8A8076}
 .pw-music{padding:0;border:0;background:none;cursor:pointer;font:500 13px "Instrument Sans",sans-serif;color:#2B2520;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1000px){.pw-row{grid-template-columns:1fr;justify-items:center;gap:40px}.pw-big{width:100%}}
@@ -3079,8 +3090,9 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
           <button type="button" class="pw-spin" aria-label="Spin the wheel" title="Spin the wheel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 4v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
         <figure class="pw-big">
-          <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"></div>
-          <figcaption><span class="pw-n">01 / 08</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn and painted since I was little.</span><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></figcaption>
+          <div class="pw-ph"><button type="button" class="pw-arw pw-prev" aria-label="Previous photo">‹</button><button type="button" class="pw-arw pw-next" aria-label="Next photo">›</button><img class="pw-img" src="./assets/d974ad089e5d64bf1fca87ffec35fb27.jpg" alt="I sketch and create art"><div class="pw-acts"><button type="button" class="pw-more on" data-i="0" data-lb="drawings">see all my art →</button><button type="button" class="pw-more" data-i="1" onClick="{{ winOpen.essay }}">read the essay →</button><button type="button" class="pw-more" data-i="2" onClick="{{ winOpen.styling }}">see my looks →</button><button type="button" class="pw-more" data-i="3" onClick="{{ winOpen.camera }}">see more pictures →</button><button type="button" class="pw-more" data-i="4" onClick="{{ winOpen.varkala }}">see Varkala →</button><button type="button" class="pw-more" data-i="5" onClick="{{ winOpen.food }}">see the food board →</button><button type="button" class="pw-more" data-i="6" onClick="{{ winOpen.dogs }}">meet them →</button><button type="button" class="pw-more" data-i="7" onClick="{{ winOpen.decor }}">see my corner →</button></div></div>
+          <div class="pw-strip" role="group" aria-label="Jump to a photo"></div>
+          <figcaption><span class="pw-n">01 / 08</span><span class="pw-cap" aria-live="polite">Ink on paper. I’ve drawn and painted since I was little.</span></figcaption>
         </figure>
       </div>
       <div class="pw-rule"></div>
@@ -5115,7 +5127,10 @@ class Component extends DCLogic {
       words.forEach((w,j)=>{w.classList.toggle('on',j===i); w.setAttribute('aria-pressed',j===i?'true':'false');});
       mores.forEach((m,j)=>m.classList.toggle('on',j===i));
       img.classList.add('fade'); setTimeout(()=>{ img.src=data[i].dataset.src; img.alt=words[i].textContent; img.classList.remove('fade'); },220);
-      cap.textContent=data[i].dataset.cap; num.textContent='0'+(i+1)+' / 0'+N; };
+      cap.textContent=data[i].dataset.cap; num.textContent='0'+(i+1)+' / 0'+N;
+      if(strip){ [...strip.children].forEach((b,j)=>{ b.classList.toggle('on',j===i); b.setAttribute('aria-pressed',j===i?'true':'false'); }); const t=strip.children[i]; if(t&&strip.scrollWidth>strip.clientWidth) strip.scrollTo({left:t.offsetLeft-strip.clientWidth/2+t.offsetWidth/2,behavior:'smooth'}); } };
+    const strip=root.querySelector('.pw-strip');
+    if(strip) data.forEach((d,i)=>{ const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Photo '+(i+1)+': '+words[i].textContent); b.innerHTML='<img alt="" loading="lazy" src="'+d.dataset.src+'">'; b.addEventListener('click',()=>pick(i)); strip.appendChild(b); });
     const pick=(i)=>{ hold=performance.now()+2500; go(i); };
     words.forEach((w,i)=>w.addEventListener('click',()=>pick(i)));
     root.querySelectorAll('.pw-slot').forEach(sl=>sl.addEventListener('click',()=>pick(+sl.dataset.i)));
