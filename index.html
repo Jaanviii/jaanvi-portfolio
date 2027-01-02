@@ -2496,22 +2496,36 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
 /* end of the trail: the member card and the canteen slip each get their own moment */
 #contact .cn-side{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:40px}
 #contact .cn-side .cst-tray{margin-top:0}
-#contact .cn-canteen{width:min(800px,100%);margin:110px auto 0;display:flex;flex-direction:column;align-items:center}
-#contact .cn-head2{width:100%}
-#contact .cn-mat{position:relative;margin-top:34px;padding:44px 60px;border-radius:18px;
-  background-color:#FBF3E6;background-image:linear-gradient(90deg,rgba(226,74,43,.5) 50%,transparent 0),linear-gradient(rgba(226,74,43,.5) 50%,transparent 0);background-size:34px 34px;
-  box-shadow:0 2px 3px rgba(60,40,20,.18),0 22px 40px -18px rgba(60,40,20,.45)}
+#contact .cn-canteen{position:relative;width:100vw;left:50%;margin:110px 0 0 -50vw;padding:96px 20px 104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;background:#FBF3E6}
+#contact .cn-tiles{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+#contact .cn-sign,#contact .cn-mat{position:relative;z-index:1}
+#contact .cn-sign{width:min(480px,100%);box-sizing:border-box;padding:20px 26px 22px;background:#FFFBF3;border:3px solid #2B2520;box-shadow:7px 7px 0 #2B2520;text-align:center}
+#contact .cn-lvl{margin:0;font:600 15px/1 "Pixelify Sans",var(--mono),monospace;letter-spacing:.06em;text-transform:uppercase;color:#2B2520}
+#contact .cn-lvl span{display:inline-block;margin-right:6px;padding:4px 8px 3px;background:#E24A2B;color:#FFF8F0}
+#contact .cn-h2{margin:14px 0 0;font:500 clamp(26px,3vw,34px)/1.1 "Newsreader",serif;letter-spacing:-.01em;color:#2B2520}
+#contact .cn-h2 i{color:#E24A2B}
+#contact .cn-sub2{margin:10px 0 0;font:500 13px/1.5 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.03em;text-transform:uppercase;color:#6E5A50}
+#contact .cn-mat{margin-top:40px}
 #contact .cn-mat .cn-slip{width:360px;margin:0}
-#contact .cn-mat .gcheck{transform:rotate(-1.5deg) !important;box-shadow:0 2px 3px rgba(60,40,20,.25),0 18px 30px -10px rgba(60,40,20,.5) !important}
+#contact .cn-mat .gcheck{transform:rotate(-1.5deg) !important;box-shadow:0 2px 3px rgba(60,40,20,.3),0 22px 34px -10px rgba(60,40,20,.55) !important}
 #contact .cn-mat .gc-send{background:#C8381C;color:#FFF8F0;border-color:#C8381C}
 #contact .cn-mat .gc-send:hover{background:#A82C14;border-color:#A82C14}
-@media (max-width:900px){ #contact .cn-side{padding-top:0} #contact .cn-canteen{width:min(360px,100%);margin-top:70px} }
+#contact .cn-canteen.lv-wait .cn-sign{opacity:0;transform:scale(.6)}
+#contact .cn-canteen.lv-wait .cn-mat{opacity:0;transform:translateY(-60px) rotate(-4deg)}
+#contact .cn-canteen.lv-go .cn-sign{animation:lvSign .55s cubic-bezier(.3,1.6,.5,1) .55s both}
+#contact .cn-canteen.lv-go .cn-mat{animation:lvDrop .7s cubic-bezier(.3,1.4,.5,1) .85s both}
+@keyframes lvSign{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes lvDrop{from{opacity:0;transform:translateY(-60px) rotate(-4deg)}to{opacity:1;transform:none}}
+@media (max-width:900px){ #contact .cn-side{padding-top:0} #contact .cn-canteen{margin-top:70px} }
 @media (max-width:640px){
-  #contact .cn-canteen{width:100%;margin-top:56px}
-  #contact .cn-head2{padding:0 4px}
-  #contact .cn-mat{width:min(360px,calc(100% - 24px));padding:22px 16px;border-radius:14px;background-size:26px 26px;box-sizing:border-box}
+  #contact .cn-canteen{margin-top:56px;padding:60px 16px 66px}
+  #contact .cn-sign{padding:16px 16px 18px;box-shadow:5px 5px 0 #2B2520}
+  #contact .cn-lvl{font-size:13px}
+  #contact .cn-sub2{font-size:12px}
+  #contact .cn-mat{width:min(340px,100%);margin-top:30px}
   #contact .cn-mat .cn-slip{width:100%}
 }
+@media (prefers-reduced-motion: reduce){ #contact .cn-canteen.lv-go .cn-sign,#contact .cn-canteen.lv-go .cn-mat{animation:none;opacity:1;transform:none} }
 /* member card carousel: a smaller card, with the designs either side peeking out */
 @media (min-width:641px){
   #contact .cc-card{width:300px}
@@ -3190,10 +3204,11 @@ html .book .leaf.r.pj .swap > p.st-meta.st-meta.st-meta{margin:14px 0 0 !importa
         </div>
       </div>
       <div class="cn-canteen">
-        <div class="cn-intro cn3-head cn-head2">
-          <p class="cn-eye">Then, the canteen</p>
-          <h2 class="cn-h">Every good walk ends at a <i>canteen.</i></h2>
-          <p class="cn-sub">Tick what you’re in the mood for, and I’ll write back.</p>
+        <canvas class="cn-tiles" aria-hidden="true"></canvas>
+        <div class="cn-sign">
+          <p class="cn-lvl"><span>Level 02</span> unlocked</p>
+          <h2 class="cn-h2">Every good walk ends at a <i>canteen.</i></h2>
+          <p class="cn-sub2">Tick what you’re in the mood for, and I’ll write back.</p>
         </div>
         <div class="cn-mat">
         <div class="cn-slip">
@@ -3369,7 +3384,7 @@ class Component extends DCLogic {
   // PERSONAL PROJECTS: placeholders to replace with your real side projects.
   personal() {
     return [
-      { soon: false, noSoon: true, label: 'Days Retold', title: 'Days Retold', kicker: 'Hackathon project · with a friend', summary: 'A diary that tells your day back to you as a story. Write or record a small moment, pick fantasy or dry comedy, and it comes back as an illustrated chapter you can listen to or read in Hindi. Only the chapters you keep go into your book.', cover: './assets/days-retold-cover.jpg', dot: '#A8985A', cta: 'Open Days Retold', href: 'https://days-retold.vercel.app/', target: '_blank' },
+      { soon: false, noSoon: true, label: 'Days Retold', title: 'Days Retold', kicker: 'Sarvam hackathon 2026 · with a friend', summary: 'A diary that tells your day back to you as a story. Write or record a small moment, pick fantasy or dry comedy, and it comes back as an illustrated chapter you can listen to or read in Hindi. Only the chapters you keep go into your book.', cover: './assets/days-retold-cover.jpg', dot: '#A8985A', cta: 'Open Days Retold', href: 'https://days-retold.vercel.app/', target: '_blank' },
       { label: 'Sthira', title: 'Sthira', kicker: 'Side project · with a friend', summary: 'A calm workspace for notes and pages, built with a friend. Writing works with no AI at all; AI help is something you switch on, and every edit it suggests waits for your approval.', cover: './assets/95caff1e9890067671070bbd89ad37b4.jpg', dot: '#8A5AA8', cta: 'Coming soon', href: '#', target: '_self', soon: true, noSoon: false },
       { soon: false, noSoon: true, label: 'MakeMyTrip', title: 'Increase daily active users for the holiday package flow in MakeMyTrip', kicker: '48-hour design hackathon · team of seven', headline: '9 usability issues found, the top 3 redesigned in 48 hours', summary: 'Tested the holiday-package flow with 6 travellers (backpackers, couples, families), found 9 issues and redesigned the top 3: search with return dates and history, clearer date and guest pickers, and package pages with ratings. I led the secondary research and worked on heuristics, ideation and testing.', cover: './assets/9eb2df07dd3bf99ac163f597a6f795e5.png', dot: '#E0312E', cta: 'Read the case study on Medium', href: 'https://medium.com/uxm-community/revamping-the-holiday-package-booking-experience-for-makemytrip-an-evaluative-case-study-4eddb640de11', target: '_blank' }
     ];
@@ -5409,6 +5424,25 @@ class Component extends DCLogic {
     new ResizeObserver(layout).observe(f); layout();
   }
   setInterval(setup,600);
+})();
+</script>
+<script>
+(function(){
+  let tries=0; const t=setInterval(()=>{ const band=document.querySelector('#contact .cn-canteen'), cv=band&&band.querySelector('.cn-tiles'); if(!cv){ if(++tries>200) clearInterval(t); return; } clearInterval(t); if(band.dataset.lv) return; band.dataset.lv='1';
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let start=null, done=reduce;
+    const base=[251,243,230], red=[226,74,43], mix=(k)=>'rgb('+base.map((b,i)=>Math.round(b+(red[i]-b)*k)).join(',')+')';
+    const C0=mix(0), C1=mix(.42), C2=mix(.74);
+    const draw=(now)=>{ const r=window.devicePixelRatio||1, w=band.clientWidth, h=band.clientHeight; if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); }
+      const x=cv.getContext('2d'); x.setTransform(r,0,0,r,0,0); x.clearRect(0,0,w,h); const T=w<640?26:34, cols=Math.ceil(w/T), rows=Math.ceil(h/T);
+      const el=done?1e9:(now-start)/1000, span=0.9;
+      for(let j=0;j<rows;j++) for(let i=0;i<cols;i++){ const d=(j/rows)*0.7+(Math.abs(i-cols/2)/cols)*0.5; let k=Math.min(1,Math.max(0,(el-d*span)/0.22)); if(k<=0) continue; k=1-Math.pow(1-k,3);
+        const a=(j%2)+(i%2); x.fillStyle=a===2?C2:a===1?C1:C0; const sz=T*k, o=(T-sz)/2; x.fillRect(i*T+o,j*T+o,sz+.5,sz+.5); }
+      if(!done){ if(el<span*1.2+0.3) requestAnimationFrame(draw); else { done=true; draw(); } } };
+    if(reduce){ draw(); return; }
+    band.classList.add('lv-wait');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.disconnect(); start=performance.now(); band.classList.remove('lv-wait'); band.classList.add('lv-go'); requestAnimationFrame(draw); }),{threshold:.22}); io.observe(band);
+    new ResizeObserver(()=>{ if(done) draw(); }).observe(band);
+  },60);
 })();
 </script>
 </body>
